@@ -1,0 +1,10 @@
+
+header .vk-brand strong{display:inline-flex;align-items:baseline;white-space:nowrap;font-size:16px!important;font-weight:500!important;letter-spacing:-.45px;color:#20583c!important}
+header .vk-brand strong .vk-initial{font-size:22px;font-weight:750;line-height:1}
+html[data-vk-theme=dark] header .vk-brand strong{color:#fff!important}
+header #dash-offers.has-offer{animation:vkOfferBreath 5s ease-in-out infinite!important}
+@keyframes vkOfferBreath{0%,100%{background-color:#fff;color:#20583c;box-shadow:0 0 0 0 transparent;border-color:#c4d0c8}50%{background-color:#20583c;color:#fff;box-shadow:0 0 5px 1px #438c6755;border-color:#20583c}}
+html header #dash-offers.has-offer svg{stroke:currentColor;animation:vkOfferInk 5s ease-in-out infinite}
+@keyframes vkOfferInk{0%,100%{color:#20583c}50%{color:#fff}}
+@media(prefers-reduced-motion:reduce){html header #dash-offers.has-offer svg{animation:none;color:#fff}}
+@media(prefers-reduced-motion:reduce){header #dash-offers.has-offer{animation:none!important;background:#20583c!important;color:#fff!important}}

@@ -1,0 +1,1 @@
+VKAreas.apply();if(VKAreas.first())VKAreas.open(true);

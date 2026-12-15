@@ -1,0 +1,1 @@
+.cal-tools{display:flex;gap:8px;margin:8px 0}.cal-tools button{flex:1;font-size:12px}.repeat-week{display:flex;flex-wrap:wrap;gap:8px}.repeat-week label,.repeat-choice{display:flex;align-items:center;gap:4px;font-size:13px}.repeat-choice{margin:10px 0}.repeat-week input,.repeat-choice input{width:auto}.meal-status{opacity:.75}

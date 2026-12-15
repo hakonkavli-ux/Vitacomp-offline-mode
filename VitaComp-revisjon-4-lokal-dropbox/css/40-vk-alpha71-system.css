@@ -1,0 +1,36 @@
+
+/* Alpha 7.1.1: shared visual system. Keep semantic colors and compact dashboard. */
+:root{--vk-primary:#20583c;--vk-ink-green:#20583c;--vk-soft:#e8f1e9;--vk-surface:#fff;--vk-bg:#f1f3f5;--vk-control-border:#8eaa98;--vk-panel-radius:8px;--vk-control-radius:6px;--vk-title-size:20px;--vk-section-size:15px;--vk-ui-size:12px;--vk-space:8px;--vk-focus:#438c67}
+html[data-vk-theme=dark]{--vk-ink-green:#b9eac8;--vk-surface:#233329;--vk-bg:#15211b;--vk-control-border:#789582;--vk-focus:#b9eac8}
+body{line-height:1.4;font-family:system-ui,sans-serif}main{padding:8px 9px 4px!important}main>section{min-width:0}main>section[hidden],[hidden]:not(dialog[open]){display:none!important}
+main h1,main .cal-title h1{font-size:var(--vk-title-size)!important;line-height:1.2;font-weight:750;margin:5px 0 7px;color:var(--vk-ink-green)!important}
+main h3,#dialog h3,main .nutrient-heading,main .vk-library-title{font-size:var(--vk-section-size)!important;line-height:1.3;font-weight:700;color:var(--vk-ink-green)!important}
+main .cal-card,main .dash-card,main .vkt-summary,main .vkt-ex,main .vksection{border-radius:var(--vk-panel-radius)!important}
+main .cal-card,main .vkt-summary{padding:var(--vk-space)!important;margin:6px 0}
+#home-test .dash-card{padding:7px 9px!important;margin:0}#home-test .dash-grid{gap:6px!important}
+main .cal-period,main .vkt-tabs{gap:4px!important;margin:6px 0!important;padding:0!important;background:transparent!important}
+main .cal-period button,main .vkt-tabs button,#dialog .cal-period button{min-width:0;min-height:32px;font-size:var(--vk-ui-size)!important;font-weight:700!important;line-height:1.2;padding:6px 3px!important;border-radius:var(--vk-control-radius)!important;background:var(--vk-primary)!important;color:#fff!important;border:1px solid var(--vk-primary)!important;box-shadow:none!important}
+html main .cal-period button.active,html main .vkt-tabs button.active,html #dialog .cal-period button.active{background:#e3eee6!important;color:#20583c!important;border-color:#438c67!important;box-shadow:none!important}
+html[data-vk-theme=dark] main .cal-period button.active,html[data-vk-theme=dark] main .vkt-tabs button.active,html[data-vk-theme=dark] #dialog .cal-period button.active{background:#e3eee6!important;color:#20583c!important;border-color:#b9eac8!important}
+#cal-content .cal-tools button:is([data-repeat],[data-copy]),#cal-content .vk-plan-tools button:is([data-repeat],[data-copy]){background:transparent!important;color:var(--vk-ink-green)!important;border:1px solid #438c67!important;border-radius:var(--vk-control-radius)!important;font-size:12px!important;font-weight:600;padding:6px 8px!important;box-shadow:none!important;min-height:30px}
+html[data-vk-theme=dark] #cal-content .cal-tools button:is([data-repeat],[data-copy]),html[data-vk-theme=dark] #cal-content .vk-plan-tools button:is([data-repeat],[data-copy]){color:#a5d6b3!important;background:transparent!important}
+button:is(.primary,.fin-primary,.vkt-primary){background:var(--vk-primary)!important;color:#fff!important;border-color:var(--vk-primary)!important;border-radius:var(--vk-control-radius)!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--vk-focus)!important;outline-offset:2px!important}
+button:disabled{cursor:default;opacity:.55}input,select,textarea{max-width:100%;min-width:0}textarea{font:inherit;border:1px solid var(--vk-control-border);border-radius:var(--vk-control-radius);padding:8px;color:inherit;background:var(--vk-surface)}
+#dialog{width:min(calc(100% - 20px),680px);max-height:calc(100dvh - 24px);background:var(--vk-surface)!important;color:var(--vk-foreground)!important;border-radius:12px!important;border:1px solid var(--vk-control-border)!important;box-shadow:0 18px 64px #081c1270,0 2px 12px #081c1238!important;padding:12px!important;overscroll-behavior:contain;overflow-wrap:anywhere}
+html[data-vk-theme=dark] #dialog{border-color:#e3eee7!important;box-shadow:0 18px 64px #000a,0 0 0 1px #ffffff20!important}#dialog::backdrop{background:rgba(7,19,12,.57)!important}
+#dialog .bar{gap:8px;align-items:flex-start;margin-bottom:8px}#dialog .bar h2{font-size:19px!important;font-weight:750;line-height:1.25;color:var(--vk-ink-green)!important;min-width:0}#dialog .bar>button{flex:none;min-width:30px;min-height:30px;padding:3px 7px;border-radius:6px}#dialog :is(.cal-field,.fin-form label,.vkt-editor label){font-size:13px;line-height:1.35}#dialog :is(input:not([type=checkbox]):not([type=radio]),select,textarea){border-radius:6px;font-size:16px}#dialog .cal-formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#dialog .fin-form{gap:8px}
+#dialog .vk-area-choice{border-radius:8px;padding:9px;gap:8px}#dialog .vk-area-choice small{opacity:1;color:var(--vk-muted)}
+/* Readable headers and text links in either theme, without recoloring status values. */
+main .nutrient-heading,main .vk-library-title,main .dash-nut-title,main .health-more,main .ingredient-link,#dialog .ingredient-link,#dialog #ingredient-add{color:var(--vk-ink-green)!important}
+html[data-vk-theme=dark] #cal-content .vk-meal-preview{color:#52695a!important}html[data-vk-theme=dark] #cal-content .daily-meals .cal-meal :is(.vk-meal-line,small,b){color:#20583c!important}
+#health-test .health-tile span{font-size:11px!important;font-weight:700;line-height:1.18;overflow-wrap:anywhere}#health-test .health-tile strong{font-size:16px!important;line-height:1.12}#health-test .health-tile{min-height:70px;padding:5px 3px!important}
+#home-test .dash-head>button[data-open]{font-size:15px!important;line-height:1.2}#home-test .dash-period button{font-size:10px!important;padding:4px 5px!important;border-radius:4px!important}
+header .head-actions button{width:31px;height:31px;border:1px solid var(--vk-control-border);border-radius:7px}header .head-actions button:not(.has-offer){color:var(--vk-ink-green)!important}header .head-actions{gap:4px!important}header{padding:7px 10px!important}
+/* Keep home in the center of equal-width side zones. No border behind the icon. */
+nav#navhome{position:fixed;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:center}
+nav#navhome::before,nav#navhome::after{width:calc(50% - 36px)!important}
+nav#navhome button:not(.dash-homebtn){min-width:0;min-height:45px;font-size:10px;line-height:1.15;white-space:nowrap}nav#navhome button:not(.dash-homebtn).active>span:last-child{font-weight:800;color:var(--vk-ink-green)!important}
+nav#navhome .dash-homebtn{z-index:1;grid-row:1;justify-self:center;align-self:center}
+@media(max-width:360px){header .head-actions{gap:2px!important}header .head-actions button{width:29px;height:29px}header .vk-brand strong{font-size:14px!important}header .vk-brand strong .vk-initial{font-size:20px}main{padding-inline:6px!important}#home-test .dash-period button{font-size:9px!important;padding:4px 3px!important}#dialog{padding:9px!important}#health-test .health-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}header #dash-offers.has-offer,header #dash-offers.has-offer svg{animation:none!important}}

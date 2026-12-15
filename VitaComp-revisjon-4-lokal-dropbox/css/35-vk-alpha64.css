@@ -1,0 +1,11 @@
+
+#dialog{border:1px solid #8ca99a!important;box-shadow:0 18px 64px #081c1280,0 2px 12px #081c1238!important;box-sizing:border-box}
+#dialog::backdrop{background:rgba(7,19,12,.57)!important}
+html[data-vk-theme=dark] #dialog{border:1px solid #e3eee7!important;box-shadow:0 18px 64px #000a,0 0 0 1px #ffffff20!important}
+.vkt-ex{background:#e3eee6!important;border-color:#a9c2af!important}
+html[data-vk-theme=dark] .vkt-ex{background:#2b4535!important;border-color:#688773!important}
+.vkt-ex>.vkt-row{flex-wrap:nowrap!important;gap:8px;min-width:0}
+.vkt-ex>.vkt-row>.vkt-link{flex:1 1 0%;min-width:0;white-space:nowrap!important;overflow:hidden;max-width:100%;padding-inline:0}
+.vkt-ex>.vkt-row>button:not(.vkt-link),.vkt-ex>.vkt-row>small{flex:0 0 auto;white-space:nowrap}
+.vkt-tabs.vkt-secondary{margin:0 0 8px!important}
+.vkt-secondary button{font-size:13px!important;padding:7px 4px!important}
