@@ -11,7 +11,7 @@ function available(k){const area=k.split('.')[0],root=document.getElementById(id
 function canOpen(k){let area=k.split('.')[0];return !!defs[k]&&visibleArea()===area&&VKAreas.has(area)&&!document.getElementById('dialog').open&&!active}
 function removeLayer(){if(layer){layer.remove();layer=null}document.body.classList.remove('vc-guide-running');if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});previousFocus=null}
 function finish(state='done'){if(!active)return;write(active.k,state,active.i);active=null;removeLayer()}
-function scrollTarget(el){const r=el.getBoundingClientRect(),h=window.visualViewport?.height||innerHeight;if(r.top<12||r.bottom>h-150)el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})}
+function scrollTarget(el){const r=el.getBoundingClientRect(),h=window.visualViewport?.height||innerHeight;if(r.top<12||r.bottom>h-(layer?.querySelector('.vc-guide-nav')?.getBoundingClientRect().height||120)-32)el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})}
 function layout(){
  frame=0;if(!active||!layer)return;if(document.getElementById('dialog').open||visibleArea()!==active.k.split('.')[0])return finish('paused');
  const steps=available(active.k);if(!steps.length)return finish('paused');let step=steps[Math.min(active.i,steps.length-1)],r=step.target.getBoundingClientRect();
@@ -19,7 +19,7 @@ function layout(){
  const left=Math.max(0,r.left-4),top=Math.max(0,r.top-4),right=Math.min(w,r.right+4),bottom=Math.min(h,r.bottom+4);
  const hole=layer.querySelector('.vc-guide-hole');Object.assign(hole.style,{left:left+'px',top:top+'px',width:Math.max(0,right-left)+'px',height:Math.max(0,bottom-top)+'px'});
  const bubble=layer.querySelector('.vc-guide-bubble');bubble.textContent=step.text;bubble.style.width=Math.min(w-24,Math.max(106,Math.min(164,r.width+12)))+'px';
- const bar=layer.querySelector('.vc-guide-nav'),bh=bar.getBoundingClientRect().height;
+ const bar=layer.querySelector('.vc-guide-nav'),app=document.querySelector('main'),ar=app?.getBoundingClientRect();const nl=Math.max(0,ar?.left??0),nr=Math.min(w,ar?.right??w);bar.style.setProperty('--guide-nav-left',nl+'px');bar.style.setProperty('--guide-nav-width',Math.max(0,nr-nl)+'px');const bh=bar.getBoundingClientRect().height;
  const bw=bubble.offsetWidth,bheight=bubble.offsetHeight,cx=(r.left+r.right)/2,bx=Math.max(12,Math.min(w-bw-12,cx-bw/2));
  let below=bottom+10+bheight<h-bh-20,by=below?bottom+10:top-bheight-10;
  by=Math.max(8,Math.min(h-bh-bheight-18,by));bubble.classList.toggle('above',!below);bubble.style.left=bx+'px';bubble.style.top=by+'px';bubble.style.setProperty('--arrow-x',Math.max(9,Math.min(bw-9,cx-bx))+'px');
