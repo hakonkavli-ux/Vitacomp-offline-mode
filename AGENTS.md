@@ -37,3 +37,10 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Avansert under panseret, enkelt på skjermen. Vis relevante felter, skjul valgfrie detaljer. Import i ordinær registrering. Nettlenke først der pålitelig, bilde/tekst som alternativ. Ikke gjett mengder. Veiledningsmotor separat fra fagmodulene, tåler manglende mål. Ikke presenter uimplementert import som tilgjengelig.
 
 - Felles grunnveiledning: fremhev én eksisterende knapp direkte i grensesnittet, liten tekstboble med pil og én kort setning, separat fast navigasjon nederst med store Neste/Hopp over og trinnteller. Korte kontekstuelle guider for underfaner, ikke lange modaler. Hopp over og manuell gjenåpning; ikke blokker andre dialoger eller registreringer.
+
+## Faste krav til skanning av matvarer og tilskudd
+- Behold to separate bildevalg: produktets forside (eller skjermbilde med produktinformasjon) og næringsdeklarasjon (eller skjermbilde med deklarasjon). Begge kan velges fra bildebibliotek eller kamera.
+- Automatisk skanning starter først når begge bilder er valgt. Ett bilde skal aldri starte automatisk skanning.
+- Ved manuelt trykk på Les etikett med bare ett bilde skal en bekreftelsesdialog opplyse nøyaktig hvilken side som mangler. Avbryt skal ikke sende bilder, bruke AI-kvote eller endre skjemaet. Fortsett kan lese det ene bildet. Ikke fjern eller omgå denne kontrollen ved støtte for skjermbilder eller andre importmetoder.
+- Avleste produktopplysninger og næringsverdier med entydig grunnlag fylles i redigerbare registreringsfelt. Uklart grunnlag krever valg før næringsverdier fylles. Behold manuelt utfylte verdier. Bruker kontrollerer skjemaet og lagrer selv; ingen automatisk lagring.
+- Endringer i skanneflyt, validering eller etablerte brukerbeskyttelser krever uttrykkelig godkjenning. En feilrapport om én del av flyten er ikke godkjenning til å fjerne andre kontroller. Før endring, kontroller disse kravene mot faktisk kode og test både ett og to bilder samt avbryt.
