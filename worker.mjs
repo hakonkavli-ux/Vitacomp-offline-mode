@@ -46,8 +46,22 @@ async function productInfo(request,env){
  }catch{return json({error:'Kunne ikke hente produktsiden. Nettbutikken kan ha blokkert oppslaget.'},502)}
 }
 
+
+const RECIPE_HOSTS=new Set(['matprat.no','www.matprat.no','meny.no','www.meny.no','tine.no','www.tine.no','matpaabordet.no','www.matpaabordet.no','godt.no','www.godt.no','trinesmatblogg.no','www.trinesmatblogg.no']);
+function recipeURL(raw){let u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password||u.port||!RECIPE_HOSTS.has(u.hostname))throw Error('Ustøttet oppskriftsside.');u.search='';u.hash='';return u}
+function findRecipe(x){if(Array.isArray(x)){for(const y of x){let r=findRecipe(y);if(r)return r}}else if(x&&typeof x==='object'){if([x['@type']].flat().some(t=>t==='Recipe'||t==='https://schema.org/Recipe')&&Array.isArray(x.recipeIngredient))return x;if(x['@graph'])return findRecipe(x['@graph'])}return null}
+function recipeFromHTML(html){for(const m of html.matchAll(/<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script\s*>/gi)){try{let r=findRecipe(JSON.parse(m[1].trim()));if(r)return {name:r.name,recipeIngredient:r.recipeIngredient,recipeYield:r.recipeYield,recipeInstructions:r.recipeInstructions}}catch{}}return null}
+async function recipeInfo(request,env){
+ if(request.method!=='POST')return json({error:'Metode ikke støttet.'},405);
+ if(request.headers.get('Origin')!==new URL(request.url).origin)return json({error:'Åpne importen i VitaComp.'},403);
+ if(!env.PRODUCT_LIMIT)return json({error:'Nettimport er ikke klar.'},503);
+ let u;try{const b=JSON.parse(new TextDecoder().decode(await boundedBody(request.body,4096)));if(typeof b.url!=='string'||b.url.length>2048)throw Error();u=recipeURL(b.url)}catch{return json({error:'Bruk en lenke fra MatPrat, MENY, TINE, Mat på bordet, Godt eller Trines matblogg.'},400)}
+ try{if(!(await env.PRODUCT_LIMIT.limit({key:request.headers.get('CF-Connecting-IP')||'unknown'})).success)return json({error:'For mange oppslag. Prøv igjen om ett minutt.'},429);const c=new AbortController(),timer=setTimeout(()=>c.abort(),25000);try{for(let i=0;i<4;i++){let res=await fetch(u.href,{redirect:'manual',signal:c.signal,headers:{Accept:'text/html,application/xhtml+xml'}});if([301,302,303,307,308].includes(res.status)){let loc=res.headers.get('Location');await res.body?.cancel();if(!loc)throw Error();u=recipeURL(new URL(loc,u).href);continue}if(!res.ok||!/text\/html|application\/xhtml\+xml/i.test(res.headers.get('Content-Type')||'')){await res.body?.cancel();throw Error()}let html=new TextDecoder().decode(await boundedBody(res.body,3500000)),recipe=recipeFromHTML(html);if(!recipe)return json({error:'Siden har ingen lesbar oppskriftsdeklarasjon.'},422);return json({recipe})}throw Error()}finally{clearTimeout(timer)}}catch{return json({error:'Kunne ikke hente oppskriftssiden.'},502)}
+}
+
 export default {async fetch(request,env){
  const url=new URL(request.url);
+ if(url.pathname==='/api/recipe-info')return recipeInfo(request,env);
  if(url.pathname==='/api/product-info')return productInfo(request,env);
  if(url.pathname!=='/api/label-scan')return env.ASSETS.fetch(request);
  if(request.method==='GET')return json({available:Boolean(env.AI&&env.SCAN_LIMIT),model:MODEL});

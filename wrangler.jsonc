@@ -7,7 +7,8 @@
     "binding": "ASSETS",
     "run_worker_first": [
       "/api/label-scan",
-      "/api/product-info"
+      "/api/product-info",
+      "/api/recipe-info"
     ]
   },
   "ai": {
