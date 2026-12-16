@@ -20,3 +20,6 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Appens aktive filer er index.html, manifest.json, sw.js, css/, js/, assets/ og ikoner i rot. Eldre kopier i rot og VitaComp-revisjon-4-lokal-dropbox/ er ikke aktive og skal ikke overskrives ved ordinære oppdateringer.
 - Ved endring av statiske appfiler: kontroller referanser i index.html og service worker, oppdater cacheversjon, test både oppstart og offline-funksjon.
 - GitHub-tilgang er gitt til aktivt repo. Bruk connector til å lese og oppdatere; unngå manuell filopplasting dersom tilgangen virker.
+
+## Regresjonskrav
+- Oppdateringer skal bevare eksisterende brukerdata, funksjoner og design på tvers av kosthold, økonomi, trening og helse. Ikke endre lagringsnøkler eller datastruktur uten bakoverkompatibilitet og kontrollert migrering. Test bevaring av data og eksisterende funksjoner ved relevante endringer; oppgi hva som ikke er verifisert. Eldre appinstanser skal ikke overskrive nyere registreringer.
