@@ -1,6 +1,7 @@
 {
   "name": "v",
   "main": "worker.mjs",
+  "build": {"command": "node scripts/prepare-pdf.mjs"},
   "compatibility_date": "2026-12-10",
   "assets": {
     "directory": "/tmp/vitacomp-public",

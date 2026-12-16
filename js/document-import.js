@@ -27,4 +27,29 @@ async function readOffice(file,kind){
  else if(/\.xlsx$/i.test(file.name)){let sheets=[...entries.keys()].filter(x=>/^xl\/worksheets\/sheet\d+\.xml$/.test(x)).sort((a,b)=>Number(a.match(/\d+/)[0])-Number(b.match(/\d+/)[0]));if(sheets.length!==1)throw Error('Bruk en Excel-fil med ett ark om gangen, eller kopier ønsket ark som tekst.');let shared=entries.has('xl/sharedStrings.xml')?nodes(await read('xl/sharedStrings.xml'),'si').map(textNodes):[];text=sheetText(await read(sheets[0]),shared)}else throw Error('Velg DOCX eller XLSX.');
  if(!text.trim())throw Error('Fant ingen lesbar tekst. Bruk bildeimport ved skannede dokumenter.');if(text.length>100000)throw Error('Dokumentet inneholder for mye tekst.');return normalizeTable(text,kind)
 }
-window.VCDocumentImport={readOffice};})();
+function pdfLines(items){
+ const lines=[];let line='',lastY=null,lastEnd=null;
+ for(const item of items||[]){if(typeof item.str!=='string')continue;const t=item.transform||[],y=Number(t[5]),x=Number(t[4]),size=Math.max(Math.abs(Number(t[3]))||0,1);if(line&&lastY!==null&&Number.isFinite(y)&&Math.abs(y-lastY)>Math.max(2,size*.45)){lines.push(line.trim());line='';lastEnd=null}
+ if(item.str){const gap=lastEnd!==null&&Number.isFinite(x)?x-lastEnd:0;if(line&&gap>Math.max(10,size*1.5))line+='\t';else if(line&&!/\s$/.test(line)&&!/^\s/.test(item.str)&&gap>size*.12)line+=' ';line+=item.str}
+ lastY=Number.isFinite(y)?y:null;lastEnd=Number.isFinite(x)&&Number.isFinite(item.width)?x+item.width:null;
+ if(item.hasEOL){if(line.trim())lines.push(line.trim());line='';lastY=null;lastEnd=null}}
+ if(line.trim())lines.push(line.trim());return lines.join('\n')
+}
+async function readPDF(file,kind){
+ if(!file||file.size>10000000)throw Error('Velg en PDF under 10 MB.');
+ const base=new URL('./assets/pdfjs-6.4.299/',document.baseURI).href;
+ let pdfjs;try{pdfjs=await import(base+'pdf.mjs')}catch{throw Error('PDF-leseren er ikke tilgjengelig i denne appversjonen. Bruk tekst- eller bildeimport.')}
+ pdfjs.GlobalWorkerOptions.workerSrc=base+'pdf.worker.mjs';
+ let task,pdf;
+ try{
+ task=pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer()),cMapUrl:base+'cmaps/',cMapPacked:true,standardFontDataUrl:base+'standard_fonts/',wasmUrl:base+'wasm/',iccUrl:base+'iccs/',isEvalSupported:false,enableXfa:false,disableFontFace:true,useSystemFonts:false,stopAtErrors:true});
+ task.onPassword=()=>{task.destroy().catch(()=>{})};
+ pdf=await task.promise;
+ if(pdf.numPages>20)throw Error('Velg en PDF med opptil 20 sider.');
+ const pages=[];let length=0;
+ for(let i=1;i<=pdf.numPages;i++){let page=await pdf.getPage(i);let text=pdfLines((await page.getTextContent()).items);page.cleanup();if(!text.trim())throw Error('Side '+i+' har ingen lesbar tekst. Bruk bildeimport for skannede sider.');length+=text.length;if(length>100000)throw Error('PDF-en inneholder for mye tekst.');pages.push(text)}
+ return normalizeTable(pages.join('\n'),kind)
+ }catch(e){if(e?.name==='PasswordException'||e?.name==='InvalidPDFException')throw Error('PDF-en er beskyttet eller ugyldig.');throw e}
+ finally{if(task)await task.destroy().catch(()=>{})}
+}
+window.VCDocumentImport={readOffice,readPDF};})();

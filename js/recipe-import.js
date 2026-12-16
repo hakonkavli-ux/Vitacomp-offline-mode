@@ -31,9 +31,10 @@ async function fromURL(url){let response=await fetch('./api/recipe-info',{method
 
 async function fromFiles(files){
  files=Array.from(files||[]);if(!files.length||files.length>2)throw Error('Velg ett dokument eller opptil to bilder.');
+ if(files.length===1&&/\.pdf$/i.test(files[0].name))return parseRecipeText(await VCDocumentImport.readPDF(files[0],'recipe'));
  if(files.length===1&&/\.(docx|xlsx)$/i.test(files[0].name))return parseRecipeText(await VCDocumentImport.readOffice(files[0],'recipe'));
  if(files.length===1&&/\.(txt|md|csv)$/i.test(files[0].name)){if(files[0].size>100000)throw Error('Tekstfilen er for stor.');return parseRecipeText(await files[0].text())}
- if(files.some(f=>!f.type.startsWith('image/')&&!/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)))throw Error('Velg bilder, tekstfil, DOCX eller XLSX. PDF støttes ikke direkte ennå.');
+ if(files.some(f=>!f.type.startsWith('image/')&&!/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)))throw Error('Velg bilder, tekstfil, DOCX, XLSX eller PDF.');
  const images=await Promise.all(files.map(f=>VCAILabelTest.imageData(f)));VCAILabelTest.useBudget();
  const response=await fetch('./api/recipe-scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({images})});
  const d=await response.json();if(!response.ok)throw Error(d.error||'Kunne ikke lese oppskriften.');return structuredRecipe(d.recipe);
