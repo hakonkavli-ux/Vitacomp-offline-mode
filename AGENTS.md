@@ -55,3 +55,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Legg til måltid skal gi direkte tilgang til lagrede oppskrifter. I nytt/redigert måltid skal ingrediensvelgeren tilby matvarer, oppskrifter og tilskudd, med tydelige kategorier. Behold måltidsmaler og eksisterende mengdeberegning. Oppskriftsredigering skal fortsatt hindre rekursive oppskrifter.
 
 - Kalenderens dag-/ukeknapp Legg til måltid skal også ha tilgang til oppskrifter via den generelle hurtigvelgeren, ikke bare via en separat oppskriftsknapp eller måltidsmal. Test alle innganger ved endring av velgeren.
+
+- Vis registrert mengde for hver ingrediens i både dagvisning og utvidet ukedag. Oppskrift viser porsjon/stykk etter registrert inndeling og gram bare når ferdigvekten er målt. Mengdedialog viser andel av hele oppskriften. Ikke endre historiske mengder eller anta ferdigvekt.
