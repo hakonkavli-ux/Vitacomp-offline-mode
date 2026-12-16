@@ -25,6 +25,26 @@ async function boundedBody(body,max){
  try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>max)throw Error('For mye data.');chunks.push(value)}}finally{await reader.cancel().catch(()=>{})}
  const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength}return bytes;
 }
+
+// Shopify public product endpoint; no credentials or additional service.
+// Return inert text using the existing product parser contract.
+async function shopifyProduct(u,signal){
+ const endpoint=new URL(u.href);endpoint.pathname=endpoint.pathname.replace(/\/$/,'')+'.js';endpoint.search='';
+ const response=await fetch(endpoint.href,{redirect:'manual',signal,headers:{Accept:'application/json','Accept-Language':'nb-NO,nb;q=0.9'}});
+ if(!response.ok||!/json/i.test(response.headers.get('Content-Type')||'')){await response.body?.cancel();return null}
+ const data=JSON.parse(new TextDecoder().decode(await boundedBody(response.body,1500000)));
+ if(!data||typeof data.title!=='string'||data.handle!==u.pathname.replace(/\/$/,'').split('/').pop())return null;
+ const variants=Array.isArray(data.variants)?data.variants:[];
+ const wanted=u.searchParams.get('variant'),v=wanted?variants.find(x=>String(x.id)===wanted):variants.length===1?variants[0]:null;
+ if(wanted&&!v)return null;
+ const escape=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const title=data.title+(v&&v.title&&v.title!=='Default Title'?' '+v.title:'');
+ // Only use a declared currency; never assume a Shopify minor-unit price is NOK.
+ const price=data.currency==='NOK'&&v&&Number.isSafeInteger(v.price)&&v.price>0?'<meta property="product:price:currency" content="NOK"><meta property="product:price:amount" content="'+(v.price/100)+'">':'';
+ const description=typeof data.description==='string'?data.description:'';
+ return new Response('<h1>'+escape(title)+'</h1>'+price+description,{headers:{'Content-Type':'application/octet-stream','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox",'Content-Disposition':'attachment; filename="product-data.txt"','Cache-Control':'no-store','X-Product-URL':u.href}});
+}
+
 async function productInfo(request,env){
  const own=new URL(request.url).origin;
  if(request.method==='GET')return json({available:Boolean(env.PRODUCT_LIMIT)});
@@ -35,7 +55,7 @@ async function productInfo(request,env){
  try{const result=await env.PRODUCT_LIMIT.limit({key:request.headers.get('CF-Connecting-IP')||'unknown'});if(!result.success)return json({error:'For mange nettbutikkoppslag. Prøv igjen om ett minutt.'},429)}catch{return json({error:'Nettimportens forespørselsgrense er utilgjengelig.'},503)}
  try{
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
-  try{for(let i=0;i<4;i++){
+  try{if(['vitaminx.no','www.vitaminx.no'].includes(u.hostname)){try{const result=await shopifyProduct(u,controller.signal);if(result)return result}catch{}}for(let i=0;i<4;i++){
    const res=await fetch(u.href,{redirect:'manual',signal:controller.signal,headers:{Accept:'text/html,application/xhtml+xml','Accept-Language':'nb-NO,nb;q=0.9,en;q=0.7'}});
    if([301,302,303,307,308].includes(res.status)){const loc=res.headers.get('Location');await res.body?.cancel();if(!loc)throw Error('Ugyldig omdirigering.');u=productURL(new URL(loc,u).href);continue}
    if(!res.ok){await res.body?.cancel();return json({error:'Nettbutikken svarte med HTTP '+res.status+'.'},502)}
