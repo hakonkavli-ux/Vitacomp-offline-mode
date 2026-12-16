@@ -1,0 +1,57 @@
+# VitaComp – status og overlevering
+Oppdatert 16. desember 2026. Kodegrunnlag: commit 3db3c098e05e9b188d8a397c14f40af017ff599c. Denne journalen er ikke en påstand om at alle funksjoner er ferdig testet.
+
+## Start her i en ny chat
+1. Les AGENTS.md og denne filen fra main i det aktive GitHub-repoet.
+2. Hent gjeldende kildekode for oppgaven, kontroller siste commit og les endringshistorikken ved behov.
+3. Fortsett på neste oppgave nedenfor. Be bare om informasjon som faktisk mangler.
+4. Oppdater denne journalen i samme commit som endringene. Ikke lagre private brukeropplysninger her.
+
+## Aktiv app
+- URL: https://v.vitacomp.workers.dev/
+- Repo: https://github.com/hakonkavli-ux/Vitacomp-offline-mode (main)
+- Hosting: Cloudflare Workers. GitHub er kilde for publisering.
+- Firebase: Google-innlogging, Firestore, localStorage. Lokal bruk uten konto er mulig.
+- PWA: manifest, ikoner og service worker. Installerbar mobilapp, mobil/PC-visning, lys/mørk.
+- Aktive filer i js/ og css/. Gamle duplikater i rot og eldre mapper skal ikke brukes som kilde.
+- Repo er offentlig. Personlige data skal aldri lagres i GitHub. Appens sikkerhetskopiering eksporterer brukerdata separat som JSON.
+
+## Funksjonskrav
+- Start/dashboard med Kosthold, Økonomi, Trening og Helse. Områder kan velges i innstillinger. Bunnnavigasjon skal være lesbar på mobil og ta hensyn til safe area.
+- Kosthold: måltall for protein, karbohydrat, fett, energi; vitaminer/mineraler og statusfarger; BMR, aktivitetsnivå, vektmål per måned/år. Matplan, måltidsmaler, oppskrifter og tilskudd. Kalender med kopiering av måltider/planer.
+- Matvarebibliotek: én søkeboks, alfabetisk liste, fortløpende filtrering, enkel registrering av mengde, ingen unødvendige skjemaer for kjente matvarer. Spesifikke butikkprodukter og egne produkter lagres i privat bibliotek. Pris per kg/dose, prishistorikk, nettbutikk og Kassalapp-kobling.
+- Trening: felles søkbart øvelsesbibliotek med utførelse, muskelgrupper, illustrasjoner der tilgjengelig. Private programmer, ukeplan, sett, belastning, repetisjoner, progresjon. Ingen forhåndsutfylt personlig plan for nye brukere.
+- Økonomi: inntekt brutto/netto/skatt, faste/variable utgifter, lån/renter/nedbetaling, strøm per måned, mat og tilskudd som separate poster.
+- Helse: personlige målinger, historikk, blodprøver og mål. Ingen private opplysninger i delte appfiler.
+- Skanning: veiledning først, velg matvare/tilskudd, fotografer forside og næringsdeklarasjon, avlesning, kontroller/rediger, lagre i riktig bibliotek. Skal ikke automatisk registrere inntak. Ingen betaling per skanning.
+
+## Implementert i kode
+- 2 125 felles referansematvarer i js/food-reference.js (Matvaretabellen og supplerende referansevarer). Referansebiblioteket holdes utenfor brukernes synkroniserte lagring.
+- js/nutrition.js: søk, mengderegistrering, måltider, maler, oppskrifter, egne produkter og prisinformasjon. Identiske navn skjules i biblioteket uten å slette private poster.
+- js/training.js: 76 standardøvelser, 21 med eksisterende eller nye illustrasjoner. 6 nye visninger veksler mellom start/slutt, ikke ekte flytende GIF. 55 mangler illustrasjon. Behold de gamle GIF-ene. Full bildedekning er ikke viktigere enn appens funksjoner.
+- Nye kontoer: tomme personlige mat-/treningsplaner, økonomi og helsehistorikk; felles biblioteker tilgjengelig.
+- js/firebase-sync.js, js/sync-merge.js, js/backup.js: lokal lagring, privat synkronisering, treveis sammenslåing, konfliktvalg, backup, 800 KiB payload-grense. Felles referansebibliotek skal ikke inngå i eksporten.
+- js/label-scan.js: skanneveiledning, lokal OCR med Tesseract.js 6.0.1 (norsk/engelsk), henter motor og språkressurser fra CDN ved behov. Bildene behandles på enheten. Redigerbar avlest tekst og produktfelter, kontroll av mengdegrunnlag og enheter. Tvetydige verdier hoppes over. Produkt lagres privat i riktig kategori.
+- Skanning av produktnavn/pakningsstørrelse og enkelte virkestoffer er forslag, ikke garantert korrekt identifikasjon. Andre virkestoffer kan lagres som tekst. Næringsdata per dose/per 100 g krever kontroll.
+- Ingen ny betalt AI-tjeneste, server eller konto for OCR. Første skanning trenger nett. Ikke lov at OCR fungerer offline etterpå før test.
+
+## Verifisert og ikke verifisert
+- GitHub-commits: 68bb3321 (biblioteker), 8b17b870 (stabilitet og synk-status), 3db3c098 (OCR).
+- 12 simulerte kodekontroller for biblioteker, 11 for stabilitet/sammenslåing/import, 10 for OCR-parser og integrasjon bestått ved utvikling. JavaScript-syntaks kontrollert.
+- Bruker har tidligere logget inn på ny Cloudflare-adresse og hentet nettdata på mobil. Toveis faktisk synkronisering etter siste endringer er ikke bekreftet.
+- Cloudflare-publisering av siste kode er ikke bekreftet i denne chatten.
+- Ekte kamera/OCR, fysisk iPhone og full nettleserflyt er IKKE testet. Ikke rapporter dem som bestått.
+- Kassalapp og nettbutikkimport er ikke bekreftet i praktisk bruk. Prisoppdatering må testes separat. Ingen garantier om prisdekning.
+- Det finnes eldre private sikkerhetskopier; ikke erstatt eller publiser dem. Eksport av brukerens JSON er separat fra sikkerhetskopi av kode.
+
+## Neste prioriterte oppgave
+1. Brukeren ønsker å teste registrering av alle sine tilskudd. Bekreft at siste versjon er publisert. Åpne skanneikonet, velg tilskudd, les forside og etikett, kontroller dose og næringsverdier, lagre. Bekreft at produktet finnes under Tilskudd og ikke er registrert som spist. Rett faktiske feil.
+2. Test spesifikk matvare (f.eks. Grandiosa), per 100 g, og kontroller lagring under Matvarer.
+3. Test mobil/PC-synkronisering begge veier med et nytt ufarlig testprodukt. Test en separat, ny konto som ikke får andres data. Bekreft med faktisk autentisert tilgang, ikke bare kodeanalyse.
+4. Prioriter deretter matplan/navigasjon, Kassalapp/pris og resterende illustrasjoner etter brukerens ønsker.
+
+## Endringslogg
+- 2026-12-16: Bibliotek gjenopprettet fra opprinnelig referansedatabase; treningsbibliotek utvidet; nye kontoer uten personlige planer.
+- 2026-12-16: Rettet gramredigering, søk i treningsprogram, tilbakeknapp i helseinnstillinger, import og synkroniseringsfeedback.
+- 2026-12-16: OCR og skanneveiledning implementert. Venter på reell test.
+- 2026-12-16: Opprettet fast overlevering AGENTS.md og STATUS.md for videre arbeid på tvers av chatter.
