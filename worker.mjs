@@ -18,7 +18,7 @@ export default {async fetch(request,env){
  if(!env.AI)return json({error:'AI-testen er ikke aktivert.'},503);
  if(request.headers.get('Origin')!==url.origin)return json({error:'Åpne skanningen i VitaComp.'},403);
  if(!env.SCAN_LIMIT)return json({error:'Skannetjenesten er ikke klar ennå.'},503);
- const limit=await env.SCAN_LIMIT.limit({key:request.headers.get('CF-Connecting-IP')||'unknown'});if(!limit.success)return json({error:'For mange skanneforsøk. Prøv igjen om ett minutt.'},429);
+ let limit;try{limit=await env.SCAN_LIMIT.limit({key:request.headers.get('CF-Connecting-IP')||'unknown'})}catch{return json({error:'Skannens forespørselsgrense er utilgjengelig.'},503)}if(!limit.success)return json({error:'For mange skanneforsøk. Prøv igjen om ett minutt.'},429);
  const len=Number(request.headers.get('Content-Length'));if(len>4000000)return json({error:'Bildene er for store.'},413);
  try{
  const reader=request.body?.getReader();if(!reader)return json({error:'Mangler bilder.'},400);
