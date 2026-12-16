@@ -52,3 +52,12 @@ nav#navhome {
 /* Explicit physical-unit separation also works without flex-gap support. */
 #quick-register .quick-step-actions > #quick-back{margin-top:3mm!important;}
 #quick-register .quick-step-actions > #quick-next{margin-bottom:0!important;}
+
+/* Scan instructions open in a separate modal without changing form layout. */
+#quick-register #ai-help-open{display:flex!important;align-items:center;justify-content:flex-start;gap:7px;min-height:0!important;padding:7px 0!important;background:transparent!important;color:inherit!important;border:0!important;box-shadow:none!important;font-size:inherit;text-align:left;width:auto!important}
+#ai-help-open .ai-help-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%;font-size:12px;font-weight:600;line-height:1;box-sizing:border-box;flex:none}
+#ai-help-dialog{position:fixed!important;inset:0!important;margin:auto!important;width:calc(100% - 48px)!important;max-width:350px!important;height:fit-content!important;max-height:80dvh!important;padding:0!important;overflow:auto;border-radius:16px!important}
+#ai-help-dialog::backdrop{background:rgba(0,0,0,.48)}
+#ai-help-dialog .ai-help-content{padding:20px;display:flex;flex-direction:column;gap:12px}
+#ai-help-dialog h3,#ai-help-dialog p{margin:0}
+#ai-help-dialog #ai-help-close{width:100%;margin:0!important;position:static!important}
