@@ -157,3 +157,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - Neste: forbedre knebøy og bicepscurl, teste flere øvelser (benkpress, sidehev, nedtrekk), kontrollere anatomi, grep og leddbaner visuelt. Etabler repeterbar eksport til GIF/MP4/WebP og interaktiv 3D; valider kvalitet før salg. Behold gamle appillustrasjoner inntil nye godkjennes.
 
 - 2026-12-16: Kyllinglårfilet er utbeinet overlår (Matprat). Visningsnavn for Matvaretabellen m03.333 og m03.394 endret til Kyllinglårfilet, uten skinn, rå / ovnsstekt. Originale navn beholdt som søkealiaser, ID-er, næringsdata, egne navn og historiske snapshots uendret. Syntaks/cache og fire simulerte navne-/datakontroller bestått. Fysisk UI, offline og Cloudflare-deploy ikke verifisert.
+
+- 2026-12-16: Bruker presiserte navneformatet Kylling, lårfilet uten skinn, rå / ovnsstekt, i samsvar med øvrige matvarer. Søkealias kyllinglårfilet beholdt/lagt til. Kun visningsnavn og søk endret; ID, næringsdata og historikk uendret. JS-syntaks og cache-referanser kontrollert; fysisk UI og deploy ikke verifisert.

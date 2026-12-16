@@ -12,7 +12,7 @@ function adoptCatalog(data){const objects=new Map(catalog.map(x=>[x.id,x]));cata
 function persistCatalog(){const merged=mergeCatalog(catalog,readCatalog(),catalogBase);const raw=JSON.stringify(merged);localStorage.setItem(FOOD_KEY,raw);if(localStorage.getItem(FOOD_KEY)!==raw)throw Error('Produktlagring kunne ikke bekreftes');adoptCatalog(merged);}
 function refreshCatalog(){try{const disk=readCatalog();const merged=mergeCatalog(catalog,disk,catalogBase);if(JSON.stringify(merged)===JSON.stringify(disk))adoptCatalog(disk);else persistCatalog()}catch{}}
 function store(){try{persistCatalog();for(const [k,v] of [['vc-beta1-vk23-meals',meals],['vc-beta1-vk23-templates',templates]])localStorage.setItem(k,JSON.stringify(v));return true}catch{toast('Lagring mislyktes');return false}}
-const referenceNames={'m03.333':'Kyllinglårfilet, uten skinn, rå','m03.394':'Kyllinglårfilet, uten skinn, ovnsstekt'};
+const referenceNames={'m03.333':'Kylling, lårfilet uten skinn, rå','m03.394':'Kylling, lårfilet uten skinn, ovnsstekt'};
 const referenceOriginalNames={'m03.333':'Kylling, overlår (lår uten lårklubbe), uten skinn, rå','m03.394':'Kylling, overlår (lår uten lårklubbe), uten skinn, ovnsstekt'};
 const reference=new Map((window.VC_REFERENCE_FOODS||[]).map(f=>[f.id,{...f,name:referenceNames[f.id]||f.name,price:null,history:[]}]));
 function displayReferenceName(f){return referenceNames[f.id]&&f.name===referenceOriginalNames[f.id]?{...f,name:referenceNames[f.id]}:f}
@@ -20,7 +20,7 @@ for(const f of catalog){const r=reference.get(f.id);if(r){f.n={...r.n,...(f.n||{
 const food=id=>{const f=catalog.find(f=>f.id===id)||reference.get(id);return f?displayReferenceName(f):f};
 const normFood=s=>String(s||'').toLocaleLowerCase('nb-NO').trim().replace(/\s+/g,' ');
 function allFoods(){refreshCatalog();let owned=new Set(catalog.map(f=>f.id)),a=[...catalog,...[...reference.values()].filter(f=>!owned.has(f.id))],seen=new Set();return a.map(displayReferenceName).filter(f=>{let k=(f.recipe?'recipe':f.supplement?'supp':'food')+':'+normFood(f.name);if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>a.name.localeCompare(b.name,'nb'))}
-function findFoods(list,q){let words=normFood(q).split(' ').filter(Boolean);let hits=list.filter(f=>words.every(w=>normFood(f.name+' '+(referenceOriginalNames[f.id]||'')).includes(w)));if(!words.length)return hits;let term=normFood(q),rank=f=>normFood(f.name)===term?0:normFood(f.name).startsWith(term)?1:2;return hits.sort((a,b)=>rank(a)-rank(b)||a.name.localeCompare(b.name,'nb'))}
+function findFoods(list,q){let words=normFood(q).split(' ').filter(Boolean);let hits=list.filter(f=>words.every(w=>normFood(f.name+' '+(referenceOriginalNames[f.id]||'')+' '+(referenceNames[f.id]?'kyllinglårfilet':'')).includes(w)));if(!words.length)return hits;let term=normFood(q),rank=f=>normFood(f.name)===term?0:normFood(f.name).startsWith(term)?1:2;return hits.sort((a,b)=>rank(a)-rank(b)||a.name.localeCompare(b.name,'nb'))}
 function personalize(f){let p=catalog.find(x=>x.id===f.id);if(p)return p;p=clone(f);catalog.push(p);return p}
 const validQty=x=>Number.isFinite(Number(x))&&Number(x)>0;
 function doseUnit(label){let m=String(label||'').trim().match(/^(?:per\s+)?(\d+)\s*(kapsel|kapsler|kapseler|tablett|tabletter|capsules?|tablets?|softgels?)(?=\s|$|[.,;])/i);return m&&+m[1]>0?{count:+m[1],name:/table/i.test(m[2])?'Tabletter':'Kapsler'}:null}
