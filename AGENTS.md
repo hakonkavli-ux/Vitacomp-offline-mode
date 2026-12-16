@@ -23,3 +23,9 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 
 ## Regresjonskrav
 - Oppdateringer skal bevare eksisterende brukerdata, funksjoner og design på tvers av kosthold, økonomi, trening og helse. Ikke endre lagringsnøkler eller datastruktur uten bakoverkompatibilitet og kontrollert migrering. Test bevaring av data og eksisterende funksjoner ved relevante endringer; oppgi hva som ikke er verifisert. Eldre appinstanser skal ikke overskrive nyere registreringer.
+
+## Kontinuerlig overlevering mellom chatter
+- Oppdater STATUS.md fortløpende som en obligatorisk del av arbeidet, uten at bruker skal måtte be om det. Registrer også avtalte, utestående oppgaver og brukerbekreftede observasjoner selv om implementering ikke er ferdig. Oppdater AGENTS.md ved nye varige arbeidskrav.
+- Ved ny chat: les AGENTS.md og STATUS.md fra gjeldende main før endringer. Bruk siste kode som fasit, ikke antakelser fra tidligere samtaler. Marker utestående arbeid tydelig og fortsett derfra.
+- Bruker har observert at oppdateringer kan bruke omtrent to minutter før de vises på mobilen. Dette er en observasjon, ikke en garantert publiseringstid. Kontroller versjon, Cloudflare-publisering og eventuell offline-cache før samme feil rettes på nytt. Ikke slett lokal lagring eller tving omstart av et aktivt registreringsskjema for å hente ny kode.
+- Overleveringsfiler er offentlig prosjektinformasjon, ikke sikkerhetskopier av private brukerdata. Behold personlige opplysninger i privat lagring.

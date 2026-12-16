@@ -91,3 +91,15 @@ Oppdatert 16. desember 2026. Kodegrunnlag: commit 3db3c098e05e9b188d8a397c14f40a
 - 2026-12-16: Neste og Avbryt i registreringsskjermen redusert fra nominelt 46 px til 32 px høyde (ca. 30 %), med redusert vertikal padding, uendret full bredde og 3 mm avstand. Kun avgrenset CSS-endring og cacheversjon. Referanser og service worker-syntaks kontrollert. Mobilvisning og publisering ikke verifisert.
 
 - 2026-12-16: Hvordan skanne? erstattet fra nedtrekksfelt til separat modal popup med omkranset spørsmålstegn. Lukking med Lukk, Escape eller klikk på bakgrunn beholder registreringsskjemaet. Veiledningens tekst og tekststørrelse beholdt; ingen endring i skanning, data eller øvrige knapper. Syntaks, markup og cache kontrollert. Fysisk mobilvisning og deploy ikke bekreftet.
+
+## Utestående ved overlevering – 2026-12-16
+Gjeldende appkode før denne dokumentasjonsoppdateringen: f2e3a417b549a3a203a08c261abf3974a1b27a1a. Bruker har observert forsinkelse på opptil omtrent to minutter fra endring til synlig mobilversjon. Årsaken er ikke verifisert; skill mellom GitHub, Cloudflare og service worker/cache.
+
+Neste avtalte oppgaver (ikke implementert ennå):
+- Når både forside og næringsdeklarasjon er fotografert, start avlesning automatisk. Ved bare ett bilde behold manuell Les etikett med bekreftelse om manglende bilde. Behold fremdriftsindikator og automatisk overgang til produktinformasjon etter vellykket avlesning eller nettimport.
+- Trinn 2: Tilbake-knapp skal ha samme visuelle størrelse som Neste og Avbryt på trinn 1 (32 px høyde, full bredde, 3 mm avstand ved tilstøtende handlingsknapper).
+- Trinn 2: liten knapp Ta nytt bilde, slik at dårlig skanning kan gjøres om. Behold øvrig innskrevet produktinformasjon og eksisterende data; unngå automatisk overskriving av manuelt korrigerte verdier.
+- Hvordan skanne skal ha kun ett spørsmålstegn, i sirkel etter teksten, ikke et ekstra spørsmålstegn før teksten. Behold separat popup og tekststørrelse.
+- Kontroller oppdateringsflyten uten å risikere tap av pågående skjema eller lokale data; ingen automatisk tvungen reload midt i registrering.
+
+Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminnelse. Ingen appkode endret i denne dokumentasjonscommitten.
