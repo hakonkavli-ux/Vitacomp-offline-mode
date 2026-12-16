@@ -53,3 +53,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Behold dose som valg. Vis deklarert mengde per dose ved produktnavnet i mengdedialog og ingrediensredigering, samt beregnet fysisk mengde ved siden av antall doser. Oppdater omregningen når mengde endres. Bruk kun deklarert dosegrunnlag, ikke antatt masse. Samme visning i oppskrift og matplan; ingen endring av intern doseberegning eller historiske data.
 
 - Legg til måltid skal gi direkte tilgang til lagrede oppskrifter. I nytt/redigert måltid skal ingrediensvelgeren tilby matvarer, oppskrifter og tilskudd, med tydelige kategorier. Behold måltidsmaler og eksisterende mengdeberegning. Oppskriftsredigering skal fortsatt hindre rekursive oppskrifter.
+
+- Kalenderens dag-/ukeknapp Legg til måltid skal også ha tilgang til oppskrifter via den generelle hurtigvelgeren, ikke bare via en separat oppskriftsknapp eller måltidsmal. Test alle innganger ved endring av velgeren.
