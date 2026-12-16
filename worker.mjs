@@ -10,8 +10,44 @@ function validateResult(raw){
  for(const row of value.rows.slice(0,100)){if(!row||!Object.hasOwn(UNITS,row.key)||!Number.isFinite(row.value)||row.value<0||row.value>1e9)continue;const unit=clean(row.unit,10).toLowerCase().replace(/[µμ]/g,'u').replace('mcg','ug').replace(/^ie$/,'iu');if(!['g','mg','ug','kcal','iu'].includes(unit)||unit==='iu'&&row.key!=='d'||unit==='kcal'&&row.key!=='kcal'||row.key==='kcal'&&unit!=='kcal')continue;if(seen.has(row.key)){duplicates.add(row.key);continue}seen.add(row.key);rows.push({key:row.key,value:row.value,unit,label:clean(row.label,120)})}
  return {name:clean(value.name,160),basis:clean(value.basis,120),packCount:Number.isInteger(value.packCount)&&value.packCount>0&&value.packCount<100000?value.packCount:null,rows:rows.filter(row=>!duplicates.has(row.key)),notes:clean(value.notes,1000)};
 }
+
+const PRODUCT_HOSTS=new Set(['bodystore.no','www.bodystore.no','vitaminx.no','www.vitaminx.no','iherb.com','www.iherb.com','no.iherb.com','eu.iherb.com','rawfoodshop.no','www.rawfoodshop.no']);
+function productURL(raw){
+ const u=new URL(raw);
+ if(u.protocol!=='https:'||u.username||u.password||u.port||!PRODUCT_HOSTS.has(u.hostname))throw Error('Ustøttet nettbutikk.');
+ if(u.hostname.includes('bodystore')&&!/\.html$/i.test(u.pathname)||u.hostname.includes('vitaminx')&&!/\/products\/[^/]+\/?$/.test(u.pathname)||u.hostname.includes('iherb')&&!/^\/pr\//.test(u.pathname))throw Error('Bruk en produktlenke.');
+ const q=new URLSearchParams();for(const [k,v] of u.searchParams)if(/^(variant|pid|dwvar_[\w]+_(?:flavor|size))$/.test(k)&&/^[\w.-]{1,80}$/.test(v))q.set(k,v);u.search=q.toString();u.hash='';return u;
+}
+async function boundedBody(body,max){
+ if(!body)throw Error('Tom forespørsel.');
+ const reader=body.getReader();let size=0;const chunks=[];
+ try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>max)throw Error('For mye data.');chunks.push(value)}}finally{await reader.cancel().catch(()=>{})}
+ const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength}return bytes;
+}
+async function productInfo(request,env){
+ const own=new URL(request.url).origin;
+ if(request.method==='GET')return json({available:Boolean(env.PRODUCT_LIMIT)});
+ if(request.method!=='POST')return json({error:'Metode ikke støttet.'},405);
+ if(request.headers.get('Origin')!==own)return json({error:'Åpne nettimport i VitaComp.'},403);
+ if(!env.PRODUCT_LIMIT)return json({error:'Nettimport er ikke klar ennå.'},503);
+ let u;try{const body=JSON.parse(new TextDecoder().decode(await boundedBody(request.body,4096)));if(typeof body.url!=='string'||body.url.length>2048)throw Error('Ugyldig lenke.');u=productURL(body.url)}catch{return json({error:'Bruk en gyldig produktlenke fra en støttet nettbutikk.'},400)}
+ try{const result=await env.PRODUCT_LIMIT.limit({key:request.headers.get('CF-Connecting-IP')||'unknown'});if(!result.success)return json({error:'For mange nettbutikkoppslag. Prøv igjen om ett minutt.'},429)}catch{return json({error:'Nettimportens forespørselsgrense er utilgjengelig.'},503)}
+ try{
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+  try{for(let i=0;i<4;i++){
+   const res=await fetch(u.href,{redirect:'manual',signal:controller.signal,headers:{Accept:'text/html,application/xhtml+xml','Accept-Language':'nb-NO,nb;q=0.9,en;q=0.7'}});
+   if([301,302,303,307,308].includes(res.status)){const loc=res.headers.get('Location');await res.body?.cancel();if(!loc)throw Error('Ugyldig omdirigering.');u=productURL(new URL(loc,u).href);continue}
+   if(!res.ok){await res.body?.cancel();return json({error:'Nettbutikken svarte med HTTP '+res.status+'.'},502)}
+   if(!/text\/html|application\/xhtml\+xml/i.test(res.headers.get('Content-Type')||'')){await res.body?.cancel();return json({error:'Nettbutikken leverte ikke en produktside.'},502)}
+   const data=await boundedBody(res.body,3500000);
+   return new Response(data,{headers:{'Content-Type':'application/octet-stream','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox",'Content-Disposition':'attachment; filename="product-data.txt"','Cache-Control':'no-store','X-Product-URL':u.href}});
+  }return json({error:'For mange omdirigeringer.'},502)}finally{clearTimeout(timer)}
+ }catch{return json({error:'Kunne ikke hente produktsiden. Nettbutikken kan ha blokkert oppslaget.'},502)}
+}
+
 export default {async fetch(request,env){
  const url=new URL(request.url);
+ if(url.pathname==='/api/product-info')return productInfo(request,env);
  if(url.pathname!=='/api/label-scan')return env.ASSETS.fetch(request);
  if(request.method==='GET')return json({available:Boolean(env.AI&&env.SCAN_LIMIT),model:MODEL});
  if(request.method!=='POST')return json({error:'Metode ikke støttet.'},405);
