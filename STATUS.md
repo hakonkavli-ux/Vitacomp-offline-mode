@@ -55,3 +55,5 @@ Oppdatert 16. desember 2026. Kodegrunnlag: commit 3db3c098e05e9b188d8a397c14f40a
 - 2026-12-16: Rettet gramredigering, søk i treningsprogram, tilbakeknapp i helseinnstillinger, import og synkroniseringsfeedback.
 - 2026-12-16: OCR og skanneveiledning implementert. Venter på reell test.
 - 2026-12-16: Opprettet fast overlevering AGENTS.md og STATUS.md for videre arbeid på tvers av chatter.
+
+- 2026-12-16: Brukeren rapporterte at skanneikonet på mobil reagerte visuelt uten å åpne noe. Veiledningen er nå uavhengig av OCR-modulen, skanning kan laste modulen på nytt ved behov, og relevante skript har versjonsstyrte URL-er i HTML og offline-cache. Viser konkret feilstatus hvis funksjonen mangler. Årsak på fysisk mobil ikke bekreftet. Ny mobiltest gjenstår; offentlig Cloudflare-adresse kunne ikke åpnes fra verktøyene i denne økten.
