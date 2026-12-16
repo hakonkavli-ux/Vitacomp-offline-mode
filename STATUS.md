@@ -87,3 +87,5 @@ Oppdatert 16. desember 2026. Kodegrunnlag: commit 3db3c098e05e9b188d8a397c14f40a
 - 2026-12-16: Mobilrapport om kollisjon mellom Neste og Avbryt i skanning. Samlet begge i samme vertikale handlingsgruppe på trinn 1, med separate fullbreddeknapper, 12 px avstand og minst 46 px høyde. Trinn 2 skjuler hele gruppen. Ingen endring i lagring, skanning eller andre skjermer. Syntaks og cache-referanser kontrollert; fysisk mobilvisning og deploy ikke verifisert.
 
 - 2026-12-16: Bruker opplever fortsatt for liten avstand mellom Neste og Avbryt på mobil. Erstattet flex-gap med eksplisitt 3 mm toppmarg på Avbryt, avgrenset til registreringsskjermens knappegruppe. Versjonert CSS/cache. Ingen endring i funksjonalitet eller data. Kode/referanser kontrollert; faktisk fysisk avstand på mobil og publisering ikke bekreftet.
+
+- 2026-12-16: Neste og Avbryt i registreringsskjermen redusert fra nominelt 46 px til 32 px høyde (ca. 30 %), med redusert vertikal padding, uendret full bredde og 3 mm avstand. Kun avgrenset CSS-endring og cacheversjon. Referanser og service worker-syntaks kontrollert. Mobilvisning og publisering ikke verifisert.

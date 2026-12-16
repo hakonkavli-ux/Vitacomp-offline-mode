@@ -46,7 +46,7 @@ nav#navhome {
 
 /* Registration actions stay in normal flow, with separate touch targets. */
 #quick-register .quick-step-actions{display:flex!important;flex-direction:column!important;gap:0!important;align-items:stretch!important;margin:18px 0 8px!important;padding:0 0 8px!important;position:static!important;width:100%;box-sizing:border-box}
-#quick-register .quick-step-actions>button{position:static!important;inset:auto!important;transform:none!important;display:block!important;float:none!important;width:100%!important;min-height:46px;box-sizing:border-box;margin:0!important;flex:none!important}
+#quick-register .quick-step-actions>button{position:static!important;inset:auto!important;transform:none!important;display:block!important;float:none!important;width:100%!important;height:32px!important;min-height:32px!important;padding:3px 12px!important;line-height:1.2!important;box-sizing:border-box;margin:0!important;flex:none!important}
 #quick-register #quick-step-source[hidden],#quick-register #quick-step-details[hidden]{display:none!important}
 
 /* Explicit physical-unit separation also works without flex-gap support. */
