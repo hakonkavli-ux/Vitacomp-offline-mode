@@ -51,3 +51,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Egne tilskudd skal kunne redigeres fra produktdetaljen. Behold produkt-ID, pris-/butikkhistorikk og historiske måltidssnapshots. Ikke opprett duplikat ved redigering. Vis næring og pris per registrert dose i editoren.
 
 - Behold dose som valg. Vis deklarert mengde per dose ved produktnavnet i mengdedialog og ingrediensredigering, samt beregnet fysisk mengde ved siden av antall doser. Oppdater omregningen når mengde endres. Bruk kun deklarert dosegrunnlag, ikke antatt masse. Samme visning i oppskrift og matplan; ingen endring av intern doseberegning eller historiske data.
+
+- Legg til måltid skal gi direkte tilgang til lagrede oppskrifter. I nytt/redigert måltid skal ingrediensvelgeren tilby matvarer, oppskrifter og tilskudd, med tydelige kategorier. Behold måltidsmaler og eksisterende mengdeberegning. Oppskriftsredigering skal fortsatt hindre rekursive oppskrifter.
