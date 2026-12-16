@@ -23,7 +23,7 @@ Oppdatert 16. desember 2026. Kodegrunnlag: commit 3db3c098e05e9b188d8a397c14f40a
 - Trening: felles søkbart øvelsesbibliotek med utførelse, muskelgrupper, illustrasjoner der tilgjengelig. Private programmer, ukeplan, sett, belastning, repetisjoner, progresjon. Ingen forhåndsutfylt personlig plan for nye brukere.
 - Økonomi: inntekt brutto/netto/skatt, faste/variable utgifter, lån/renter/nedbetaling, strøm per måned, mat og tilskudd som separate poster.
 - Helse: personlige målinger, historikk, blodprøver og mål. Ingen private opplysninger i delte appfiler.
-- Skanning: veiledning først, velg matvare/tilskudd, fotografer forside og næringsdeklarasjon, avlesning, kontroller/rediger, lagre i riktig bibliotek. Skal ikke automatisk registrere inntak. Ingen betaling per skanning.
+- Skanning er tatt ut av aktiv app etter gjentatte dårlige mobilresultater. Manuell registrering og nettbutikkimport beholdes. Ikke reaktiver OCR uten dokumentert god kvalitet og brukerens godkjenning.
 
 ## Implementert i kode
 - 2 125 felles referansematvarer i js/food-reference.js (Matvaretabellen og supplerende referansevarer). Referansebiblioteket holdes utenfor brukernes synkroniserte lagring.
@@ -31,9 +31,7 @@ Oppdatert 16. desember 2026. Kodegrunnlag: commit 3db3c098e05e9b188d8a397c14f40a
 - js/training.js: 76 standardøvelser, 21 med eksisterende eller nye illustrasjoner. 6 nye visninger veksler mellom start/slutt, ikke ekte flytende GIF. 55 mangler illustrasjon. Behold de gamle GIF-ene. Full bildedekning er ikke viktigere enn appens funksjoner.
 - Nye kontoer: tomme personlige mat-/treningsplaner, økonomi og helsehistorikk; felles biblioteker tilgjengelig.
 - js/firebase-sync.js, js/sync-merge.js, js/backup.js: lokal lagring, privat synkronisering, treveis sammenslåing, konfliktvalg, backup, 800 KiB payload-grense. Felles referansebibliotek skal ikke inngå i eksporten.
-- js/label-scan.js: skanneveiledning, lokal OCR med Tesseract.js 6.0.1 (norsk/engelsk), henter motor og språkressurser fra CDN ved behov. Bildene behandles på enheten. Redigerbar avlest tekst og produktfelter, kontroll av mengdegrunnlag og enheter. Tvetydige verdier hoppes over. Produkt lagres privat i riktig kategori.
-- Skanning av produktnavn/pakningsstørrelse og enkelte virkestoffer er forslag, ikke garantert korrekt identifikasjon. Andre virkestoffer kan lagres som tekst. Næringsdata per dose/per 100 g krever kontroll.
-- Ingen ny betalt AI-tjeneste, server eller konto for OCR. Første skanning trenger nett. Ikke lov at OCR fungerer offline etterpå før test.
+- Tidligere OCR-modul er ikke aktiv eller lastet av appen. Kildekoden beholdes som historikk; ingen skanneknapper eller OCR-krav ved lagring.
 
 ## Verifisert og ikke verifisert
 - GitHub-commits: 68bb3321 (biblioteker), 8b17b870 (stabilitet og synk-status), 3db3c098 (OCR).
@@ -45,7 +43,7 @@ Oppdatert 16. desember 2026. Kodegrunnlag: commit 3db3c098e05e9b188d8a397c14f40a
 - Det finnes eldre private sikkerhetskopier; ikke erstatt eller publiser dem. Eksport av brukerens JSON er separat fra sikkerhetskopi av kode.
 
 ## Neste prioriterte oppgave
-1. Brukeren ønsker å teste registrering av alle sine tilskudd. Bekreft at siste versjon er publisert. Åpne skanneikonet, velg tilskudd, les forside og etikett, kontroller dose og næringsverdier, lagre. Bekreft at produktet finnes under Tilskudd og ikke er registrert som spist. Rett faktiske feil.
+1. Bekreft at siste versjon er publisert. Registrer et tilskudd manuelt under Kosthold > Bibliotek > Tilskudd. Kontroller at produktet lagres uten dato og ikke registreres som spist. Test på fysisk mobil og PC.
 2. Test spesifikk matvare (f.eks. Grandiosa), per 100 g, og kontroller lagring under Matvarer.
 3. Test mobil/PC-synkronisering begge veier med et nytt ufarlig testprodukt. Test en separat, ny konto som ikke får andres data. Bekreft med faktisk autentisert tilgang, ikke bare kodeanalyse.
 4. Prioriter deretter matplan/navigasjon, Kassalapp/pris og resterende illustrasjoner etter brukerens ønsker.
@@ -61,3 +59,5 @@ Oppdatert 16. desember 2026. Kodegrunnlag: commit 3db3c098e05e9b188d8a397c14f40a
 - 2026-12-16: Mobiltesten bekreftet at skanneveiledningen åpnet og OCR prosesserte, men produktnavnet var uforståelig og ingen næringsverdier ble fylt ut. Rettet automatisk utfylling ved valg av mengdegrunnlag, tydelig nulltreffstatus, konservativt navneforslag, bildeorientering/oppskalering og alternativ kontrast/segmentering. Tidligere automatisk utfylte verdier fjernes ved ny tolkning uten å overskrive manuelt endrede felt. Lagring av bibliotekprodukt krever ikke inntaksdato og gir bekreftelse. Reell OCR-kvalitet på fysisk mobil er fortsatt ikke verifisert; ingen testbilder fra brukeren tilgjengelige.
 
 - 2026-12-16: Omega-3 totalt beholdt (o3), nye separate næringsfelt EPA (epa), DHA (dha) og Andre omega-3-fettsyrer (o3other), alle i gram. META-styrte registreringsfelt, produktdetaljer, matplan og egne mål får feltene automatisk. OCR gjenkjenner norske/engelske betegnelser og konverterer mg til g. Total utledes kun når alle tre delverdier er kjent; andre utledes fra total minus EPA og DHA når disse er kjent og konsistente. Eksisterende referansevarer med bare total beholdes uten oppdiktet fordeling. Manuell registrering bruker samme utledning. Ingen nye automatiske individuelle dagsmål. 15 simulerte parser-, syntaks- og cachekontroller bestått. Fysisk mobil, nettleser og Cloudflare-publisering ikke verifisert. Neste: test reell etikett og lagring av tilskudd.
+
+- 2026-12-16: Brukeren rapporterte at Lagre-knappen bare blinket og OCR fortsatt var svært dårlig. Fjernet OCR fra aktiv UI, HTML, cache og lagringskrav; beholdt gammel modul som inaktiv historikk. Registreringsskjema bruker eksplisitt validering med synlig feiltekst, åpner felt i lukket detaljseksjon, deaktiverer skjulte dato-/mengdefelt ved biblioteklagring, lagrer bibliotekprodukt separat i eksisterende localStorage-nøkkel og beholder skjema ved lagringsfeil. Avbryter ventende nettimport ved lagring. 17 simulerte syntaks-, referanse-, cache- og faktiske submit-handler-kontroller bestått (inkl. lagring uten dato, omega-3, ugyldig felt og lagringsfeil). Årsaken til den konkrete fysiske mobilfeilen er ikke bekreftet; nettleser, fysisk mobil og Cloudflare-publisering er ikke verifisert. Neste: reell manuell lagring og synkroniseringstest.
