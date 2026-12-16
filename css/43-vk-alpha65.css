@@ -1,0 +1,8 @@
+
+#training-test .vkt-link,html[data-vk-theme=dark] #training-test .vkt-link{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--vk-positive)!important}
+#training-test .vkt-summary h2{background:transparent!important;border:0!important;box-shadow:none!important}
+#training-test .vkt-timer{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:3px 0 9px;padding:5px 0;border-bottom:1px solid #93b69d66}
+#training-test .vkt-timer-value{font-size:19px;font-weight:750;font-variant-numeric:tabular-nums;margin-right:auto;color:var(--vk-foreground);padding-left:4px}
+#training-test .vkt-timer button{font-size:12px;padding:5px 10px;min-width:34px}
+#training-test .vkt-timer button[data-timer-start]{background:#20583c;color:white;border-color:#20583c;min-width:65px}
+#training-test .vkt-timer-ended .vkt-timer-value{color:var(--vk-positive)}

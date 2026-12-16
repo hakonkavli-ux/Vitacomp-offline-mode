@@ -1,0 +1,11 @@
+
+#cal-content .daily-meals .cal-meals{grid-template-columns:minmax(0,1fr);gap:5px;margin:4px 0}
+#cal-content .daily-meals .cal-meal{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:8px 10px!important;text-align:left;min-width:0;overflow:hidden;background:#e8f1e9!important;color:#20583c!important}
+#cal-content .vk-meal-line{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;line-height:1.25}
+#cal-content .vk-meal-line b{font-size:13px;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+#cal-content .vk-meal-line .vk-meal-time{font-size:10px;font-weight:400;flex:none}
+#cal-content .vk-meal-line .vk-meal-kcal{margin-left:auto;font-size:12px;font-weight:700;flex:none}
+#cal-content .vk-meal-preview{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-size:11px!important;line-height:1.25;color:#52695a!important}
+html #cal-content .vk-plan-tools button[data-repeat],html #cal-content .vk-plan-tools button[data-copy]{background:#fff!important;background-image:none!important;color:#20583c!important;border:1px solid #438c67!important;box-shadow:none!important;padding:6px 8px!important}
+html[data-vk-theme=dark] #cal-content .vk-plan-tools button[data-repeat],html[data-vk-theme=dark] #cal-content .vk-plan-tools button[data-copy]{background:#141b17!important;background-image:none!important;color:#89bc98!important;border:1px solid #438c67!important}
+#cal-content .vk-add-meal-row .cal-add{background:#20583c!important;color:white!important;border:1px solid #20583c!important;padding:6px 10px!important}

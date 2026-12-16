@@ -1,0 +1,29 @@
+/* Reserve an explicit grid row for the tabs; the raised home icon must not
+   force the row taller than the fixed navigation bar on small screens. */
+  :root { --vk-nav-safe-bottom: env(safe-area-inset-bottom, 0px); }
+  nav#navhome {
+    bottom: 0;
+    height: calc(65px + var(--vk-nav-safe-bottom));
+    padding: 3px 4px calc(5px + var(--vk-nav-safe-bottom)) !important;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  nav#navhome button:not(.dash-homebtn) {
+    min-height: 0;
+    align-self: stretch;
+    padding: 3px 0;
+  }
+  nav#navhome button:not(.dash-homebtn) > span:last-child {
+    flex-shrink: 0;
+  }
+  body {
+    padding-bottom: calc(94px + var(--vk-nav-safe-bottom)) !important;
+  }
+  #toast { bottom: calc(76px + var(--vk-nav-safe-bottom)); }
+
+/* iOS home-screen web apps: keep labels above the home indicator even
+   if Safari reports a zero inset during launch. */
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: standalone) and (max-width: 599px) {
+    :root { --vk-nav-safe-bottom: max(20px, env(safe-area-inset-bottom, 0px)); }
+  }
+}

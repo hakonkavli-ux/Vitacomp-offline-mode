@@ -1,0 +1,5 @@
+(()=>{'use strict';
+const key='vitacomp-connection-mode';
+function mode(){try{return localStorage.getItem(key)||'local'}catch{return 'local'}}
+window.VCConnection={mode,set(v){if(!['local','kassal','server'].includes(v))throw Error('Ugyldig modus');localStorage.setItem(key,v)},allows(source){return source==='kassal'?['kassal','server'].includes(mode()):mode()==='server'},open(){modal('Prisoppdatering',`<div class="dash-settings"><label class="cal-field">Nettbaserte prisfunksjoner<select id="vc-connection"><option value="local">Av – kun lagrede priser</option><option value="kassal">Kassalapp – direkte oppslag</option><option value="server">Kassalapp og nettbutikkimport (krever server)</option></select></label><p class="note">Budsjett, kosthold, trening, helse og synkronisering fungerer uavhengig av dette valget. Vanlige varer sjekkes månedlig når prisoppdatering er aktivert.</p></div>`);let e=document.getElementById('vc-connection');e.value=mode();e.onchange=()=>{this.set(e.value);toast('Prisinnstilling lagret')}}};
+})();

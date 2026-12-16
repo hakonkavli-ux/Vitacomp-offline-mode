@@ -1,0 +1,5 @@
+
+html:not([data-vk-theme=dark]) nav#navhome .dash-homebtn img{border:3px solid #20583c!important;box-sizing:border-box}
+html:not([data-vk-theme=dark]) #cal-content .cal-card.cal-day.week-has:has(.cal-dayhead:not(.day-no-totals)){background:#c8dfce!important;border-color:#8eaf97!important}
+html:not([data-vk-theme=dark]) #cal-content .cal-day:not(.daily-meals) .cal-meal{background:#f5faf6!important;border-color:#a9c5b0!important}
+html:not([data-vk-theme=dark]) #cal-content .cal-day > button.cal-add{background:#20583c!important;color:#fff!important;border:1px solid #20583c!important}
