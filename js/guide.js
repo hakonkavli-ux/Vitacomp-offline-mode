@@ -1,55 +1,61 @@
 (()=>{'use strict';
-const defs={"food":{"name":"Kosthold","steps":[{"title":"Start med matvarene dine","text":"I Bibliotek kan du velge fra Matvaretabellen eller registrere egne matvarer og tilskudd. Ved registrering kan du bruke en støttet nettbutikklenke, produktbilder eller fylle inn informasjonen selv. Kontroller alltid næringsverdiene før du lagrer.","action":"foodLibrary"},{"title":"Oppskrifter du allerede bruker","text":"Under Bibliotek → Oppskrifter kan du opprette en oppskrift eller importere fra en støttet oppskriftslenke, tekst eller bilder. Kontroller ingrediensene, mengdene og antall porsjoner. Word, Excel og tekstbasert PDF har også importvalg, men dokumentlesingen er foreløpig ikke ferdig testet."},{"title":"Matplan og personlige mål","text":"Legg matvarer og oppskrifter inn i matplanen. Registrer det du faktisk spiser, for eksempel to stykker av en oppskrift. Næringsmål kan angis i profilen; du kan bruke matplanen også uten å ha satt mål.","action":"profile"}]},"training":{"name":"Trening","steps":[{"title":"Bruk et program du har fra før","text":"Åpne Programmer og velg Importer treningsprogram. Du kan lime inn tekst, velge bilder eller en tekstfil. Importer én økt om gangen og kontroller sett og repetisjoner. Word, Excel og PDF har også filvalg, men dokumentlesingen er foreløpig ikke ferdig testet.","action":"programs"},{"title":"Bygg ditt eget øvelsesbibliotek","text":"Under Øvelser kan du finne eksisterende øvelser, registrere egne eller importere en liste. Gjenbruk en passende øvelse fremfor å lage duplikater.","action":"exercises"},{"title":"Planlegg og registrer","text":"Velg treningsprogram for hver ukedag i Programmer. Under Treningsdag registrerer du faktisk belastning, repetisjoner eller sekunder. Du trenger ikke å angi et personlig mål for å komme i gang."}]},"health":{"name":"Helse","steps":[{"title":"Velg det du vil følge","text":"Innstillingene for målinger lar deg velge hvilke målinger du ønsker og hvor ofte de skal registreres. Du trenger ikke fylle inn alle.","action":"healthConfig"},{"title":"Registrer målinger","text":"Bruk + Målinger for å registrere nye verdier. Velg en måling for å se graf og historikk. Måleverdier kan registreres selv om du ikke har definert et mål.","action":"healthBatch"},{"title":"Personlige mål","text":"I profilen kan du legge inn eller endre personlige mål og grunnopplysninger. Helsefanen fungerer også uten disse.","action":"profile"}]},"finance":{"name":"Økonomi","steps":[{"title":"Start med inntektene","text":"Trykk på Inntekter for å registrere eller redigere inntekten din. Fyll inn det du kjenner til; du trenger ikke et komplett budsjett for å starte."},{"title":"Legg inn utgifter","text":"Trykk på Utgifter for å registrere faste og variable beløp. Matkostnader fra matplanen vises i budsjettet når priser er kjent. Ufullstendige beløp markeres i oversikten."},{"title":"Følg utviklingen","text":"Velg dag, uke, måned eller år for å se budsjettet. Du kan også registrere sparing og lån. Oppdater opplysningene etter hvert som du får dem."}]}};
+const defs={"food":{"name":"Kosthold","steps":[["[data-food-view=\"plan\"]","Planlegg og registrer måltider."],["[data-food-view=\"library\"]","Finn matvarer, oppskrifter og tilskudd."]]},"food.plan":{"name":"Matplan","steps":[["[data-add]","Legg til et måltid."],["[data-repeat]","Gjenta måltider på flere dager."],["[data-foods]","Åpne matvarebiblioteket."]]},"food.library":{"name":"Bibliotek","steps":[["[data-library-kind=\"food\"]","Finn og registrer matvarer."],["[data-library-kind=\"recipe\"]","Opprett eller importer oppskrifter."],["[data-library-kind=\"templates\"]","Gjenbruk måltidsmaler."],["[data-library-kind=\"supp\"]","Registrer kosttilskudd."]]},"food.food":{"name":"Matvarer","steps":[["#library-new","Registrer med nettlenke, bilde eller manuelt."],["#library-search","Søk etter en matvare."]]},"food.recipe":{"name":"Oppskrifter","steps":[["#library-new","Opprett eller importer en oppskrift."],["#library-search","Finn lagrede oppskrifter."]]},"food.supp":{"name":"Tilskudd","steps":[["#library-new","Registrer et tilskudd med lenke eller bilde."],["#library-search","Finn lagrede tilskudd."]]},"food.templates":{"name":"Måltidsmaler","steps":[["#library-new","Lag en måltidsmal."],["#library-search","Finn en lagret mal."]]},"training":{"name":"Trening","steps":[[".vkt-tabs button:nth-child(1)","Registrer dagens treningsøkt."],[".vkt-tabs button:nth-child(2)","Opprett eller importer treningsprogrammer."],[".vkt-tabs button:nth-child(3)","Finn og registrer øvelser."]]},"training.day":{"name":"Treningsdag","steps":[["button[onclick=\"VKTraining.changeDay()\"]","Velg dagens treningsprogram."],["button[onclick=\"VKTraining.finish()\"]","Lagre gjennomført trening."]]},"training.programs":{"name":"Programmer","steps":[["button[onclick=\"VKTraining.importProgram()\"]","Importer tekst, bilde eller dokument."],["button[onclick^=\"VKTraining.editPlan(\"]","Rediger øvelser og sett."],[".vkt-schedule select","Velg faste treningsdager."]]},"training.exercises":{"name":"Øvelser","steps":[["button[onclick=\"VKTraining.newExercise()\"]","Registrer en egen øvelse."],["button[onclick=\"VKTraining.importProgram(true)\"]","Importer øvelser fra en liste."],["input[placeholder=\"Søk etter øvelse\"]","Finn en øvelse i biblioteket."]]},"health":{"name":"Helse","steps":[["[data-hconfig]","Velg målinger og måleintervaller."],["[data-batch]","Registrer nye målinger."],["[data-metric]","Se utviklingen for en måling."]]},"finance":{"name":"Økonomi","steps":[["[data-action=\"income-menu\"]","Registrer inntekter."],["[data-action=\"expense-menu\"]","Registrer utgifter."],["[data-action=\"saving\"]","Opprett et sparemål."]]}};
 
-const key='vc-beta1-vk-guide-v1',ids={food:'cal-content',training:'training-test',health:'health-test',finance:'finance-test'};
-let active=null,pending=null;
+const key='vc-beta1-vk-guide-v2',ids={food:'cal-content',training:'training-test',health:'health-test',finance:'finance-test'};
+let active=null,layer=null,pending=0,observed=null,frame=0,manualArea=null,previousFocus=null;
 function load(){try{const x=JSON.parse(localStorage.getItem(key)||'{}');return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}catch{return {}}}
-function status(area){const v=load()[area];return v&&typeof v==='object'?v:{step:0,state:'new'}}
-function write(area,state,step){try{let x=load();x[area]={state,step};localStorage.setItem(key,JSON.stringify(x))}catch{}}
-function stepIndex(area,n){return Math.max(0,Math.min(defs[area].steps.length-1,Number.isInteger(n)?n:0))}
-function visibleArea(){return Object.keys(ids).find(k=>!document.getElementById(ids[k])?.hidden&&document.getElementById(ids[k]))||null}
-function canOpen(area){return defs[area]&&VKAreas.has(area)&&visibleArea()===area&&!document.getElementById('dialog').open}
-function closeGuide(state='paused'){if(!active)return;write(active.area,state,active.step);active=null;closeModal()}
-function action(k){
- closeGuide('paused');
- if(k==='profile')VKProfile.open(false);
- else if(k==='programs')VKTraining.tab(1);
- else if(k==='exercises')VKTraining.tab(2);
- else if(k==='foodLibrary')VKCalendar.dashboardProducts();
- else if(k==='healthConfig')VKHealth.config();
- else if(k==='healthBatch')VKHealth.batch(false);
+function write(k,state,step){try{const x=load();x[k]={state,step};localStorage.setItem(key,JSON.stringify(x))}catch{}}
+function visibleArea(){return Object.keys(ids).find(k=>{let e=document.getElementById(ids[k]);return e&&!e.hidden})||null}
+function view(area){let root=document.getElementById(ids[area]);if(!root)return area;if(area==='training'){let i=[...root.querySelectorAll('.vkt-tabs button')].findIndex(b=>b.classList.contains('active'));return ['training.day','training.programs','training.exercises'][i]||area}if(area==='food'){if(root.querySelector('[data-food-view="library"].active')){let k=root.querySelector('[data-library-kind].active')?.dataset.libraryKind;return k?'food.'+k:'food.library'}return 'food.plan'}return area}
+function available(k){const area=k.split('.')[0],root=document.getElementById(ids[area]);if(!root||root.hidden)return [];return defs[k].steps.map(([sel,text])=>({sel,text,target:[...root.querySelectorAll(sel)].find(e=>e.getClientRects().length&&!e.closest('[hidden]'))})).filter(s=>s.target)}
+function canOpen(k){let area=k.split('.')[0];return !!defs[k]&&visibleArea()===area&&VKAreas.has(area)&&!document.getElementById('dialog').open&&!active}
+function removeLayer(){if(layer){layer.remove();layer=null}document.body.classList.remove('vc-guide-running');if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});previousFocus=null}
+function finish(state='done'){if(!active)return;write(active.k,state,active.i);active=null;removeLayer()}
+function scrollTarget(el){const r=el.getBoundingClientRect(),h=window.visualViewport?.height||innerHeight;if(r.top<12||r.bottom>h-150)el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})}
+function layout(){
+ frame=0;if(!active||!layer)return;if(document.getElementById('dialog').open||visibleArea()!==active.k.split('.')[0])return finish('paused');
+ const steps=available(active.k);if(!steps.length)return finish('paused');let step=steps[Math.min(active.i,steps.length-1)],r=step.target.getBoundingClientRect();
+ const w=window.visualViewport?.width||innerWidth,h=window.visualViewport?.height||innerHeight,ox=window.visualViewport?.offsetLeft||0,oy=window.visualViewport?.offsetTop||0;
+ const left=Math.max(0,r.left-4),top=Math.max(0,r.top-4),right=Math.min(w,r.right+4),bottom=Math.min(h,r.bottom+4);
+ const hole=layer.querySelector('.vc-guide-hole');Object.assign(hole.style,{left:left+'px',top:top+'px',width:Math.max(0,right-left)+'px',height:Math.max(0,bottom-top)+'px'});
+ const bubble=layer.querySelector('.vc-guide-bubble');bubble.textContent=step.text;bubble.style.width=Math.min(w-24,Math.max(106,Math.min(164,r.width+12)))+'px';
+ const bar=layer.querySelector('.vc-guide-nav'),bh=bar.getBoundingClientRect().height;
+ const bw=bubble.offsetWidth,bheight=bubble.offsetHeight,cx=(r.left+r.right)/2,bx=Math.max(12,Math.min(w-bw-12,cx-bw/2));
+ let below=bottom+10+bheight<h-bh-20,by=below?bottom+10:top-bheight-10;
+ by=Math.max(8,Math.min(h-bh-bheight-18,by));bubble.classList.toggle('above',!below);bubble.style.left=bx+'px';bubble.style.top=by+'px';bubble.style.setProperty('--arrow-x',Math.max(9,Math.min(bw-9,cx-bx))+'px');
+ layer.querySelector('[data-guide-count]').textContent=(Math.min(active.i,steps.length-1)+1)+' / '+steps.length;
+ layer.querySelector('[data-guide-next]').textContent=active.i>=steps.length-1?'Ferdig':'Neste';
+ layer.querySelector('[data-guide-prev]').disabled=active.i===0;
 }
-const actionNames={profile:'Åpne profil',programs:'Åpne programmer',exercises:'Åpne øvelser',foodLibrary:'Åpne bibliotek',healthConfig:'Velg målinger',healthBatch:'Registrer målinger'};
-function render(){
- if(!active)return;const {area,step}=active,d=defs[area],s=d.steps[step],last=step===d.steps.length-1;
- write(area,'paused',step);
- modal('Kom i gang med '+d.name,'<div id="vc-guide-panel" class="vc-guide-panel"><small class="vc-guide-progress">Trinn '+(step+1)+' av '+d.steps.length+'</small><progress max="'+d.steps.length+'" value="'+(step+1)+'" aria-label="Fremdrift"></progress><h3>'+s.title+'</h3><p>'+s.text+'</p>'+(s.action?'<button type="button" id="vc-guide-action">'+actionNames[s.action]+'</button>':'')+'<div class="vc-guide-buttons"><button type="button" id="vc-guide-skip">Hopp over</button>'+(step?'<button type="button" id="vc-guide-prev">Tilbake</button>':'')+'<button type="button" class="fin-primary" id="vc-guide-next">'+(last?'Ferdig':'Neste')+'</button></div><button type="button" class="vc-guide-restart" id="vc-guide-restart">Start på nytt</button></div>');
- const $=id=>document.getElementById(id);
- $('vc-guide-skip').onclick=()=>closeGuide('skipped');
- $('vc-guide-next').onclick=()=>{if(last)closeGuide('done');else{active.step++;render()}};
- if($('vc-guide-prev'))$('vc-guide-prev').onclick=()=>{active.step--;render()};
- $('vc-guide-restart').onclick=()=>{active.step=0;render()};
- if(s.action)$('vc-guide-action').onclick=()=>action(s.action);
+function queueLayout(){if(!frame)frame=requestAnimationFrame(layout)}
+function showStep(){let steps=available(active.k);if(!steps.length)return finish('paused');active.i=Math.max(0,Math.min(active.i,steps.length-1));write(active.k,'paused',active.i);scrollTarget(steps[active.i].target);layout();queueLayout()}
+function open(k,manual=false){
+ if(!canOpen(k))return false;let steps=available(k);if(!steps.length)return false;let old=load()[k];if(!manual&&old)return false;
+ previousFocus=document.activeElement;active={k,i:manual&&old?.state==='paused'?Math.min(old.step||0,steps.length-1):0};
+ layer=document.createElement('div');layer.className='vc-guide-layer';layer.setAttribute('role','dialog');layer.setAttribute('aria-label','Veiledning: '+defs[k].name);layer.innerHTML='<div class="vc-guide-hole"></div><div class="vc-guide-bubble" role="status" aria-live="polite"></div><div class="vc-guide-nav"><div class="vc-guide-meta"><button type="button" data-guide-prev aria-label="Forrige trinn">‹</button><span data-guide-count></span><button type="button" data-guide-restart aria-label="Start på nytt">↺</button></div><div class="vc-guide-actions"><button type="button" data-guide-skip>Hopp over</button><button type="button" data-guide-next>Neste</button></div></div>';
+ document.body.append(layer);document.body.classList.add('vc-guide-running');
+ layer.querySelector('[data-guide-skip]').onclick=()=>finish('skipped');
+ layer.querySelector('[data-guide-prev]').onclick=()=>{active.i--;showStep()};
+ layer.querySelector('[data-guide-restart]').onclick=()=>{active.i=0;showStep()};
+ layer.querySelector('[data-guide-next]').onclick=()=>{if(active.i>=available(k).length-1)finish();else{active.i++;showStep()}};
+ showStep();layer?.querySelector('[data-guide-next]')?.focus({preventScroll:true});return true
 }
-function open(area,manual=false){
- if(!canOpen(area))return false;const s=status(area);if(!manual&&s.state!=='new')return false;
- active={area,step:manual&&s.state==='paused'?stepIndex(area,s.step):0};render();return true
+function attach(){let area=visibleArea();if(!area)return;let root=document.getElementById(ids[area]),heading=root.querySelector('.cal-title h1');if(!heading||heading.parentElement.querySelector('[data-vc-guide]'))return;let b=document.createElement('button');b.type='button';b.className='vc-guide-help';b.dataset.vcGuide=area;b.textContent='?';b.setAttribute('aria-label','Åpne veiledning');b.onclick=()=>open(view(area),true)||open(area,true);heading.insertAdjacentElement('afterend',b)}
+function check(){
+ attach();let area=visibleArea(),v=area?view(area):null,previous=observed;observed=v;
+ if(active){queueLayout();return}
+ if(!area||document.getElementById('dialog').open)return;
+ if(manualArea===area){manualArea=null;open(area,true);return}
+ if(!load()[area]){open(area);return}
+ if(previous&&previous!==v&&previous.split('.')[0]===area){
+ if(area==='food'&&previous==='food.plan'&&v!=='food.plan'&&!load()['food.library']){open('food.library');return}
+ if(defs[v]&&!load()[v])open(v);
+ }
 }
-function entered(area){if(pending)clearTimeout(pending);if(!defs[area])return;pending=setTimeout(()=>{pending=null;open(area,false)},0)}
-function attach(){
- const area=visibleArea();if(!area||!VKAreas.has(area))return;const root=document.getElementById(ids[area]),heading=root.querySelector('.cal-title h1');if(!heading||heading.parentElement.querySelector('[data-vc-guide]'))return;
- const b=document.createElement('button');b.type='button';b.className='vc-guide-help';b.dataset.vcGuide=area;b.textContent='?';b.title='Veiledning: '+defs[area].name;b.setAttribute('aria-label',b.title);b.onclick=()=>open(area,true);heading.insertAdjacentElement('afterend',b)
-}
-function menu(){
- const d=document.getElementById('dialog');if(d.open)closeModal();
- const area=visibleArea();if(area){open(area,true);return}
- modal('Veiledning','<div id="vc-guide-menu" class="dash-settings">'+Object.keys(defs).filter(VKAreas.has).map(k=>'<button type="button" data-guide-area="'+k+'">'+defs[k].name+' ›</button>').join('')+'</div>');
- document.getElementById('vc-guide-menu').querySelectorAll('[data-guide-area]').forEach(b=>b.onclick=()=>{let k=b.dataset.guideArea;closeModal();switchTest(k);if(pending){clearTimeout(pending);pending=null}if(!open(k,true))toast('Åpne veiledningen med spørsmålstegnet i fanen.')})
-}
-function init(){
- const root=document.querySelector('main');if(root){new MutationObserver(attach).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});attach()}
- document.getElementById('dialog').addEventListener('close',()=>{if(active&&!document.getElementById('dialog').open){write(active.area,'paused',active.step);active=null}});
-}
+function schedule(){clearTimeout(pending);pending=setTimeout(check,60)}
+function entered(area){if(active&&area!==active.k.split('.')[0])finish('paused');schedule()}
+function menu(){if(active)finish('paused');let d=document.getElementById('dialog');if(d.open)closeModal();modal('Veiledning','<div id="vc-guide-menu" class="dash-settings">'+Object.keys(ids).filter(VKAreas.has).map(k=>'<button type="button" data-guide-area="'+k+'">'+defs[k].name+' ›</button>').join('')+'</div>');document.querySelectorAll('[data-guide-area]').forEach(b=>b.onclick=()=>{let k=b.dataset.guideArea;closeModal();manualArea=k;switchTest(k);schedule()})}
+function init(){let root=document.querySelector('main');if(root)new MutationObserver(schedule).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});document.getElementById('dialog').addEventListener('close',schedule);window.addEventListener('resize',queueLayout);window.addEventListener('scroll',queueLayout,{passive:true,capture:true});window.visualViewport?.addEventListener('resize',queueLayout);window.visualViewport?.addEventListener('scroll',queueLayout);document.addEventListener('keydown',e=>{if(!active)return;if(e.key==='Escape'){e.preventDefault();finish('paused')}else if(e.key==='Tab'&&layer){const a=[...layer.querySelectorAll('button:not(:disabled)')],i=a.indexOf(document.activeElement);e.preventDefault();a[(i+(e.shiftKey?-1:1)+a.length)%a.length]?.focus()}});schedule()}
 window.VCGuide={entered,open,menu,init};
 
 })();

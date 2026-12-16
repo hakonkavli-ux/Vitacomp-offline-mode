@@ -35,3 +35,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Firestore-regler i firestore.rules er ønsket policy, ikke bevis for aktiv serverpolicy. Før videre deling: verifiser publiserte regler og test med to separate testkontoer og uten innlogging, kun syntetiske testdata.
 ## Forenkling og import
 - Avansert under panseret, enkelt på skjermen. Vis relevante felter, skjul valgfrie detaljer. Import i ordinær registrering. Nettlenke først der pålitelig, bilde/tekst som alternativ. Ikke gjett mengder. Veiledningsmotor separat fra fagmodulene, tåler manglende mål. Ikke presenter uimplementert import som tilgjengelig.
+
+- Felles grunnveiledning: fremhev én eksisterende knapp direkte i grensesnittet, liten tekstboble med pil og én kort setning, separat fast navigasjon nederst med store Neste/Hopp over og trinnteller. Korte kontekstuelle guider for underfaner, ikke lange modaler. Hopp over og manuell gjenåpning; ikke blokker andre dialoger eller registreringer.
