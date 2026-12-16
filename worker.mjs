@@ -1,8 +1,7 @@
-// Private, opt-in label recognition experiment. No image persistence or paid fallback.
+// Opt-in label recognition experiment. No image persistence or paid fallback.
 const MODEL='@cf/qwen/qwen3.8-27b';
 const UNITS={"kcal":"kcal","protein":"g","fat":"g","carb":"g","fiber":"g","potassium":"mg","magnesium":"mg","calcium":"mg","phosphorus":"mg","zinc":"mg","iron":"mg","selenium":"µg","copper":"mg","iodine":"µg","sodium":"mg","a":"µg","b1":"mg","b2":"mg","b3":"mg","b5":"mg","b6":"mg","b7":"µg","b12":"µg","folate":"µg","c":"mg","d":"µg","e":"mg","k":"µg","o3":"g","epa":"g","dha":"g","o3other":"g","o6":"g","sat":"g","mono":"g","poly":"g","rs2":"g","rs3":"g","rs5":"g","ox":"mg"};
 const json=(value,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
-function sameSecret(a,b){if(typeof a!=='string'||typeof b!=='string'||a.length!==b.length)return false;let diff=0;for(let i=0;i<a.length;i++)diff|=a.charCodeAt(i)^b.charCodeAt(i);return diff===0}
 function validateResult(raw){
  let value;try{value=JSON.parse(raw.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''))}catch{throw Error('Modellen returnerte ikke lesbare data.')}
  if(!value||typeof value!=='object'||!Array.isArray(value.rows))throw Error('Ugyldig modellresultat.');
@@ -14,10 +13,12 @@ function validateResult(raw){
 export default {async fetch(request,env){
  const url=new URL(request.url);
  if(url.pathname!=='/api/label-scan')return env.ASSETS.fetch(request);
- if(request.method==='GET')return json({available:Boolean(env.AI&&typeof env.SCAN_TEST_CODE==='string'&&env.SCAN_TEST_CODE.length>=12),model:MODEL});
+ if(request.method==='GET')return json({available:Boolean(env.AI&&env.SCAN_LIMIT),model:MODEL});
  if(request.method!=='POST')return json({error:'Metode ikke støttet.'},405);
- if(!env.AI||typeof env.SCAN_TEST_CODE!=='string'||env.SCAN_TEST_CODE.length<12)return json({error:'AI-testen er ikke aktivert.'},503);
- if(request.headers.get('Origin')!==url.origin||!sameSecret(request.headers.get('X-Scan-Test-Code'),env.SCAN_TEST_CODE))return json({error:'Ugyldig testkode.'},403);
+ if(!env.AI)return json({error:'AI-testen er ikke aktivert.'},503);
+ if(request.headers.get('Origin')!==url.origin)return json({error:'Åpne skanningen i VitaComp.'},403);
+ if(!env.SCAN_LIMIT)return json({error:'Skannetjenesten er ikke klar ennå.'},503);
+ const limit=await env.SCAN_LIMIT.limit({key:request.headers.get('CF-Connecting-IP')||'unknown'});if(!limit.success)return json({error:'For mange skanneforsøk. Prøv igjen om ett minutt.'},429);
  const len=Number(request.headers.get('Content-Length'));if(len>4000000)return json({error:'Bildene er for store.'},413);
  try{
  const reader=request.body?.getReader();if(!reader)return json({error:'Mangler bilder.'},400);
