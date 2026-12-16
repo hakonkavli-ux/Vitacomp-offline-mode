@@ -8,16 +8,16 @@ function parseIngredient(raw){
  return {name:line,g:null,raw:line};
 }
 function parseRecipeText(text){
- let lines=String(text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),name='',count=null,notes=[],ingredients=[],mode='ingredients';
+ let lines=String(text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),name='',count=null,unit='portion',notes=[],ingredients=[],mode='ingredients';
  for(const line of lines){let m=line.match(/^(\d+)\s*(porsjoner|porsjon|stykk|stk\.?)$/i);
- if(m){count=+m[1];continue}
+ if(m){count=+m[1];unit=/stykk|stk/i.test(m[2])?'stk':'portion';continue}
  if(/^(ingredienser|ingredients)\s*:?$/i.test(line)){mode='ingredients';continue}
  if(/^(tilberedning|fremgangsmåte|slik gjør du|instructions)\s*:?$/i.test(line)){mode='notes';continue}
  if(mode==='notes'){notes.push(line);continue}
  if(!name&&!ingredients.length&&!/^[\d•-]/.test(line)&&!/\d\s*(kg|g|gram)\s*$/i.test(line)){name=line;continue}
  ingredients.push(parseIngredient(line));
  }
- return {name,count,unit:'portion',ingredients:ingredients.slice(0,100),notes:notes.join('\n')};
+ return {name,count,unit,ingredients:ingredients.slice(0,100),notes:notes.join('\n')};
 }
 function structuredRecipe(data){
  const arr=Array.isArray(data.recipeIngredient)?data.recipeIngredient:[];
@@ -28,4 +28,14 @@ function structuredRecipe(data){
 }
 
 async function fromURL(url){let response=await fetch('./api/recipe-info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});let data=await response.json();if(!response.ok)throw Error(data.error||'Kunne ikke hente oppskriften.');return structuredRecipe(data.recipe)}
-window.VCRecipeImport={parseRecipeText,parseIngredient,structuredRecipe,fromURL};})();
+
+async function fromFiles(files){
+ files=Array.from(files||[]);if(!files.length||files.length>2)throw Error('Velg ett dokument eller opptil to bilder.');
+ if(files.length===1&&/\.(txt|md|csv)$/i.test(files[0].name)){if(files[0].size>100000)throw Error('Tekstfilen er for stor.');return parseRecipeText(await files[0].text())}
+ if(files.some(f=>!f.type.startsWith('image/')&&!/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)))throw Error('Velg bilder eller en TXT-, MD- eller CSV-fil. PDF og Word støttes ikke direkte ennå.');
+ const images=await Promise.all(files.map(f=>VCAILabelTest.imageData(f)));VCAILabelTest.useBudget();
+ const response=await fetch('./api/recipe-scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({images})});
+ const d=await response.json();if(!response.ok)throw Error(d.error||'Kunne ikke lese oppskriften.');return structuredRecipe(d.recipe);
+}
+
+window.VCRecipeImport={parseRecipeText,parseIngredient,structuredRecipe,fromURL,fromFiles};})();
