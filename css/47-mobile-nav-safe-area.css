@@ -27,3 +27,19 @@
     :root { --vk-nav-safe-bottom: max(20px, env(safe-area-inset-bottom, 0px)); }
   }
 }
+
+/* Keep the entire tab bar anchored to the viewport, in every app view. */
+html, body {
+  overscroll-behavior-y: none;
+}
+nav#navhome {
+  position: fixed !important;
+  inset: auto 0 0 0 !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  transform: none !important;
+  z-index: 100 !important;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+#toast { z-index: 110; }
