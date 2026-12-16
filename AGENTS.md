@@ -49,3 +49,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Tilskudd beholder dose som intern beregningsenhet. Tilby gram/mg når entydig masse per dose er deklarert, og ts/ss når entydig skjemål per dose er deklarert. Ikke anta tetthet, dosevekt eller næringsinnhold ut fra produktnavn. Vis alltid enhet, også når bare én er tilgjengelig. Oppskrifter og matplan skal bruke samme mengdesystem; eksisterende næringsgrunnlag og historikk beholdes.
 
 - Egne tilskudd skal kunne redigeres fra produktdetaljen. Behold produkt-ID, pris-/butikkhistorikk og historiske måltidssnapshots. Ikke opprett duplikat ved redigering. Vis næring og pris per registrert dose i editoren.
+
+- Behold dose som valg. Vis deklarert mengde per dose ved produktnavnet i mengdedialog og ingrediensredigering, samt beregnet fysisk mengde ved siden av antall doser. Oppdater omregningen når mengde endres. Bruk kun deklarert dosegrunnlag, ikke antatt masse. Samme visning i oppskrift og matplan; ingen endring av intern doseberegning eller historiske data.
