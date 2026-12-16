@@ -17,6 +17,9 @@ const referenceOriginalNames={'m03.333':'Kylling, overlår (lår uten lårklubbe
 const eggUnitIds=new Set(['m02.001','m02.026','m02.025','m02.030','m02.037','m02.038']);
 function eggUnits(f){return eggUnitIds.has(f.id)&&!f.recipe&&!f.supplement&&!(Number(f.unitGrams)>0)?{...f,unitGrams:56,unitName:'Stk',estimatedUnit:true}:f}
 const reference=new Map((window.VC_REFERENCE_FOODS||[]).map(f=>[f.id,eggUnits({...f,name:referenceNames[f.id]||f.name,price:null,history:[]})]));
+const cookedPotato=reference.get('m06.096');
+if(cookedPotato)reference.set('vc-potet-kokt-avkjolt-24t',{...cookedPotato,id:'vc-potet-kokt-avkjolt-24t',name:'Potet, kokt og avkjølt (24 t)',source:cookedPotato.source+' · Næringsverdier fra kokt lagringspotet, uten salt. RS3: anslag 3,3 g per 100 g, ikke laboratoriemålt. Vises separat; fiber, karbohydrat og energi er ikke omberegnet.',extras:[{name:'Resistent stivelse (RS3, estimert)',value:3.3,unit:'g'}]});
+
 function displayReferenceName(f){return eggUnits(referenceNames[f.id]&&f.name===referenceOriginalNames[f.id]?{...f,name:referenceNames[f.id]}:f)}
 for(const f of catalog){const r=reference.get(f.id);if(r){f.n={...r.n,...(f.n||{})};if(!f.name||f.name===f.id)f.name=r.name}}
 const food=id=>{const f=catalog.find(f=>f.id===id)||reference.get(id);return f?displayReferenceName(f):f};
