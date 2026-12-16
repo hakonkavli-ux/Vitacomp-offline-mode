@@ -44,3 +44,6 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Ved manuelt trykk på Les etikett med bare ett bilde skal en bekreftelsesdialog opplyse nøyaktig hvilken side som mangler. Avbryt skal ikke sende bilder, bruke AI-kvote eller endre skjemaet. Fortsett kan lese det ene bildet. Ikke fjern eller omgå denne kontrollen ved støtte for skjermbilder eller andre importmetoder.
 - Avleste produktopplysninger og næringsverdier med entydig grunnlag fylles i redigerbare registreringsfelt. Uklart grunnlag krever valg før næringsverdier fylles. Behold manuelt utfylte verdier. Bruker kontrollerer skjemaet og lagrer selv; ingen automatisk lagring.
 - Endringer i skanneflyt, validering eller etablerte brukerbeskyttelser krever uttrykkelig godkjenning. En feilrapport om én del av flyten er ikke godkjenning til å fjerne andre kontroller. Før endring, kontroller disse kravene mot faktisk kode og test både ett og to bilder samt avbryt.
+
+## Mengdesystem for tilskudd
+- Tilskudd beholder dose som intern beregningsenhet. Tilby gram/mg når entydig masse per dose er deklarert, og ts/ss når entydig skjemål per dose er deklarert. Ikke anta tetthet, dosevekt eller næringsinnhold ut fra produktnavn. Vis alltid enhet, også når bare én er tilgjengelig. Oppskrifter og matplan skal bruke samme mengdesystem; eksisterende næringsgrunnlag og historikk beholdes.
