@@ -29,3 +29,9 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Ved ny chat: les AGENTS.md og STATUS.md fra gjeldende main før endringer. Bruk siste kode som fasit, ikke antakelser fra tidligere samtaler. Marker utestående arbeid tydelig og fortsett derfra.
 - Bruker har observert at oppdateringer kan bruke omtrent to minutter før de vises på mobilen. Dette er en observasjon, ikke en garantert publiseringstid. Kontroller versjon, Cloudflare-publisering og eventuell offline-cache før samme feil rettes på nytt. Ikke slett lokal lagring eller tving omstart av et aktivt registreringsskjema for å hente ny kode.
 - Overleveringsfiler er offentlig prosjektinformasjon, ikke sikkerhetskopier av private brukerdata. Behold personlige opplysninger i privat lagring.
+
+## Personvern og automatisk synkronisering
+- Google-valg i velkomst skal aktivere synkronisering uten separat oppsett. Ingen løpende manuell kontroll ved normal bruk. Ved nettutfall beholdes lokale data; prøv igjen automatisk. Vis tydelig beskjed ved vedvarende feil eller konflikt.
+- Firestore-regler i firestore.rules er ønsket policy, ikke bevis for aktiv serverpolicy. Før videre deling: verifiser publiserte regler og test med to separate testkontoer og uten innlogging, kun syntetiske testdata.
+## Forenkling og import
+- Avansert under panseret, enkelt på skjermen. Vis relevante felter, skjul valgfrie detaljer. Import i ordinær registrering. Nettlenke først der pålitelig, bilde/tekst som alternativ. Ikke gjett mengder. Veiledningsmotor separat fra fagmodulene, tåler manglende mål. Ikke presenter uimplementert import som tilgjengelig.

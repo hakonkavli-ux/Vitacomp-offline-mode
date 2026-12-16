@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+  match /users/{uid}/vitacomp/current { allow get, create, update: if owner(uid); }
+  match /users/{uid}/vitacompBackups/{slot} { allow get, create, update: if owner(uid) && slot.matches('^([0-9]|[12][0-9])$'); }
+  match /users/{uid}/vitacompTests/connection { allow get, create, update, delete: if owner(uid); }
+  match /{document=**} { allow read, write: if false; }
+ }
+}
