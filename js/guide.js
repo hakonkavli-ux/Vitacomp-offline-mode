@@ -40,7 +40,7 @@ function open(k,manual=false){
  layer.querySelector('[data-guide-next]').onclick=()=>{if(active.i>=available(k).length-1)finish();else{active.i++;showStep()}};
  showStep();layer?.querySelector('[data-guide-next]')?.focus({preventScroll:true});return true
 }
-function attach(){let area=visibleArea();if(!area)return;let root=document.getElementById(ids[area]),heading=root.querySelector('.cal-title h1');if(!heading||heading.parentElement.querySelector('[data-vc-guide]'))return;let b=document.createElement('button');b.type='button';b.className='vc-guide-help';b.dataset.vcGuide=area;b.textContent='?';b.setAttribute('aria-label','Åpne veiledning');b.onclick=()=>open(view(area),true)||open(area,true);heading.insertAdjacentElement('afterend',b)}
+function attach(){let area=visibleArea();if(!area)return;let root=document.getElementById(ids[area]),heading=root.querySelector('.cal-title h1');if(!heading||heading.parentElement.querySelector('[data-vc-guide]'))return;let b=document.createElement('button');b.type='button';b.className='vc-guide-help';b.dataset.vcGuide=area;b.textContent='?';b.setAttribute('aria-label','Åpne veiledning');b.onclick=()=>open(view(area),true)||open(area,true);const group=document.createElement('span');group.className='vc-guide-heading';heading.insertAdjacentElement('beforebegin',group);group.append(heading,b)}
 function check(){
  attach();let area=visibleArea(),v=area?view(area):null,previous=observed;observed=v;
  if(active){queueLayout();return}
