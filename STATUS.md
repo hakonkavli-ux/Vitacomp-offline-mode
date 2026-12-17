@@ -510,3 +510,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Wheel arc gaps scale to at most 12% of each arc (max 1 SVG unit), so small positive segments no longer disappear from fixed gap subtraction; ring width 12. Percentages and amounts unchanged. Version finarc92.
 
 - 17.12: Finance history bars omit negative axis and halve plot height when all balances nonnegative; show numeric balance below each bar, units in caption. Version finhistory93.
+
+- 17.12: Loan group and individual loan details explicitly show calculated total payments for selected month/year, based on existing scheduled payment calculation, not verified bank transactions. Version finloan94.
