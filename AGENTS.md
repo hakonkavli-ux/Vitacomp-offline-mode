@@ -78,3 +78,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Næringsstatus og prosentavvik skal stå på samme linje, uten separat Avvik-overskrift. Teller helt til høyre og eventuell klikkbar uavklart-tekst ved siden av. Komprimer på både start og matplan; behold horisontal rulling og utvidbart valg for flere avvik.
 
 - Måltellerens eksempel 20/23 er ikke en fast verdi: tell oppnådde og alle konfigurerte mål dynamisk. Ved smal skjerm kan uavklart-teksten brytes til neste linje for å unngå overlapp.
+
+- Ikke vis forklaringssetningen om 1/3-regel og dagsmargin under ukefanen; behold selve beregningen og øvrig status.

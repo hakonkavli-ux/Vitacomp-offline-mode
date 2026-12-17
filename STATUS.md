@@ -211,3 +211,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 2026-12-17: Flyttet prosentavvik inn på samme linje rett etter Næringsstatus, fjernet egen Avvik-etikett og redundant tekst ved ingen avvik. Høyrestilt teller og betinget uavklart-tekst under beholdt. Start og matplan bruker samme kompakte avvikskomponent. Ingen endring i beregning eller data. Statiske erstatnings-/cachekontroller utført; nettleser og deploy ikke verifisert.
 
 - 2026-12-17: Etter brukerens presisering flyttet klikkbar uavklart-tekst ved siden av målteller på start og matplan. Ved trang skjerm kan høyre gruppe brytes. Telleren bruker fortsatt dynamisk good/rows.length, ikke eksempeltall. Ingen endring i målberegning eller skanneflyt. Statiske erstatnings-/cachekontroller utført; nettleser og deploy ikke verifisert.
+
+- 2026-12-17: Fjernet forklaringssetningen om 1/3-regelen kun under ukefanen. Månedsforklaring og beregning beholdt. Statiske erstatnings-/cachekontroller utført; nettleser og deploy ikke verifisert.
