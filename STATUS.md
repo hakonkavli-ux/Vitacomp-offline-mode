@@ -484,3 +484,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Finance wheel replaces summary and duplicate forecast; expandable income, fixed/variable bills, food/supplements combined, loans, extra expenses and savings; existing edit forms and add actions reused. History contains old chart. Loan interest/principal estimates labeled, existing calculation and storage unchanged. No new rate history or due dates yet. Backup branch backup-before-finance-wheel-20261217. Version finwheel79; browser test pending.
 
 - 17.12: Finance food/supplement category expands into separate product lists, aggregated historical ingredient costs for selected period, missing prices marked. Version foodcost80. Browser test pending.
+
+- 17.12: Finance product list shows period consumption in historical product units, grams converted to kg when appropriate. No purchase quantity inferred. Version foodqty81.
