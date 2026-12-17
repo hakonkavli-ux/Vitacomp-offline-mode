@@ -127,3 +127,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - På dashboard i Kosthold: ikke gjenta kcal, «snitt per registrert dag» eller antall registrerte dager til høyre for sirkelen i Uke/Måned/År. Vis kaloriene i sirkelen; høyre felt brukes til avvik (og registrerte måltider i Dag). Nederste kompakte målstatus beholdes.
 
 - Nyeste godkjente dashboard-layout for Kosthold: ingen separat næringsstatusbolk nederst. Hele næringsstatusen (uendret overskrift, målteller, avvik og «N mål ikke vurdert») plasseres sammen med måltider midtstilt vertikalt til høyre for kaloriringen. Behold klikkfunksjon og farger; ikke gjenta kalorier/dagtelling. Dette erstatter eldre krav om nederste bolk kun på startsiden.
+
+- Treningskortet på start: ingen permanent symbolforklaring under dagene. Vis diskret midtstilt «ⓘ Symbolforklaring» nederst etter ukens økter og utvikling; åpner alle symbolforklaringer ved trykk. Behold øvrig informasjon og navigasjon.
