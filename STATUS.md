@@ -382,3 +382,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Profilendringer utløser automatisk anbefalte mål og grenser; manuelt endrede/slettede felt beskyttes i profilutkastet. Eksisterende mål behandles konservativt som manuelle. Persistens og publisering ikke verifisert.
 
 - 17.12: Næringsmålfeltene i profilen er komprimert til én gridrad per næringsstoff med felles kolonneoverskrift (Min., Mål, Maks., ± %), også på mobil. Anbefalingshint og info beholdes; ingen endringer i målverdier, lagring eller beregning. Statisk mal/cache kontrollert; nettleser, offline og publisering ikke verifisert.
+
+- 17.12: Alle næringsmål i profilen har tydelig nedtrekksrubrikk med pil og uttonet, skrivebeskyttet forhåndsvisning av første rader. Utvidelse viser eksisterende redigerbare felt; forhåndsvisning oppdateres fra profilutkastet. Veiviserens åpne standard beholdes. Syntaks og cache kontrollert; faktisk nettleservisning, offline og publisering ikke verifisert.
