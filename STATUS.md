@@ -516,3 +516,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Slightly stronger neutral background for expanded finance category boxes (.09 to .15 opacity). Version finboxes95.
 
 - 17.12: Finance history bar amounts above date labels. Version finlabels96.
+
+- 17.12: History amounts inside sufficiently tall bars in white, outside short bars; date labels below. Version finbartext97. JS syntax checked; visual test pending.
