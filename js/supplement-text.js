@@ -36,7 +36,7 @@ function parse(text,meta,override=''){
  const declared=find(/^(?:serving size|porsjonsstørrelse|(?:anbefalt )?dagsdose|(?:innhold|mengde|næringsinnhold)\s+(?:per|pr\.?)\s+(?:dagsdose|døgndose|dose|porsjon)|amount per serving|dose(?:størrelse)?)\s*[:\t]?\s*(.*)$/i);
  const bases=declared.map(x=>dose(x,lang)).filter(Boolean),distinct=[...new Map(bases.map(x=>[x.label,x])).values()];
  let basis=override.trim()?dose(override,lang||'no'):distinct.length===1?distinct[0]:null;
- if(override.trim()&&distinct.length===1&&basis?.label!==distinct[0].label){basis=null;warnings.push('Dosegrunnlaget i teksten og feltet er forskjellig. Behold deklarert dose eller kopier riktig deklarasjon.');}
+ if(override.trim()&&basis&&distinct.length===1&&basis.label!==distinct[0].label)warnings.push('Manuelt dosegrunnlag brukes. Kontroller at næringsverdiene gjelder denne dosen.');
  if(distinct.length>1&&!override.trim())warnings.push('Flere forskjellige dosestørrelser – velg riktig grunnlag.');
  const per100=/(?:per|pr\.?)\s*100\s*g\b/i.test(raw);if(per100){basis=null;warnings.push('Teksten inneholder per 100 g. Kopier bare deklarasjonen per dose, eller registrer manuelt.')}
  if(!basis&&!per100)warnings.push('Dosegrunnlaget mangler eller er uklart. Skriv f.eks. 2 kapsler i feltet for dosegrunnlag.');
@@ -82,7 +82,7 @@ function parse(text,meta,override=''){
  }
  extras.push(...seenExtra.values());
  let perDose=null,packDoses=null;if(basis){if(servingsPerPack&&cs.length<=1)packDoses=servingsPerPack;else if(count&&basis.count&&count.unit===basis.unit&&count.count>=basis.count)packDoses=count.count/basis.count;else if(grams&&basis.grams&&grams>=basis.grams)packDoses=grams/basis.grams;if(price!=null&&packDoses>0)perDose=price/packDoses}
- return {name:name.slice(0,220),basis,n:basis?n:{},extras:basis?extras:[],notes,usage:translateUse(usage),count:count?.count||null,grams,perDose:perDose==null?null:+perDose.toFixed(4),packDoses,warnings,readCount:Object.keys(n).length+extras.length};
+ return {name:name.slice(0,220),basis,n,extras,notes,usage:translateUse(usage),count:count?.count||null,grams,perDose:perDose==null?null:+perDose.toFixed(4),packDoses,warnings,readCount:Object.keys(n).length+extras.length};
 }
 window.VCSupplementText={parse};
 })();
