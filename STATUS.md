@@ -430,3 +430,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Avvikspopup viser frittstående prøverubrikkene med skygge, transparent omslutning uten overskrift eller lukkeknapp. Trykk utenfor lukker; valg viser graf. Cache oppdatert separat. Visuell test og publisering ikke verifisert.
 
 - 17.12: Prøverubrikkene og avvikspopup viser navn og farget måleverdi med enhet, uten referanseintervall eller statustekst. Tilgjengelighetsnavn beholder status. Teller bruker «N utenfor referanseområdet». Graf og historikk uendret. Cache oppdatert separat; nettleser og publisering ikke verifisert.
+
+- 17.12: Måleenhet vises på samme linje som verdi i prøverubrikkene. Avvikspopup har rød verdi, navn og kant. Cache oppdatert separat; visuell kontroll og publisering ikke verifisert.
