@@ -263,3 +263,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 2026-12-17: Kompakt klikkbar mållinje nederst i hver ukedag med registrerte måltider, også sammenfoldet. Viser oppnådde mål, avvik og manglende data separat. Prosenttegn bundet til tallet i avviksknapp. Cache oppdatert; mobil/deploy ikke verifisert.
 
 - 2026-12-17: Ukedagens avvik/mangler venstre, mål høyre. Felles avvikskomponent for dashboard og dag viser én hel avviksknapp uten intern horisontal klipping, øvrige via +. Prosent beholdt. Cache oppdatert; visuell test/deploy ikke verifisert.
+
+- 2026-12-17: Fjernet generell mangler-tekst og periodestatusmerke fra dashboardets kostholdskort. Beholdt mål som ikke kan vurderes. Cache oppdatert; deploy ikke verifisert.
