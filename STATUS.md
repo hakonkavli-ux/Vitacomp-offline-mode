@@ -340,3 +340,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Tilskuddspopup viser mengde næringsstoffer og egne virkestoffer per dose (historiske verdier prioritert), ikke doseetiketten. Publisering og nettlesertest ikke bekreftet.
 
 - 17.12: Tilskuddsknappen under måltider er kompakt med bredde etter innhold. Publisering og visuell test ikke bekreftet.
+
+- 17.12: Kompakte enkeltrader Tilskudd og Drikke under måltider, også når tomme. Drikke har egen popup og matvarevalg, lagres som måltidstype Drikke. Publisering og nettlesertest ikke bekreftet.
