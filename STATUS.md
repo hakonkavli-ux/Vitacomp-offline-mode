@@ -530,3 +530,6 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Cardio days use olive/yellow-green shades in shared weekly training card, preserving completion symbols and distinguishing planned/partial/completed. Version cardiocolor102. Syntax checked; visual test pending.
 
 - 17.12: Active recovery days use muted blue-green shades distinct from cardio and strength, in shared weekly card. Version recovery103. Syntax checked; visual test pending.
+
+
+- 17.12: Årsprognose for lån i inneværende kalenderår bruker dagens terminbeløp også for måneder før første registrerte betalingsmåned dersom lånet har startet; respekterer beregnet sluttdato, saldo og fremtidig start. Estimert tillegg merkes, historikk beregnes uten tilbakeført prognose. Mat/tilskudd: bruk opptil 30 dager med kjente priser, komplette dager foretrekkes, delvis prisede dager brukes hvis ingen komplette finnes; manglende pris merkes. Kategorier viser samlet kostnadsestimat, registrert beløp, estimert tillegg og dagsgjennomsnitt; produktlisten er fortsatt registrert forbruk. Samme beregning på Start og Økonomi, ingen lagringsendring. JS-syntaks og simulerte tilfeller for lån, sluttdato, tidligere år, historikk, nullsaldo, mat/tilskudd, delvise priser og uendret testdata bestått; nettleser, offline, reelle brukerdata og publisering ikke verifisert. Versjon finannual104.
