@@ -350,3 +350,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Næringsmål behandler ikke-deklarerte tilskuddsverdier som null; ordinære matvarer beholder ukjent status. Publisering og test ikke bekreftet.
 
 - 17.12: Oppskriftsnavn i måltidsredigering åpner ingrediensoversikt skalert til registrert mengde, med tilbake og endre mengde. Bruker nåværende oppskrift. Publisering og test ikke bekreftet.
+
+- 17.12: Egen knapp Legg til oppskrift i Drikke-popup, filtrert oppskriftsliste. Publisering og test ikke bekreftet.
