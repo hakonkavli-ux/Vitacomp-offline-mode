@@ -57,3 +57,6 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Kalenderens dag-/ukeknapp Legg til måltid skal også ha tilgang til oppskrifter via den generelle hurtigvelgeren, ikke bare via en separat oppskriftsknapp eller måltidsmal. Test alle innganger ved endring av velgeren.
 
 - Vis registrert mengde for hver ingrediens i både dagvisning og utvidet ukedag. Oppskrift viser porsjon/stykk etter registrert inndeling og gram bare når ferdigvekten er målt. Mengdedialog viser andel av hele oppskriften. Ikke endre historiske mengder eller anta ferdigvekt.
+
+## Næringsmål og kalender
+- Vis antall oppnådde mål av alle konfigurerte næringsmål (uten energimål som allerede vises separat), og avvik med prosent i rød tekst. Trykk på mål åpner rubrikker i samme stil som profilens BMR/vekt, med registrert inntak og mål: gult underskudd, rødt over maksimum, grønt innenfor, nøytralt ufullstendig grunnlag. Del beregning mellom start og matplan, bruk registrerte dager og ikke behandle manglende næringsdata som null. Ikke oppfinn øvre grenser. Oppskrifter med bare porsjonsgrunnlag skal uttrykkelig vise at ferdigvekt ikke er målt, ikke angi estimert beregningsvekt som faktisk gram.
