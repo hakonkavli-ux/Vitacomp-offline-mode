@@ -486,3 +486,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Finance food/supplement category expands into separate product lists, aggregated historical ingredient costs for selected period, missing prices marked. Version foodcost80. Browser test pending.
 
 - 17.12: Finance product list shows period consumption in historical product units, grams converted to kg when appropriate. No purchase quantity inferred. Version foodqty81.
+
+- 17.12: Savings overview shows aggregate and per-account planned savings and estimated gross interest per day/week/month/year based on current balance and annual rate, no compounding; recorded transfers remain separate. Version savings82.
