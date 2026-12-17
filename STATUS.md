@@ -247,3 +247,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 2026-12-17: Justerte typografisk hierarki i næringsinntaksrubrikkene og fjernet egen ramme/bakgrunn rundt Næringsstoffer-overskriften. Makrotall fortsatt fremhevet. CSS-only, cache oppdatert; visuell test og deploy ikke verifisert.
 
 - 2026-12-17: Lagt til 24 px uttonet forhåndsvisning av neste næringsstoffrad under makrorubrikkene i lukket panel. Åpen tilstand viser alle grupper uten fade. CSS-only, cache oppdatert. Statisk kontroll; nettleser og deploy ikke verifisert.
+
+- 2026-12-17: Skjuler oksalsyre og hver RS-type individuelt ved fravær av positiv registrert verdi i periodens ingredienser. Samme filter i næringsinntak og felles nutritionStatus; målinnstillinger og lagrede data beholdes. Matvarer i perioden vises horisontalt med alle etiketter tilgjengelige ved rulling. Statisk kontroll av mal og cache utført; nettleser/deploy ikke verifisert.

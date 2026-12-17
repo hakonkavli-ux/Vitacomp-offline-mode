@@ -115,3 +115,6 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Næringsinntaksrubrikker: navn i halvfet skrift og full kontrast; mengder i normal skrift med roligere kontrast, bortsett fra makrotall som fortsatt fremheves. Overskriften Næringsstoffer og Vis alle skal ikke ha egen knapp-ramme eller bakgrunn; behold klikkfunksjonen og ytre panel.
 
 - Sammenfoldet næringsstoffpanel: makrorubrikkene vises fullt, med en kort uttonet forhåndsvisning av første vitamin-/mineralrad under. Utvidelse fjerner klipping og fade og viser alle grupper.
+
+- Oksalsyre og RS1–RS5 beholdes i datamodell, registreringsfelter og målinnstillinger, men vises i periodens næringsinntak og målstatus bare når minst én ikke-hoppet-over ingrediens med positiv mengde har en positiv registrert verdi for det aktuelle stoffet. Skjulte valgfrie mål teller ikke i periodens målteller. Ingen antakelse om null eller sletting av data. Samme regel for start og matplan.
+- Matvarer i perioden i uke/måned/år vises som kompakte horisontale klikkbare etiketter på én rullbar linje, med mengder og eksisterende bibliotekknapp. Dagsfanen fortsatt uten denne rubrikken.
