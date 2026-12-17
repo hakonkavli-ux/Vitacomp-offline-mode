@@ -338,3 +338,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Tilskuddslinjer i dags-popup viser også deklarert mengde per dose, med historisk dosegrunnlag prioritert. Publisering og nettlesertest ikke bekreftet.
 
 - 17.12: Tilskuddspopup viser mengde næringsstoffer og egne virkestoffer per dose (historiske verdier prioritert), ikke doseetiketten. Publisering og nettlesertest ikke bekreftet.
+
+- 17.12: Tilskuddsknappen under måltider er kompakt med bredde etter innhold. Publisering og visuell test ikke bekreftet.
