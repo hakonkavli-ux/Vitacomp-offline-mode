@@ -362,3 +362,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Rediger matvare fra bibliotek og oppskriftsingrediens-popup. Navn, pris, næringsverdier og ekstra virkestoffer; historiske måltider beholdes. Publisering og test ikke bekreftet.
 
 - 17.12: Måltidsredigering har sammenleggbar næringsoversikt beregnet fra ingrediensmengder og historiske verdier, med minst ved delvis data. Publisering og test ikke bekreftet.
+
+- 17.12: Fiberberegning bruker høyeste av deklarert fiber og samlet RS1–5 som konservativ standard; eksplisitt RS i tillegg kan velges i matvareredigering. Oppskrifter beregnes med samme regel ved lagring. Publisering og test ikke bekreftet.
