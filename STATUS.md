@@ -253,3 +253,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 2026-12-17: Bruker rapporterer dato/tid utenfor rubrikk på mobil og ønsker tre ensartede knapper i Legg til måltid. Målrettet CSS for native dato/tid og grid, tre transparente knapper med 2 px kant og samme størrelse. Ingen endring i lagring eller måltidslogikk. Referanser og cache oppdatert; fysisk iPhone, nettleser og deploy ikke verifisert.
 
 - 2026-12-17: Fjernet næringsstatus per dag og samlet i ukevisning. Beholdt næringsinntakspanelet og øvrige perioder. Liten fargeforklaring under næringsmål i dialogen. Oppdatert cache og scriptreferanse. Ikke nettleser-/mobiltestet.
+
+- 2026-12-17: Matvarer i perioden på mobil flyter horisontalt og brytes til nye rader uten horisontal scrolling. Desktop uendret. Cache oppdatert; mobil og deploy ikke verifisert.
