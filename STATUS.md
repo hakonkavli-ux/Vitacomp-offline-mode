@@ -269,3 +269,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 2026-12-17: Kortet ned felles næringsstatusetikett til «mål ikke vurdert». Cache oppdatert; deploy ikke verifisert.
 
 - 2026-12-17: Ukedagens avvik i rød skrift og mangler i gul skrift. Mål uendret. Cache oppdatert; deploy ikke verifisert.
+
+- 2026-12-17: Økte skriftstørrelsen på ukedagens mållinje fra 11 til 13 px. Cache oppdatert; deploy ikke verifisert.
