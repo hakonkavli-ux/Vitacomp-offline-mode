@@ -90,3 +90,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Månedskort i årsoversikten viser kun månedsnavn, kalorier og dynamisk næringsmålteller (oppnådde/konfigurerte mål, samme beregning som månedens næringsstatus). Fjern kostnad, fordelingslinje, dagsprosenter og tekst om foreløpig/uavklart på selve kortet. Behold periodens farge, legendemarkører og navigasjon til måned.
 
 - Næringsstatus skal være en egen tydelig avgrenset kompakt rubrikk, både i dagsfanen og inni hver utvidet ukedag. Ikke la teksten flyte uinnrammet på dagskortets bakgrunn. Dagsfanens rubrikk skal være før Legg til måltid og Matvarer i perioden; ukedagens rubrikk direkte etter egne måltider. Behold lys/mørk kontrast.
+
+- Fargeforklaring i uke/måned: vis aktuell periodes tilleggsstatus (foreløpig og vurderte dager) direkte etter den tilsvarende fargens eksisterende etikett. Ikke gjenta sirkel eller statusord på egen linje. Årslegenden beholdes uten periodetall.
