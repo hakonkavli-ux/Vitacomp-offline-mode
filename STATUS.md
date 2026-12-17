@@ -354,3 +354,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Egen knapp Legg til oppskrift i Drikke-popup, filtrert oppskriftsliste. Publisering og test ikke bekreftet.
 
 - 17.12: Folat (B9) før B12; delvis data skilles fra manglende data i næringsmål. Publisering og test ikke bekreftet.
+
+- 17.12: 5 % toleranse under minimumsmål; ingen toleranse over maksimum. Målrubrikk viser gjenstående mengde eller overskridelse fremfor prosent. Publisering og test ikke bekreftet.
