@@ -231,3 +231,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 2026-12-17: Flyttet Legg til måltid over næringsstatus i dagsfanen. Ukefanen var allerede i riktig rekkefølge og er uendret. Cache oppdatert. Statisk kontroll av malrekkefølge utført; nettleser og publisering ikke verifisert.
 
 - 2026-12-17: Fjernet redundant forklaringstekst om kalorier og matkostnad under månedskalenderen. Tall og næringsstatus uendret. Cache oppdatert. Statisk kontroll utført; nettleser og publisering ikke verifisert.
+
+- 2026-12-17: Fjernet separat samlet næringsstatus-rubrikk kun i årsfanen. Månedskortenes måltall, farger, navigasjon og øvrige faner beholdt. Cache og statisk mal kontrollert; nettleser/deploy ikke verifisert.

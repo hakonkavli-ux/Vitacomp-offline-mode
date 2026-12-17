@@ -98,3 +98,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Rekkefølge i dagsfanen: måltider, Legg til måltid, separat næringsstatus, Matvarer i perioden. Ukefanens dagskort beholder Legg til måltid over separat næringsstatus.
 
 - Ikke vis forklaringsteksten «Kalorier og matkostnad per dato · * enkelte verdier mangler» i månedskalenderen. Behold tall og øvrig funksjon.
+
+- Årsfanen skal ikke ha egen samlet næringsstatus-rubrikk under månedskortene. Næringsmål vises på hvert månedskort; behold månedsnavigasjon og øvrige faners status.
