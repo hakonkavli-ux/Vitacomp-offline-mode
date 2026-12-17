@@ -185,3 +185,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Nyeste mengdevisning (erstatter tidligere krav om gjentatt ferdigvektmerking i måltidsoversikten): vis porsjonsmengde med gram uten ekstra etikett. Bruk målt ferdigvekt når angitt, ellers lagret ingrediensgrunnlag. I mengdedialog/oppskriftsdetaljer forklares forskjellen eksplisitt, og ferdigvekt må fortsatt ikke angis som målt når den ikke er det. Ingen endring av enhetsvalg eller beregning.
 
 - Kalorisirkelen på start: inntil mål grønn fremdrift på ordinær målskala. Ved overskridelse fordeles hele omkretsen proporsjonalt mellom kalorimålet i grønt og overskytende inntak i gult. Behold registrert inntak og prosent i midten; ingen endring i ernæringsberegningen.
+
+- Nyeste blodprøveplassering: de kompakte knappene Importer prøvesvar og + Registrer skal stå ved siden av overskriften Blodprøver, ikke nederst i panelet. Ved svært smal skjerm er bryting tillatt for å unngå klipping.
