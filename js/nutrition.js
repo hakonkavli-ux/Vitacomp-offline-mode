@@ -171,11 +171,11 @@ if(supp&&window.VCSupplementText){
  const paste=el('quick-paste-run'),output=el('quick-paste-status');
  paste.onclick=()=>{
   let parsed;try{parsed=VCSupplementText.parse(el('quick-paste-text').value,META,el('quick-paste-dose').value)}catch(e){output.textContent=e.message||'Teksten kunne ikke leses.';return}
-  const messages=parsed.warnings.slice();if(!parsed.basis){output.textContent=messages.join(' ');return}
+  const messages=parsed.warnings.slice();
   clearTimeout(timer);request++;imported=null;variantWrap.hidden=true;sel.value='new';toggle();
-  const current=f.elements.doseLabel.value.trim();if(current&&current!==parsed.basis.label){output.textContent='Dosegrunnlaget i skjemaet er '+current+'. Importen oppgir '+parsed.basis.label+'. Kontroller og endre dosegrunnlaget manuelt før du prøver igjen.';return}
+  if(parsed.basis)f.elements.doseLabel.value=parsed.basis.label;
   let kept=0,filled=0;const put=(name,value)=>{const field=f.elements[name];if(!field||value===null||value===undefined||value==='')return;if(field.value.trim()!==''){if(String(field.value)!==String(value))kept++;return}field.value=String(value);filled++};
-  put('name',parsed.name);put('doseLabel',parsed.basis.label);put('packCount',parsed.count);put('packageGrams',parsed.grams);put('suggestedUse',parsed.usage);
+  put('name',parsed.name);put('doseLabel',parsed.basis?.label);put('packCount',parsed.count);put('packageGrams',parsed.grams);put('suggestedUse',parsed.usage);
   // Do not calculate package price when an existing package quantity disagrees.
   if((!parsed.count||+f.elements.packCount.value===parsed.count)&&(!parsed.grams||+f.elements.packageGrams.value===parsed.grams))put('price',parsed.perDose);
   let nutrients=0;for(const [k,v] of Object.entries(parsed.n)){if(META[k]){const before=filled;put('nut-'+k,v);if(filled>before)nutrients++}}
@@ -185,7 +185,7 @@ if(supp&&window.VCSupplementText){
   pasteResult=parsed;
   if(parsed.readCount===0)messages.push('Fant ingen entydige næringsverdier. Kontroller teksten og fyll inn manglende felt.');
   if(kept)messages.push(kept+' eksisterende felt ble beholdt.');
-  const message='Tekst lest lokalt. Én dose = '+parsed.basis.label+'. '+nutrients+' nye næringsverdier fylt inn. Kontroller alle opplysninger før lagring. '+messages.join(' ');
+  const message='Tekst lest lokalt. '+(parsed.basis?'Én dose = '+parsed.basis.label+'. ':'Fyll inn dosegrunnlag ved behov. ')+nutrients+' nye næringsverdier fylt inn. Kontroller alle opplysninger før lagring. '+messages.join(' ');
   output.textContent=message;info.textContent=message;f.querySelector('#quick-new details').open=true;if(libraryOnly)step(2);
  };
 }
