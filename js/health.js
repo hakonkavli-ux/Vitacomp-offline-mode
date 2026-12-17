@@ -129,8 +129,8 @@ function labGraph(rows){
  return '<g data-labpoint="'+esc(p.r.id)+'" tabindex="0" role="button" aria-label="'+esc(desc)+'"><title>'+esc(desc)+'</title><circle cx="'+px+'" cy="'+py+'" r="12" fill="transparent"/>'+mark+(label?'<text x="'+lx+'" y="'+ly+'" text-anchor="middle" font-size="11" fill="var(--vk-chart-text)" pointer-events="none">'+esc(raw)+'</text>':'')+'</g>';
  }).join('');
  const dates=first===last?[pts[0]]:[pts[0],pts.at(-1)];
- const line=pts.reduce((a,p,i)=>p.lim?a:a+(i>0&&!pts[i-1].lim?' L':' M')+x(p.t)+' '+y(p.v),'');
- return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="group" aria-label="Prøvehistorikk med oppgitte referanseområder">'+bounds+grid+'<path d="'+line+'" fill="none" stroke="var(--vk-chart-line,#438c67)" stroke-width="1.8"/>'+markers+dates.map((p,i)=>'<text x="'+x(p.t)+'" y="'+(H-8)+'" text-anchor="'+(dates.length===1?'middle':i===0?'start':'end')+'" font-size="11" fill="var(--vk-chart-text)">'+esc(labDate(p.r.date))+'</text>').join('')+'</svg>'+(pts.some(p=>labBad(p.r))?'<div class="vk-lab-mini-legend"><span><i class="bad"></i> Avvik</span></div>':'');
+ const lines=pts.slice(1).map((p,i)=>{const prev=pts[i],uncertain=!!(prev.lim||p.lim);return '<path d="M '+x(prev.t)+' '+y(prev.v)+' L '+x(p.t)+' '+y(p.v)+'" fill="none" stroke="var(--vk-chart-line,#438c67)" stroke-width="1.8"'+(uncertain?' stroke-dasharray="5 4"':'')+'/>'}).join('');
+ return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="group" aria-label="Prøvehistorikk med oppgitte referanseområder">'+bounds+grid+lines+markers+dates.map((p,i)=>'<text x="'+x(p.t)+'" y="'+(H-8)+'" text-anchor="'+(dates.length===1?'middle':i===0?'start':'end')+'" font-size="11" fill="var(--vk-chart-text)">'+esc(labDate(p.r.date))+'</text>').join('')+'</svg>'+(pts.some(p=>labBad(p.r))?'<div class="vk-lab-mini-legend"><span><i class="bad"></i> Avvik</span></div>':'');
 }
 function labGroups(){
  const groups=new Map(),ordered=(data.labs||[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
@@ -149,7 +149,7 @@ function labMove(delta){
 function labInfo(k){
  const r=labGroups().get(k)?.at(-1);if(!r)return;
  const m=labMeta(r.name),q=labStatus(r);
- modal(esc(m.name),'<p><b>Originalt analysenavn:</b> '+esc(r.name)+'</p><p>'+esc(m.info||'Se analysehåndboken for forklaring av denne analysen og prøvematerialet.')+'</p>'+(r.reference?'<p><b>Oppgitt referanse:</b> '+esc(r.reference)+' '+esc(r.unit)+'</p>':'')+(q.label?'<p><b>Siste svar:</b> '+esc(q.label)+'</p>':'')+'<p>En åpen sirkel med pil viser en målegrense, ikke en eksakt verdi. Alle svar finnes i historikken.</p><p>Les om indikasjon og tolkning av høye og lave verdier i <a href="https://www.furst.no/analyse-og-klinikk/alfabetisk-analyseliste/" target="_blank" rel="noopener noreferrer">Fürsts analysehåndbok</a>.</p>');
+ modal(esc(m.name),'<p><b>Originalt analysenavn:</b> '+esc(r.name)+'</p><p>'+esc(m.info||'Se analysehåndboken for forklaring av denne analysen og prøvematerialet.')+'</p>'+(r.reference?'<p><b>Oppgitt referanse:</b> '+esc(r.reference)+' '+esc(r.unit)+'</p>':'')+(q.label?'<p><b>Siste svar:</b> '+esc(q.label)+'</p>':'')+'<p>En åpen sirkel med pil viser en målegrense, ikke en eksakt verdi. Stiplet linje betyr at minst ett av punktene er en målegrense. Heltrukket linje forbinder eksakte målinger. Alle svar finnes i historikken.</p><p>Les om indikasjon og tolkning av høye og lave verdier i <a href="https://www.furst.no/analyse-og-klinikk/alfabetisk-analyseliste/" target="_blank" rel="noopener noreferrer">Fürsts analysehåndbok</a>.</p>');
 }
 function labPointInfo(id){
  const r=(data.labs||[]).find(a=>String(a.id)===String(id));if(!r)return;

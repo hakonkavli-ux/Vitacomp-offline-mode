@@ -161,3 +161,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Blodprøvenes sammenfoldede forhåndsvisning av rad to skal kun vise første navnelinje med samme fade; høyde 28 px, ikke resultat-/referanse-/statuslinjene. Helserubrikkene beholdes.
 
 - Økonomi: lånebeløpet ved siden av økonomisirkelen skal være blått som lånesegmentet; samlet utgående beløp beholdes rødt ved utgående penger. På Økonomi-fanen, vertikal skillelinje mellom klikkbare inntekter/utgifter, horisontal skillelinje før midtstilt nettoresultat i grønt/rødt (nøytralt ved null), med fortegn uten synlig tekst Overskudd/Underskudd. Behold markering av ufullstendige beløp og alle beregninger.
+
+- Nyeste grafregel: heltrukne streker mellom to eksakte prøvesvar; stiplet strek når minst ett av punktene angir målegrense (< eller >). Målegrense markeres fortsatt åpent med pil og originalt ulikhetstegn, ingen antakelse om eksakt verdi. Forklar stiplet linje under informasjonssymbolet.
