@@ -104,3 +104,6 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Ukefanens samlede næringsstatus og fargeforklaring skal være én rubrikk, med statuslinjen øverst og fargekodene under, uten ekstra ramme. Enkeltdagenes separate rubrikker beholdes.
 
 - Målrubrikkene skal ha innvendig luft og tekst som ikke overlapper rammen. Bruk egen tile-stil uten profilkortets vkmetric-regler, kompakt avrunding ved visning (ikke i beregninger), prosent samlet, og tillat høydevekst dersom innholdet ellers ikke får plass. Enkeltnæringsstoff vises i en kompakt ca. 120 px rubrikk.
+
+- Næringsstoffpanelet skal i sammenfoldet tilstand vise energi, protein og fett, med uttoning fra fett og kun en liten uttonet forhåndsvisning av karbohydrat. Vis alle åpner hele listen. Samme løsning for alle matplanperioder.
+- Ikke vis Matvarer i perioden i dagsfanen. Behold rubrikken for uke, måned og år.

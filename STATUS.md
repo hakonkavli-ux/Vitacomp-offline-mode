@@ -237,3 +237,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 2026-12-17: Slått sammen ukens samlede næringsstatus og fargeforklaring i samme cal-card med status først. Dagsrubrikker og måned/år uendret. Statisk kontroll og cacheoppdatering utført; nettleser/deploy ikke verifisert.
 
 - 2026-12-17: Bruker viste overlappende navn/prosent i målrubrikk. Erstattet vkmetric med dedikert tile-stil, 7 px padding, 104 px min. bredde/høyde, 120 px enkeltkort, automatisk høyde ved langt innhold. Avrundet visning av store tall, prosent holdes samlet. Felles popup på start og matplan. Beregning/data uendret. Statisk kontroll og cacheoppdatering utført; faktisk nettlesertest og publisering ikke verifisert.
+
+- 2026-12-17: Flyttet næringsstoffpanelets fade fra fiber til fett, med karbohydrat som uttonet neste rad. Felles mal for Dag/Uke/Måned/År. Skjulte Matvarer i perioden bare i dagsfanen. JS- og CSS-referanser og cache oppdatert. Statisk kontroll av META-rekkefølge og mal utført; nettleser og deploy ikke verifisert.
