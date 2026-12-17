@@ -107,3 +107,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 
 - Næringsstoffpanelet skal i sammenfoldet tilstand vise energi, protein og fett, med uttoning fra fett og kun en liten uttonet forhåndsvisning av karbohydrat. Vis alle åpner hele listen. Samme løsning for alle matplanperioder.
 - Ikke vis Matvarer i perioden i dagsfanen. Behold rubrikken for uke, måned og år.
+
+- Andre virkestoffer skal ikke ha separat rubrikk i matplanen. Vis dem som ordinære rader nederst i den utvidbare næringsstofflisten i alle perioder, med eksisterende enheter og summering.
