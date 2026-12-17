@@ -346,3 +346,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Saltfelt i næringsregistrering, andre virkestoffer i egen sammenleggbar rubrikk, eksplisitt skjuling av måltidsfelter ved bibliotekregistrering. Direkte registrering i matplan beholder dato/tid. Publisering og test ikke bekreftet.
 
 - 17.12: Drikkevelger inkluderer lagrede oppskrifter, registrert under Drikke med eksisterende næringsberegning. Publisering og test ikke bekreftet.
+
+- 17.12: Næringsmål behandler ikke-deklarerte tilskuddsverdier som null; ordinære matvarer beholder ukjent status. Publisering og test ikke bekreftet.
