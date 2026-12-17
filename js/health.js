@@ -26,21 +26,21 @@ function chartGrid(frame,scale,y){
 }
 let healthChartRenderedWidth=0;
 function healthPoints(r,bs){return bs.map(b=>{let a=r.filter(x=>x.date>=b.s&&x.date<b.e);return a.length?{v:a.reduce((n,x)=>n+x.value,0)/a.length,demo:a.some(x=>x.demo),rows:a}:null})}
+function healthAxisLayout(bs,frame){const n=bs.length,step=n>1?(frame.R-frame.L)/(n-1):Infinity,maxWidth=Math.max(0,...bs.map(b=>String(b.label).length*6.6+4)),stagger=step<maxWidth;return {stagger,labels:bs.map((b,i)=>({label:b.label,x:n===1?frame.C:frame.L+i*step,y:frame.H-(stagger?(i%2===0?20:7):8)}))}}
 function graph(r,bs,unit){
  healthChartRenderedWidth=labChartWidth();
  let points=healthPoints(r,bs),vals=points.filter(Boolean).map(a=>a.v);if(!vals.length)return '<div class="health-empty">Ingen målinger i perioden</div>';
  let lo=Math.min(...vals),hi=Math.max(...vals),pad=Math.max((hi-lo)*.15,Math.abs(hi)*.02,.1);lo-=pad;hi+=pad;
  if(selected==='weight'){let c=(lo+hi)/2;lo=Math.floor(Math.min(lo,c-2.5));hi=Math.ceil(Math.max(hi,c+2.5))}
  if(['energy','stress'].includes(selected)){lo=0;hi=10}if(['sleep','activity'].includes(selected))lo=0;
- const scale=chartScale(lo,hi),frame=chartFrame(scale.ticks.map(t=>t.text)),{W,H,L,R,T,B,C}=frame;
+ const scale=chartScale(lo,hi),frame=chartFrame(scale.ticks.map(t=>t.text)),axis=healthAxisLayout(bs,frame);if(axis.stagger)frame.B=frame.H-40;const {W,H,L,R,T,B,C}=frame;
  const x=i=>bs.length===1?C:L+i*(R-L)/(bs.length-1),y=v=>T+(scale.hi-v)/(scale.hi-scale.lo)*(B-T);
  let path='',prev=false,labels=[];points.forEach((p,i)=>{if(p){path+=(prev?' L':' M')+x(i)+' '+y(p.v);prev=true}});
  const dots=points.map((p,i)=>{if(!p)return '';const px=x(i),py=y(p.v),raw=fmt(p.v),w=Math.max(26,raw.length*6.2+6),lx=Math.max(L+w/2,Math.min(R-w/2,px)),ly=py-13,show=labels.every(o=>Math.abs(lx-o.x)>(w+o.w)/2||Math.abs(ly-o.y)>15);if(show)labels.push({x:lx,y:ly,w});
  const desc=bs[i].label+' · Gjennomsnitt '+raw+' '+unit+(p.demo?' (eksempel)':'');
  return '<g data-healthpoint="'+i+'" tabindex="0" role="button" aria-label="'+esc(desc)+'"><title>'+esc(desc)+'</title><circle cx="'+px+'" cy="'+py+'" r="12" fill="transparent"/><circle cx="'+px+'" cy="'+py+'" r="4.6" fill="'+(p.demo?'var(--vk-chart-demo)':'var(--vk-chart-line,#438c67)')+'" stroke="var(--vk-chart-line,#438c67)" stroke-width=".7"/>'+(show?'<text x="'+lx+'" y="'+ly+'" text-anchor="middle" font-size="11" fill="var(--vk-chart-text)" pointer-events="none">'+esc(raw)+'</text>':'')+'</g>';
  }).join('');
- const indices=bs.length===1?[0]:[0,bs.length-1];
- return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="group" aria-label="Gjennomsnitt per '+esc(period.toLowerCase())+'">'+chartGrid(frame,scale,y)+'<path d="'+path+'" fill="none" stroke="var(--vk-chart-line,#438c67)" stroke-width="1.8"/>'+dots+indices.map((i,j)=>'<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="'+(indices.length===1?'middle':j===0?'start':'end')+'" font-size="11" fill="var(--vk-chart-text)">'+esc(bs[i].label)+'</text>').join('')+'</svg>';
+ return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="group" aria-label="Gjennomsnitt per '+esc(period.toLowerCase())+'">'+chartGrid(frame,scale,y)+'<path d="'+path+'" fill="none" stroke="var(--vk-chart-line,#438c67)" stroke-width="1.8"/>'+dots+axis.labels.map(l=>'<text x="'+l.x+'" y="'+l.y+'" text-anchor="middle" font-size="11" fill="var(--vk-chart-text)">'+esc(l.label)+'</text>').join('')+'</svg>';
 }
 function healthHistory(metric){
  const m=all().find(a=>a[0]===metric);if(!m)return;const bs=buckets(),rows=records(metric).filter(r=>r.date>=bs[0].s&&r.date<bs.at(-1).e);
