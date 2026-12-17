@@ -137,3 +137,6 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Økonomikortet på start: ikke vis «Enkelte utgifter mangler»; detaljer om ufullstendige beløp beholdes i økonomifanen. Sirkeletikett «Utgående» uten kr.
 
 - Nyeste treningskortlayout: «ⓘ Symbolforklaring» midt på samme linje som Ukens økter (venstre) og Utvikling (høyre), ingen separat linje. Åpner symbolforklaringen som før.
+
+## Blodprøver
+- Importer Fürsts CSV eller JSON lokalt med forhåndsvisning og eksplisitt lagring. Én fil er nok; ikke send prøvesvar til AI eller annen importserver. Følg eksisterende private synk etter lagring. Behold rå tekstsvar, ulikhetstegn, oppgitt enhet, referanseområde, dato og laboratorieflagg. Ikke oppfinn grenser eller tolkning. Dedupliser prøve-ID/analyse/dato, ikke overskriv konflikter. Graf kun ved minst to ulike datoer med eksakte numeriske svar i samme analyse/enhet; vis referenceområde per prøve der entydig. Manuell historikk beholdes. PDF-/bildeskanning er separat utestående.
