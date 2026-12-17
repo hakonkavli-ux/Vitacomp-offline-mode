@@ -374,3 +374,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Profil viser redigerbare maksimumsgrenser ved næringsmål og konkret valideringsfeil inne i popup. Publisering og test ikke bekreftet.
 
 - 17.12: Fiber inkluderer eldre RS-verdier i extras (inkludert avkjølt potet), uten dobbelttelling mot n-felt. Oppskrifter summerer kjente fiber/RS-verdier ved lagring. Profil viser og fyller NNR 2023 øvre totalinntaksgrenser ved anbefalte måltall; formspesifikke UL utelatt. Publisering og test ikke bekreftet.
+
+- 17.12: Profil har minimum, mål, maksimum og individuell toleranse (energi 5 %, RS 20 %, øvrige 10 %). Eksisterende mål beholdes, minimum valgfritt. Næringsstatus rød utenfor harde grenser, gul utenfor toleranse. Publisering, lagringskompatibilitet og nettlesertest ikke bekreftet.
