@@ -178,3 +178,6 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Næringsmålrubrikkene viser inntak og prosent uten ≥ eller gjentatt «Minst». Felles kort forklaring om delvis grunnlag, tilgjengelig merking og presis opplysning om mulig underskudd beholdes. Ingen endring i statusberegningen.
 
 - Dashboardets dagvisning grupperer rene tilskuddsregistreringer i én Tilskudd-rad med antall og klikk til matplanens datoavgrensede tilskuddspopup. Ikke vis hvert tilskudd som separat måltid på start. Ordinære måltider og nærings-/kostnadsberegning uendret.
+
+- Kopier dag: datoer kan markeres og avmarkeres med finger/musedrag i kopieringskalenderen; enkelttrykk og eksplisitt kopieringsbekreftelse beholdes. Originaldato kan ikke velges.
+- Næringsstatusens avviksliste viser bare ikke-innfridde mål; oransje, innfridde vitaminer/mineraler vises fortsatt ved åpning av alle mål, ikke som avvik.

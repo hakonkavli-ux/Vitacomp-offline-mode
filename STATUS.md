@@ -398,3 +398,7 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Dashboardets dagvisning grupperer alle rene tilskuddsregistreringer i én klikkbar Tilskudd-rad med antall registrerte ingredienser; bruker samme klassifisering og åpner samme datoavgrensede tilskuddspopup som matplanen. Ordinære måltider og næringsberegninger uendret. Tomme placeholders teller synlige rader. Syntaks, simulert blanding av måltider og tilskuddstyper samt cache kontrollert; faktisk nettleser/offline og publisering ikke verifisert.
 
 - 17.12: Fjernet Innfridd fra næringsmålrubrikkens tekst; oransje viser mengden over mål, rød overskridelse mengden over maksimum. Målteller, farger og beregninger uendret. Syntaks, simulerte avviksetiketter og cache kontrollert; publisering/visuell kontroll ikke verifisert.
+
+- 17.12: Kopier dag-kalenderen støtter dra-markering med finger/mus. Starter på en umarkert dato for å velge, markert dato for å fjerne; enkelttrykk fortsatt mulig. Opprinnelig dato forblir låst; kopiering skjer først ved trykk på eksisterende Kopier-knapp. Uke-kopiering uendret. Syntaks, simulert dra-markering/fjerning, enkelttrykk, låst original, klikkundertrykkelse og cache kontrollert. Faktisk iPhone-/nettlesertest, offline og publisering gjenstår.
+
+- 17.12: Næringsstatusens avvikslister på start og matplan filtrerer bort alle innfridde mål, også oransje vitamin-/mineralmål. Full oversikt og målstatus beholdes; beregning uendret. Syntaks og filter kontrollert; brukerens konkrete verdi og publisering ikke verifisert.
