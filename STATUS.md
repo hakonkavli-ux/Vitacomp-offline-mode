@@ -426,3 +426,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Bruker bekrefter vellykket Word-import i egen bruk og ønsker Word, Excel og PDF som valgmuligheter. Treningsimport viser nå formatvelger med Word anbefalt, Excel, PDF og eksisterende bilde-/tekstfilvalg. Formatspesifikk veiledning, filfilter og filvalidering før eksisterende leser; PDF krever markerbar tekst, Excel ett ark. Beholder eksplisitt kontroll/lagring, eksisterende parser og én-program-per-import-logikk; ingen ny AI-bruk. Syntaks og filformatkontroll kontrollert; faktisk dokumentimport, nettleser, offline og publisering ikke verifisert.
 
 - 17.12: Flyttet avviksteller til rett ved siden av Prøver. Klikk åpner popup med avviksrubrikker i aktuell kategori; valg lukker popup og viser valgt graf. Cache oppdatert separat. Nettleser, offline og publisering ikke verifisert.
+
+- 17.12: Avvikspopup viser frittstående prøverubrikkene med skygge, transparent omslutning uten overskrift eller lukkeknapp. Trykk utenfor lukker; valg viser graf. Cache oppdatert separat. Visuell test og publisering ikke verifisert.
