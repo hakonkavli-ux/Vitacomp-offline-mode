@@ -267,3 +267,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 2026-12-17: Fjernet generell mangler-tekst og periodestatusmerke fra dashboardets kostholdskort. Beholdt mål som ikke kan vurderes. Cache oppdatert; deploy ikke verifisert.
 
 - 2026-12-17: Kortet ned felles næringsstatusetikett til «mål ikke vurdert». Cache oppdatert; deploy ikke verifisert.
+
+- 2026-12-17: Ukedagens avvik i rød skrift og mangler i gul skrift. Mål uendret. Cache oppdatert; deploy ikke verifisert.
