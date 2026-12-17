@@ -444,3 +444,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Ordinære blodprøver og popup bruker kvadratisk 1:1-format, 8 px hjørner, 2 px statusfarget kant, statusfarget navn og verdi (grønn/rød/grå). Popup beholder skygge. Cache oppdatert separat; visuell kontroll og publisering ikke verifisert.
 
 - 17.12: Kontroll av GitHub viste ulike health.js-versjonsreferanser i index.html og sw.js. Begge synkronisert til 20261217-labcolors60 og cache bumpet. Live Cloudflare-filer kunne ikke nås fra kontrollmiljøet; publisering ikke bekreftet.
+
+- 17.12: Etter bekreftet visning av nye blodprøverubrikkene er kvadratene begrenset til 112 px, med uendret typografi og statusfarger. Popupbredde redusert. Versjonsreferanser synkronisert til labcompact61. Visuell kontroll av denne endringen gjenstår.
