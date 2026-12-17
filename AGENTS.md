@@ -129,3 +129,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Nyeste godkjente dashboard-layout for Kosthold: ingen separat næringsstatusbolk nederst. Hele næringsstatusen (uendret overskrift, målteller, avvik og «N mål ikke vurdert») plasseres sammen med måltider midtstilt vertikalt til høyre for kaloriringen. Behold klikkfunksjon og farger; ikke gjenta kalorier/dagtelling. Dette erstatter eldre krav om nederste bolk kun på startsiden.
 
 - Treningskortet på start: ingen permanent symbolforklaring under dagene. Vis diskret midtstilt «ⓘ Symbolforklaring» nederst etter ukens økter og utvikling; åpner alle symbolforklaringer ved trykk. Behold øvrig informasjon og navigasjon.
+
+- Dialogen «Manglende næringsdata»: felles forklaring én gang, næringsstoff som overskrift og berørte matvarer/oppskrifter som klikkbare produktnavn under. Ikke gjenta «Mangler verdi for:». Bruk eksisterende produktdetalj, avgrens til valgt periode og behold historiske snapshots; slettet/ukjent produkt vises uten klikk.
