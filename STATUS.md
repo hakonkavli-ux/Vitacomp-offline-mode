@@ -332,3 +332,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Dag og utvidet uke grupperer rene tilskuddsmåltider i én Tilskudd-knapp per dato. Popup viser mengder og tidspunkt med tilgang til eksisterende måltidsredigering. Lagring og beregninger uendret. Nettlesertest og publisering ikke verifisert.
 
 - 17.12: Tilskuddspopup har eksplisitte knapper for produktredigering og mengde/tidspunkt. Historiske næringsverdier beholdes ved produktredigering. Publisering og praktisk test ikke verifisert.
+
+- 17.12: Fjernet ekstra redigeringsknapper i tilskuddspopup. Ny knapp Legg til tilskudd åpner bibliotek, dosevalg og returnerer til dagslisten. Publisering og nettlesertest ikke bekreftet.
