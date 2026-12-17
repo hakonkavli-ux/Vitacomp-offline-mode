@@ -494,3 +494,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Force transparent borderless finance wheel side buttons to override global button styles. Version finborder84; visual verification pending.
 
 - 17.12: Raise income and expense totals toward upper part of wheel, away from central balance baseline. Version finposition85.
+
+- 17.12: Finance wheel side totals positioned close to upper shoulders; labels with pencil above amounts, responsive centered layout. Version finlayout86. Browser verification pending.
