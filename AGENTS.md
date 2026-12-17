@@ -131,3 +131,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Treningskortet på start: ingen permanent symbolforklaring under dagene. Vis diskret midtstilt «ⓘ Symbolforklaring» nederst etter ukens økter og utvikling; åpner alle symbolforklaringer ved trykk. Behold øvrig informasjon og navigasjon.
 
 - Dialogen «Manglende næringsdata»: felles forklaring én gang, næringsstoff som overskrift og berørte matvarer/oppskrifter som klikkbare produktnavn under. Ikke gjenta «Mangler verdi for:». Bruk eksisterende produktdetalj, avgrens til valgt periode og behold historiske snapshots; slettet/ukjent produkt vises uten klikk.
+
+- Dashboardets dagvisning av Kosthold: overskrift «Måltider», eksisterende klikkbare måltider, og diskrete tomme streker opp til tre rader ved færre registreringer. Skillelinje mot næringsstatus beholdes også når måltidsområdet er tomt. Strekene er kun visuelle, ikke registreringer. Ingen måltidsplassholdere i Uke/Måned/År.
