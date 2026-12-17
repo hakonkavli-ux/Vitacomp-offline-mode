@@ -508,3 +508,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Annual savings section explicitly shows total registered net savings for selected calendar year, separate from current capital and planned savings. Version finyear91.
 
 - 17.12: Wheel arc gaps scale to at most 12% of each arc (max 1 SVG unit), so small positive segments no longer disappear from fixed gap subtraction; ring width 12. Percentages and amounts unchanged. Version finarc92.
+
+- 17.12: Finance history bars omit negative axis and halve plot height when all balances nonnegative; show numeric balance below each bar, units in caption. Version finhistory93.
