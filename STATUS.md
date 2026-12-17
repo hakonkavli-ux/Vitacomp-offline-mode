@@ -466,3 +466,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Helse/Målinger bruker 80 × 80 px rubrikker og 4 px gap som blodprøver. Status og funksjoner beholdt. Versjonsreferanser synkronisert til healthmatch70. Visuell kontroll gjenstår.
 
 - 17.12: Gjenstående næringsmål viser frittstående kompakte rubrikker med inntak/mål, prosent og «Gjenstår», gul ved delvis beregning og rød ved komplett grunnlag. Delvis beregnet merkes. Popup uten omsluttende boks, høyere på skjermen. Versjonsreferanser oppdatert til goalgap71. Visuell kontroll gjenstår.
+
+- 17.12: Næringsmålpopup bruker «Mangler» med mengde på egen linje. Synlig «Delvis beregnet» fjernet; gul statusfarge og forklarende title beholdt. Versjonsreferanser synkronisert til goalgap72. Visuell kontroll gjenstår.
