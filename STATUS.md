@@ -342,3 +342,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Tilskuddsknappen under måltider er kompakt med bredde etter innhold. Publisering og visuell test ikke bekreftet.
 
 - 17.12: Kompakte enkeltrader Tilskudd og Drikke under måltider, også når tomme. Drikke har egen popup og matvarevalg, lagres som måltidstype Drikke. Publisering og nettlesertest ikke bekreftet.
+
+- 17.12: Saltfelt i næringsregistrering, andre virkestoffer i egen sammenleggbar rubrikk, eksplisitt skjuling av måltidsfelter ved bibliotekregistrering. Direkte registrering i matplan beholder dato/tid. Publisering og test ikke bekreftet.
