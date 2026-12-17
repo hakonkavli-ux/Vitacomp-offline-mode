@@ -181,3 +181,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 
 - Kopier dag: datoer kan markeres og avmarkeres med finger/musedrag i kopieringskalenderen; enkelttrykk og eksplisitt kopieringsbekreftelse beholdes. Originaldato kan ikke velges.
 - Næringsstatusens avviksliste viser bare ikke-innfridde mål; oransje, innfridde vitaminer/mineraler vises fortsatt ved åpning av alle mål, ikke som avvik.
+
+- Nyeste mengdevisning (erstatter tidligere krav om gjentatt ferdigvektmerking i måltidsoversikten): vis porsjonsmengde med gram uten ekstra etikett. Bruk målt ferdigvekt når angitt, ellers lagret ingrediensgrunnlag. I mengdedialog/oppskriftsdetaljer forklares forskjellen eksplisitt, og ferdigvekt må fortsatt ikke angis som målt når den ikke er det. Ingen endring av enhetsvalg eller beregning.
