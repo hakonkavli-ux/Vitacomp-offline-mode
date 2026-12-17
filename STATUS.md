@@ -213,3 +213,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 2026-12-17: Etter brukerens presisering flyttet klikkbar uavklart-tekst ved siden av målteller på start og matplan. Ved trang skjerm kan høyre gruppe brytes. Telleren bruker fortsatt dynamisk good/rows.length, ikke eksempeltall. Ingen endring i målberegning eller skanneflyt. Statiske erstatnings-/cachekontroller utført; nettleser og deploy ikke verifisert.
 
 - 2026-12-17: Fjernet forklaringssetningen om 1/3-regelen kun under ukefanen. Månedsforklaring og beregning beholdt. Statiske erstatnings-/cachekontroller utført; nettleser og deploy ikke verifisert.
+
+- 2026-12-17: Bruker rapporterte manglende mål under enkeltdager i uke og fortsatt gammel forklaringstekst. Kodegjennomgang bekreftet at dagskort manglet målkomponent. La inn kompakt dagsstatus under måltidene og datospesifikke popup-handlinger, uten dupliserte id-er. Ukefanen kaller nå direkte periodebadge uten forklaring; måneden beholder forklaring. Cache oppdatert. Statiske erstatningskontroller utført; nettleser/offline/deploy ikke verifisert.
