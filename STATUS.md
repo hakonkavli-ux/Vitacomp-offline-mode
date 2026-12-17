@@ -526,3 +526,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Reverted artificial annual arc minimums after identifying loan start month as explanation for small annual loan share. Loan calculation unchanged. Version finreal100.
 
 - 17.12: Read-only finance forecasts for missing variable bill months (mean of entered months), separate food/supplement days (up to 30 recent priced days), savings (monthly plan or mean of recorded months; months with transfers use recorded sums). Shared calc for dashboard and finance. No automatic transactions or balance updates; history bars exclude average forecasts. Annual registered savings stays separate. Loan start label clarified. JS syntax checked; browser, offline, data preservation and deployment tests pending. Version finforecast101.
+
+- 17.12: Cardio days use olive/yellow-green shades in shared weekly training card, preserving completion symbols and distinguishing planned/partial/completed. Version cardiocolor102. Syntax checked; visual test pending.
