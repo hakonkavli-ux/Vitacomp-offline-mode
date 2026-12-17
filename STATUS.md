@@ -448,3 +448,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Etter bekreftet visning av nye blodprøverubrikkene er kvadratene begrenset til 112 px, med uendret typografi og statusfarger. Popupbredde redusert. Versjonsreferanser synkronisert til labcompact61. Visuell kontroll av denne endringen gjenstår.
 
 - 17.12: Målerubrikkene under Helse begrenset til samme kvadratiske 112 px-format som blodprøver, med uendret tekst og status. Versjonsreferanser synkronisert til healthcompact62. Visuell kontroll og publisering ikke verifisert.
+
+- 17.12: Blodprøverubrikkene (oversikt og popup) redusert fra 112 til 78 px maksimal sidelengde, ca. 30 %. Tekst og målerubrikkene under Helse uendret. Versjonsreferanser synkronisert til labcompact63. Visuell kontroll ikke verifisert.
