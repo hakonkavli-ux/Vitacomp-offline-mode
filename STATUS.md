@@ -490,3 +490,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Savings overview shows aggregate and per-account planned savings and estimated gross interest per day/week/month/year based on current balance and annual rate, no compounding; recorded transfers remain separate. Version savings82.
 
 - 17.12: Annual finance wheel labels Årsoverskudd/Årsunderskudd; remove visible borders and shadows from income/expense buttons. Version finlabel83.
+
+- 17.12: Force transparent borderless finance wheel side buttons to override global button styles. Version finborder84; visual verification pending.
