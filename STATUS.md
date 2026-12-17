@@ -506,3 +506,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Savings plan and estimated interest show only selected day/week/month/year; total and individual account balances unchanged. Version finperiod90.
 
 - 17.12: Annual savings section explicitly shows total registered net savings for selected calendar year, separate from current capital and planned savings. Version finyear91.
+
+- 17.12: Wheel arc gaps scale to at most 12% of each arc (max 1 SVG unit), so small positive segments no longer disappear from fixed gap subtraction; ring width 12. Percentages and amounts unchanged. Version finarc92.
