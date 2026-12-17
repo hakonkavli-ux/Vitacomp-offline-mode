@@ -438,3 +438,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Målinger under Helse bruker kvadratiske rubrikker (1:1) med 8 px avrundede hjørner og sentrert innhold. Eksisterende valg og status beholdt. Cache oppdatert separat. Visuell kontroll og publisering ikke verifisert.
 
 - 17.12: Etter rapport om manglende rød kant håndheves 2 px rød border og innvendig outline direkte på avvikspopupens rubrikker. Cache oppdatert separat. Visuell kontroll og publisering ikke verifisert.
+
+- 17.12: Avvikspopup bruker samme rubrikkmarkup og standardstil som vanlige prøver; kun rød kantfarge og popupskygge overstyres. Fjernet særskilt format, bakgrunn og dobbel outline. Cache oppdatert separat. Visuell kontroll ikke verifisert.
