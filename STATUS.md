@@ -408,3 +408,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Flyttet pluss/minustegn foran prosentverdien i dashboardets avviksliste. Prosenten er fortsatt andel av målet. Syntaks, simulerte etiketter og cache kontrollert; publisering/visuell kontroll ikke verifisert.
 
 - 17.12: Etter brukerens presisering viser måltidsoversikten og editoren porsjonsmengde med gram uten gjentatt ingrediensvekt-/ferdigvektetikett. Når ferdigvekt ikke er målt, er gram lagret ingrediensgrunnlag; når ferdigvekt er målt brukes denne. Mengdedialogen opplyser eksplisitt om ingrediensvekt og ukjent ferdigvekt. Ingen endring i lagring, mengdevalg eller næringsberegning. Syntaks, simulerte etiketter og cache kontrollert; visuell kontroll og publisering gjenstår.
+
+- 17.12: Skjuler avvikstelleren i ukens dagsstatus når antall faktiske avvik er null. Ved avvik vises tallet som før; målteller og øvrig status beholdes. Syntaks, simulert null/ett/to avvik samt innfridde og uavklarte mål kontrollert. Cache oppdatert; nettleser/offline og publisering ikke verifisert.
