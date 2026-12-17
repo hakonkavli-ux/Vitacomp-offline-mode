@@ -11,8 +11,8 @@ function records(k){if(k==='fat'&&sch.fatMode!=='manual'){let p=profileData();if
 function status(k,r){let real=r.filter(x=>!x.demo),a=real.at(-1),b=real.at(-2),p=profileData();if(!a)return 'neutral';let v=a.value;if(k==='weight'){let target=Number(p.targetWeight);if(!(target>0))return 'neutral';if(Math.abs(v-target)<.5)return 'good';if(!b)return 'neutral';let diff=Math.abs(v-target)-Math.abs(b.value-target);return diff>.5?'bad':diff<-.2?'good':'warn'}if(k==='bmi')return v<18.5||v>=30?'bad':v>=25?'warn':'good';if(k==='restPulse')return v<40||v>100?'bad':v<60?'neutral':'good';if(k==='waist'&&['man','woman'].includes(p.sex)){let limits=p.sex==='man'?[94,102]:[80,88];return v>=limits[1]?'bad':v>=limits[0]?'warn':'good'}if(k==='systolic')return v>=140?'bad':v>=120?'warn':'neutral';if(k==='diastolic')return v>=90?'bad':v>=80?'warn':'neutral';if(k==='hrv'&&real.length>=5){let base=real.slice(-8,-1).reduce((n,x)=>n+x.value,0)/real.slice(-8,-1).length;return v<base*.7?'bad':v<base*.9?'warn':'good'}return 'neutral'}
 function chartFrame(ticks){
  const W=labChartWidth(),H=Math.round(Math.min(340,Math.max(230,W*.46)));
- const margin=Math.max(20,Math.min(72,Math.ceil(Math.max(1,...ticks.map(t=>String(t).length))*6.5+8)));
- return {W,H,L:margin,R:W-margin,T:28,B:H-28,C:W/2};
+ const longest=Math.max(1,...ticks.map(t=>String(t).length)),margin=Math.max(26,Math.min(Math.floor(W*.32),96,Math.ceil(longest*8.6+10))),axisFont=Math.max(10,Math.min(15,Math.floor((margin-8)/(longest*.57))));
+ return {W,H,L:margin,R:W-margin,T:37,B:H-32,C:W/2,axisFont};
 }
 function chartScale(min,max){
  const span=max-min||Math.max(Math.abs(max)*.15,.01),base=10**Math.floor(Math.log10(span/4)),step=([1,2,2.5,5,10].find(n=>n*base>=span/4)||10)*base;
@@ -22,25 +22,25 @@ function chartScale(min,max){
  return {lo,hi,ticks};
 }
 function chartGrid(frame,scale,y){
- return scale.ticks.map(t=>'<line x1="'+frame.L+'" x2="'+frame.R+'" y1="'+y(t.v)+'" y2="'+y(t.v)+'" stroke="var(--vk-chart-grid,#ddd)"/><text x="'+(frame.L-5)+'" y="'+(y(t.v)+3)+'" text-anchor="end" font-size="11" fill="var(--vk-chart-text)">'+esc(t.text)+'</text>').join('');
+ return scale.ticks.map(t=>'<line x1="'+frame.L+'" x2="'+frame.R+'" y1="'+y(t.v)+'" y2="'+y(t.v)+'" stroke="var(--vk-chart-grid,#ddd)"/><text x="'+(frame.L-5)+'" y="'+(y(t.v)+3)+'" text-anchor="end" font-size="'+frame.axisFont+'" fill="var(--vk-chart-text)">'+esc(t.text)+'</text>').join('');
 }
 let healthChartRenderedWidth=0;
 function healthPoints(r,bs){return bs.map(b=>{let a=r.filter(x=>x.date>=b.s&&x.date<b.e);return a.length?{v:a.reduce((n,x)=>n+x.value,0)/a.length,demo:a.some(x=>x.demo),rows:a}:null})}
-function healthAxisLayout(bs,frame){const n=bs.length,step=n>1?(frame.R-frame.L)/(n-1):Infinity,maxWidth=Math.max(0,...bs.map(b=>String(b.label).length*6.6+4)),stagger=step<maxWidth;return {stagger,labels:bs.map((b,i)=>({label:b.label,x:n===1?frame.C:frame.L+i*step,y:frame.H-(stagger?(i%2===0?20:7):8)}))}}
+function healthAxisLayout(bs,frame){const n=bs.length,step=n>1?(frame.R-frame.L)/(n-1):Infinity,maxWidth=Math.max(0,...bs.map(b=>String(b.label).length*8.5+4)),rows=Math.min(n,Math.max(1,Math.ceil(maxWidth/step))),bottom=32+(rows-1)*19;frame.H+=bottom-32;frame.B=frame.H-bottom;return {labels:bs.map((b,i)=>({label:b.label,x:Math.max(String(b.label).length*4.25+3,Math.min(frame.W-String(b.label).length*4.25-3,n===1?frame.C:frame.L+i*step)),y:frame.H-8-(rows-1-i%rows)*19}))}}
 function graph(r,bs,unit){
  healthChartRenderedWidth=labChartWidth();
  let points=healthPoints(r,bs),vals=points.filter(Boolean).map(a=>a.v);if(!vals.length)return '<div class="health-empty">Ingen målinger i perioden</div>';
  let lo=Math.min(...vals),hi=Math.max(...vals),pad=Math.max((hi-lo)*.15,Math.abs(hi)*.02,.1);lo-=pad;hi+=pad;
  if(selected==='weight'){let c=(lo+hi)/2;lo=Math.floor(Math.min(lo,c-2.5));hi=Math.ceil(Math.max(hi,c+2.5))}
  if(['energy','stress'].includes(selected)){lo=0;hi=10}if(['sleep','activity'].includes(selected))lo=0;
- const scale=chartScale(lo,hi),frame=chartFrame(scale.ticks.map(t=>t.text)),axis=healthAxisLayout(bs,frame);if(axis.stagger)frame.B=frame.H-40;const {W,H,L,R,T,B,C}=frame;
+ const scale=chartScale(lo,hi),frame=chartFrame(scale.ticks.map(t=>t.text)),axis=healthAxisLayout(bs,frame);const {W,H,L,R,T,B,C}=frame;
  const x=i=>bs.length===1?C:L+i*(R-L)/(bs.length-1),y=v=>T+(scale.hi-v)/(scale.hi-scale.lo)*(B-T);
  let path='',prev=false,labels=[];points.forEach((p,i)=>{if(p){path+=(prev?' L':' M')+x(i)+' '+y(p.v);prev=true}});
- const dots=points.map((p,i)=>{if(!p)return '';const px=x(i),py=y(p.v),raw=fmt(p.v),w=Math.max(26,raw.length*6.2+6),lx=Math.max(L+w/2,Math.min(R-w/2,px)),ly=py-13,show=labels.every(o=>Math.abs(lx-o.x)>(w+o.w)/2||Math.abs(ly-o.y)>15);if(show)labels.push({x:lx,y:ly,w});
+ const dots=points.map((p,i)=>{if(!p)return '';const px=x(i),py=y(p.v),raw=fmt(p.v),w=Math.min(W-12,Math.max(32,raw.length*10.5+8)),lx=Math.max(6+w/2,Math.min(W-6-w/2,px)),ly=py-16,show=labels.every(o=>Math.abs(lx-o.x)>(w+o.w)/2||Math.abs(ly-o.y)>22);if(show)labels.push({x:lx,y:ly,w});
  const desc=bs[i].label+' · Gjennomsnitt '+raw+' '+unit+(p.demo?' (eksempel)':'');
- return '<g data-healthpoint="'+i+'" tabindex="0" role="button" aria-label="'+esc(desc)+'"><title>'+esc(desc)+'</title><circle cx="'+px+'" cy="'+py+'" r="12" fill="transparent"/><circle cx="'+px+'" cy="'+py+'" r="4.6" fill="'+(p.demo?'var(--vk-chart-demo)':'var(--vk-chart-line,#438c67)')+'" stroke="var(--vk-chart-line,#438c67)" stroke-width=".7"/>'+(show?'<text x="'+lx+'" y="'+ly+'" text-anchor="middle" font-size="11" fill="var(--vk-chart-text)" pointer-events="none">'+esc(raw)+'</text>':'')+'</g>';
+ return '<g data-healthpoint="'+i+'" tabindex="0" role="button" aria-label="'+esc(desc)+'"><title>'+esc(desc)+'</title><circle cx="'+px+'" cy="'+py+'" r="12" fill="transparent"/><circle cx="'+px+'" cy="'+py+'" r="4.6" fill="'+(p.demo?'var(--vk-chart-demo)':'var(--vk-chart-line,#438c67)')+'" stroke="var(--vk-chart-line,#438c67)" stroke-width=".7"/>'+(show?'<text x="'+lx+'" y="'+ly+'" text-anchor="middle" font-size="18" font-weight="600" fill="var(--vk-chart-text)" pointer-events="none">'+esc(raw)+'</text>':'')+'</g>';
  }).join('');
- return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="group" aria-label="Gjennomsnitt per '+esc(period.toLowerCase())+'">'+chartGrid(frame,scale,y)+'<path d="'+path+'" fill="none" stroke="var(--vk-chart-line,#438c67)" stroke-width="1.8"/>'+dots+axis.labels.map(l=>'<text x="'+l.x+'" y="'+l.y+'" text-anchor="middle" font-size="11" fill="var(--vk-chart-text)">'+esc(l.label)+'</text>').join('')+'</svg>';
+ return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="group" aria-label="Gjennomsnitt per '+esc(period.toLowerCase())+'">'+chartGrid(frame,scale,y)+'<path d="'+path+'" fill="none" stroke="var(--vk-chart-line,#438c67)" stroke-width="1.8"/>'+dots+axis.labels.map(l=>'<text x="'+l.x+'" y="'+l.y+'" text-anchor="middle" font-size="15" fill="var(--vk-chart-text)">'+esc(l.label)+'</text>').join('')+'</svg>';
 }
 function healthHistory(metric){
  const m=all().find(a=>a[0]===metric);if(!m)return;const bs=buckets(),rows=records(metric).filter(r=>r.date>=bs[0].s&&r.date<bs.at(-1).e);
@@ -151,7 +151,7 @@ function labGraph(rows){
  if(!dated.length)return '';
  const {W,H,L,R,T,B,C}=chartFrame([]),first=dated[0].t,last=dated.at(-1).t,x=t=>last===first?C:L+(t-first)/(last-first)*(R-L);
  const dates=first===last?[dated[0]]:[dated[0],dated.at(-1)],used=[],mid=(T+B)/2;
- return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="group" aria-label="Prøvesvar over tid"><line x1="'+L+'" x2="'+R+'" y1="'+mid+'" y2="'+mid+'" stroke="var(--vk-chart-grid,#ddd)"/>'+dated.map(p=>{const px=x(p.t),raw=String(p.r.value),short=raw.length>19?raw.slice(0,18)+'…':raw,w=Math.max(24,short.length*6.2+6),lx=Math.max(L+w/2,Math.min(R-w/2,px)),show=used.every(o=>Math.abs(lx-o.x)>(w+o.w)/2);if(show)used.push({x:lx,w});return '<g data-labpoint="'+esc(p.r.id)+'" tabindex="0" role="button" aria-label="'+esc(p.r.date+' · '+raw)+'"><circle cx="'+px+'" cy="'+mid+'" r="12" fill="transparent"/><circle cx="'+px+'" cy="'+mid+'" r="4" fill="'+(labBad(p.r)?'#b43b3b':'var(--vk-chart-line,#438c67)')+'"/>'+(show?'<text x="'+lx+'" y="'+(mid-14)+'" text-anchor="middle" font-size="12" fill="var(--vk-chart-text)" pointer-events="none">'+esc(short)+'</text>':'')+'</g>'}).join('')+dates.map((p,i)=>'<text x="'+x(p.t)+'" y="'+(H-8)+'" text-anchor="'+(dates.length===1?'middle':i===0?'start':'end')+'" font-size="11" fill="var(--vk-chart-text)">'+esc(labDate(p.r.date))+'</text>').join('')+'</svg>';
+ return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="group" aria-label="Prøvesvar over tid"><line x1="'+L+'" x2="'+R+'" y1="'+mid+'" y2="'+mid+'" stroke="var(--vk-chart-grid,#ddd)"/>'+dated.map(p=>{const px=x(p.t),raw=String(p.r.value),short=raw.length>19?raw.slice(0,18)+'…':raw,w=Math.min(W-12,Math.max(32,short.length*10.5+8)),lx=Math.max(6+w/2,Math.min(W-6-w/2,px)),show=used.every(o=>Math.abs(lx-o.x)>(w+o.w)/2);if(show)used.push({x:lx,w});return '<g data-labpoint="'+esc(p.r.id)+'" tabindex="0" role="button" aria-label="'+esc(p.r.date+' · '+raw)+'"><circle cx="'+px+'" cy="'+mid+'" r="12" fill="transparent"/><circle cx="'+px+'" cy="'+mid+'" r="4" fill="'+(labBad(p.r)?'#b43b3b':'var(--vk-chart-line,#438c67)')+'"/>'+(show?'<text x="'+lx+'" y="'+(mid-16)+'" text-anchor="middle" font-size="18" font-weight="600" fill="var(--vk-chart-text)" pointer-events="none">'+esc(short)+'</text>':'')+'</g>'}).join('')+dates.map((p,i)=>'<text x="'+x(p.t)+'" y="'+(H-8)+'" text-anchor="'+(dates.length===1?'middle':i===0?'start':'end')+'" font-size="15" fill="var(--vk-chart-text)">'+esc(labDate(p.r.date))+'</text>').join('')+'</svg>';
  }
  const first=pts[0].t,last=pts.at(-1).t;
  const vals=pts.flatMap(p=>[p.v,p.b?.lo,p.b?.hi]).filter(Number.isFinite),scale=chartScale(Math.min(...vals),Math.max(...vals)),frame=chartFrame(scale.ticks.map(t=>t.text)),{W,H,L,R,T,B,C}=frame,{lo,hi}=scale;
@@ -161,16 +161,16 @@ function labGraph(rows){
  const usedLabels=[];
  const markers=pts.map(p=>{
  const px=x(p.t),py=y(p.v),kind=labStatus(p.r).kind,c=['low','high','flag'].includes(kind)?'#b43b3b':kind==='inside'?'#438c67':'var(--vk-chart-line,#438c67)';
- const raw=String(p.r.value),w=Math.max(26,raw.length*6.2+6),lx=Math.max(L+w/2,Math.min(R-w/2,px)),ly=py-13;
- const label=usedLabels.every(o=>Math.abs(lx-o.x)>(w+o.w)/2||Math.abs(ly-o.y)>15);
+ const raw=String(p.r.value),w=Math.min(W-12,Math.max(32,raw.length*10.5+8)),lx=Math.max(6+w/2,Math.min(W-6-w/2,px)),ly=py-16;
+ const label=usedLabels.every(o=>Math.abs(lx-o.x)>(w+o.w)/2||Math.abs(ly-o.y)>22);
  if(label)usedLabels.push({x:lx,y:ly,w});
  const desc=p.r.date+' · '+p.r.value+' '+labUnit(p.r.unit)+(p.r.reference?' · Ref. '+p.r.reference:'')+(labStatus(p.r).label?' · '+labStatus(p.r).label:'');
  const mark=p.lim?'<circle cx="'+px+'" cy="'+py+'" r="4.6" fill="var(--vk-surface,#fff)" stroke="'+c+'" stroke-width="1.5"/><path d="M '+(px-3)+' '+(py+(p.lim.startsWith('<')||p.lim==='≤'?5:-5))+' l 3 '+(p.lim.startsWith('<')||p.lim==='≤'?4:-4)+' l 3 '+(p.lim.startsWith('<')||p.lim==='≤'?-4:4)+'" fill="none" stroke="'+c+'" stroke-width="1.1"/>':'<circle cx="'+px+'" cy="'+py+'" r="4.6" fill="'+c+'" stroke="var(--vk-chart-line,#438c67)" stroke-width=".7"/>';
- return '<g data-labpoint="'+esc(p.r.id)+'" tabindex="0" role="button" aria-label="'+esc(desc)+'"><title>'+esc(desc)+'</title><circle cx="'+px+'" cy="'+py+'" r="12" fill="transparent"/>'+mark+(label?'<text x="'+lx+'" y="'+ly+'" text-anchor="middle" font-size="11" fill="var(--vk-chart-text)" pointer-events="none">'+esc(raw)+'</text>':'')+'</g>';
+ return '<g data-labpoint="'+esc(p.r.id)+'" tabindex="0" role="button" aria-label="'+esc(desc)+'"><title>'+esc(desc)+'</title><circle cx="'+px+'" cy="'+py+'" r="12" fill="transparent"/>'+mark+(label?'<text x="'+lx+'" y="'+ly+'" text-anchor="middle" font-size="18" font-weight="600" fill="var(--vk-chart-text)" pointer-events="none">'+esc(raw)+'</text>':'')+'</g>';
  }).join('');
  const dates=first===last?[pts[0]]:[pts[0],pts.at(-1)];
  const lines=pts.slice(1).map((p,i)=>{const prev=pts[i],uncertain=!!(prev.lim||p.lim);return '<path d="M '+x(prev.t)+' '+y(prev.v)+' L '+x(p.t)+' '+y(p.v)+'" fill="none" stroke="var(--vk-chart-line,#438c67)" stroke-width="1.8"'+(uncertain?' stroke-dasharray="5 4"':'')+'/>'}).join('');
- return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="group" aria-label="Prøvehistorikk med oppgitte referanseområder">'+bounds+grid+lines+markers+dates.map((p,i)=>'<text x="'+x(p.t)+'" y="'+(H-8)+'" text-anchor="'+(dates.length===1?'middle':i===0?'start':'end')+'" font-size="11" fill="var(--vk-chart-text)">'+esc(labDate(p.r.date))+'</text>').join('')+'</svg>';
+ return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="group" aria-label="Prøvehistorikk med oppgitte referanseområder">'+bounds+grid+lines+markers+dates.map((p,i)=>'<text x="'+x(p.t)+'" y="'+(H-8)+'" text-anchor="'+(dates.length===1?'middle':i===0?'start':'end')+'" font-size="15" fill="var(--vk-chart-text)">'+esc(labDate(p.r.date))+'</text>').join('')+'</svg>';
 }
 function labGroups(){
  const groups=new Map(),ordered=(data.labs||[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
