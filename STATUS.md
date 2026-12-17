@@ -462,3 +462,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Skjermbilde bekreftet tett plassering, men tekst fløt utenfor 45 px rubrikker. Økt til 80 px med 4 px gap, 5 px innvendig padding og kontrollert tekstbryting. Helsemålinger uendret. Versjonsreferanser synkronisert til labreadable68. Visuell kontroll gjenstår.
 
 - 17.12: Blodprøvekort: sentrert navn med fast navnefelt, mindre skrift for lange navn, naturlige bruddpunkter, ensartet verdiplassering. Lysere statustekst på brede skjermer, mobilfarger og kanter beholdt. Popup tett samlet ved 24vh. Versjonsreferanser synkronisert til labtype69. Visuell kontroll gjenstår.
+
+- 17.12: Helse/Målinger bruker 80 × 80 px rubrikker og 4 px gap som blodprøver. Status og funksjoner beholdt. Versjonsreferanser synkronisert til healthmatch70. Visuell kontroll gjenstår.
