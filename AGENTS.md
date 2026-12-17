@@ -176,3 +176,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Nyeste mållogikk: skill statusfarge og innfridd. Vitamin-/mineralmål over øvre toleranse, men uten kjent overskridelse av maksimum, er oransje og teller som innfridd (også uten angitt maksimum, uten at dette fastslår sikker øvre grense). Energi, makro og øvrige mål bruker tosidig toleranse. Gul under mål, rød utenfor minimum/maksimum, grå uavklart: ikke innfridd. Grønn: innfridd. Samme beregning i teller og periodestatus; oransje for overskytende ikke-innfridde mål i kalender. Behold individuelle grenser, lagring og delvis-data-markering.
 
 - Næringsmålrubrikkene viser inntak og prosent uten ≥ eller gjentatt «Minst». Felles kort forklaring om delvis grunnlag, tilgjengelig merking og presis opplysning om mulig underskudd beholdes. Ingen endring i statusberegningen.
+
+- Dashboardets dagvisning grupperer rene tilskuddsregistreringer i én Tilskudd-rad med antall og klikk til matplanens datoavgrensede tilskuddspopup. Ikke vis hvert tilskudd som separat måltid på start. Ordinære måltider og nærings-/kostnadsberegning uendret.
