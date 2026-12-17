@@ -478,3 +478,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Prosent fjernet fra næringsmålrubrikk og popup, ikke øvrige oversikter. Jevn linjeavstand, 4 px mellom kort, 130 × 130 beholdt. Versjon goalgap76. Visuell kontroll gjenstår.
 
 - 17.12: Backup branch backup-before-meal-units-20261217 created before changes. Existing quantity dialog already supports food-specific household measures and package grams. Added ¼, ½, ¾, Hel shortcuts when package weight exists; existing gram conversion and storage unchanged. Version mealunits77. Browser test pending.
+
+- 17.12: Dato tilbakestilles ved bytte av hovedfane, dashboarddatoer ved retur til Start. Periodetype beholdes. Direkte datolenker beholdes ved å nullstille fanen som forlates. Versjon datereset78. Visuell kontroll gjenstår.
