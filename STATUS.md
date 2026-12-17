@@ -378,3 +378,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Profil har minimum, mål, maksimum og individuell toleranse (energi 5 %, RS 20 %, øvrige 10 %). Eksisterende mål beholdes, minimum valgfritt. Næringsstatus rød utenfor harde grenser, gul utenfor toleranse. Publisering, lagringskompatibilitet og nettlesertest ikke bekreftet.
 
 - 17.12: Anbefalte måltall fyller også tilgjengelige minimums-/maksimumsgrenser og toleranse. Uetablerte grenser forblir tomme. Publisering og test ikke bekreftet.
+
+- 17.12: Profilendringer utløser automatisk anbefalte mål og grenser; manuelt endrede/slettede felt beskyttes i profilutkastet. Eksisterende mål behandles konservativt som manuelle. Persistens og publisering ikke verifisert.
