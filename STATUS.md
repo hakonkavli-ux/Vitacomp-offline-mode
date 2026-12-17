@@ -390,3 +390,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Statusfarge og innfridd er separert. Vitamin-/mineralmål over toleransen men ikke kjent over maks er oransje og innfridd; også dersom maks ikke er angitt. Energi, makro og øvrige beholder tosidig toleranse. Rødt under minimum/over maks, gult underskudd, oransje over mål, grønt innenfor og grått ukjent. Felles innfridd-teller på start/matplan/måned; kalender regner innfridde oransje vitaminer/mineraler som oppnådd, skiller øvrig overskudd fra underskudd. Syntaks, simulerte mikro-/makrogrenser, fargeregler, dagsstatus og cache kontrollert; nettleser, offline/publisering ikke verifisert.
 
 - 17.12: Fjernet ≥-tegnet fra prosentvisning i næringsmålrubrikker. Delvis beregnet inntak vises fortsatt med «Minst» og «opptil» ved mulig underskudd. Syntaks kontrollert; nettleservisning ikke verifisert.
+
+- 17.12: Fjernet gjentatt «Minst» fra næringsmålrubrikkenes inntakstall. Delvis grunnlag omtales samlet og med tilgjengelighetsmerking på berørte tall; mulig underskudd og statusberegning er uendret. Syntaks og cache kontrollert; nettleservisning/publisering ikke verifisert.
