@@ -368,3 +368,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Makrorubrikk bruker samme status som næringsmål; ensidig øvre makromål behandles også som mål for 95 % toleranse. Publisering og test ikke bekreftet.
 
 - 17.12: Tilskudd og Drikke samlet i fast rad etter måltider; eksplisitt Tilskudd-type grupperes også. Publisering og test ikke bekreftet.
+
+- 17.12: RS1–5 summeres med fiber som standard, eksplisitt avkrysset av-valg hindrer tillegg. Nye/oppdaterte oppskrifter merkes med inkludert RS. Eldre oppskrifter må lagres på nytt. Publisering og test ikke bekreftet.
