@@ -480,3 +480,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Backup branch backup-before-meal-units-20261217 created before changes. Existing quantity dialog already supports food-specific household measures and package grams. Added ¼, ½, ¾, Hel shortcuts when package weight exists; existing gram conversion and storage unchanged. Version mealunits77. Browser test pending.
 
 - 17.12: Dato tilbakestilles ved bytte av hovedfane, dashboarddatoer ved retur til Start. Periodetype beholdes. Direkte datolenker beholdes ved å nullstille fanen som forlates. Versjon datereset78. Visuell kontroll gjenstår.
+
+- 17.12: Finance wheel replaces summary and duplicate forecast; expandable income, fixed/variable bills, food/supplements combined, loans, extra expenses and savings; existing edit forms and add actions reused. History contains old chart. Loan interest/principal estimates labeled, existing calculation and storage unchanged. No new rate history or due dates yet. Backup branch backup-before-finance-wheel-20261217. Version finwheel79; browser test pending.
