@@ -82,3 +82,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Ikke vis forklaringssetningen om 1/3-regel og dagsmargin under ukefanen; behold selve beregningen og øvrig status.
 
 - Hver utvidet enkeltdag i ukefanen skal vise samme kompakte næringsstatus under egne måltider, med dagsavvik, dynamisk teller og klikkbar forklaring. Alle popup-handlinger må avgrenses til datoen, ikke ukesgjennomsnitt. Behold samlet ukestatus separat.
+
+- Ukefanens dagsoverskrifter (dato, kalorier, kostnad) skal beholde ordinær stil uten næringsstatus-farget kant, strek eller bakgrunn. Næringsstatus vises under måltidene; måneds-/årsmarkeringene beholdes.

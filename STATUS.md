@@ -215,3 +215,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 2026-12-17: Fjernet forklaringssetningen om 1/3-regelen kun under ukefanen. Månedsforklaring og beregning beholdt. Statiske erstatnings-/cachekontroller utført; nettleser og deploy ikke verifisert.
 
 - 2026-12-17: Bruker rapporterte manglende mål under enkeltdager i uke og fortsatt gammel forklaringstekst. Kodegjennomgang bekreftet at dagskort manglet målkomponent. La inn kompakt dagsstatus under måltidene og datospesifikke popup-handlinger, uten dupliserte id-er. Ukefanen kaller nå direkte periodebadge uten forklaring; måneden beholder forklaring. Cache oppdatert. Statiske erstatningskontroller utført; nettleser/offline/deploy ikke verifisert.
+
+- 2026-12-17: Fjernet dayGoalAttr fra ukefanens dagsoverskrift etter brukerens tilbakemelding om stygg fargestrek. Dagsstatus under måltidene, periodeberegning og måneds-/årsfarger uendret. Statiske erstatnings- og cachekontroller utført; nettleser/deploy ikke verifisert.
