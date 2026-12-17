@@ -102,3 +102,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Årsfanen skal ikke ha egen samlet næringsstatus-rubrikk under månedskortene. Næringsmål vises på hvert månedskort; behold månedsnavigasjon og øvrige faners status.
 
 - Ukefanens samlede næringsstatus og fargeforklaring skal være én rubrikk, med statuslinjen øverst og fargekodene under, uten ekstra ramme. Enkeltdagenes separate rubrikker beholdes.
+
+- Målrubrikkene skal ha innvendig luft og tekst som ikke overlapper rammen. Bruk egen tile-stil uten profilkortets vkmetric-regler, kompakt avrunding ved visning (ikke i beregninger), prosent samlet, og tillat høydevekst dersom innholdet ellers ikke får plass. Enkeltnæringsstoff vises i en kompakt ca. 120 px rubrikk.
