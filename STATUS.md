@@ -452,3 +452,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Blodprøverubrikkene (oversikt og popup) redusert fra 112 til 78 px maksimal sidelengde, ca. 30 %. Tekst og målerubrikkene under Helse uendret. Versjonsreferanser synkronisert til labcompact63. Visuell kontroll ikke verifisert.
 
 - 17.12: Blodprøverubrikkene i oversikt og popup begrenset til 50 px sidelengde etter ønske. Tekst og helsemålinger uendret. Versjonsreferanser synkronisert til labcompact64. Visuell kontroll gjenstår, særlig tekstplass.
+
+- 17.12: Blodprøverubrikkene begrenset til 40 px, med 6 px mellomrom og tett plassering i oversikt og popup. Helsemålinger uendret. Versjonsreferanser synkronisert til labcompact65. Visuell kontroll av tekstplass gjenstår.
