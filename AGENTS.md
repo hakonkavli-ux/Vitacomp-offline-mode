@@ -86,3 +86,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Ukefanens dagsoverskrifter (dato, kalorier, kostnad) skal beholde ordinær stil uten næringsstatus-farget kant, strek eller bakgrunn. Næringsstatus vises under måltidene; måneds-/årsmarkeringene beholdes.
 
 - Uavklart-tekst skal stå FØR måltelleren, som står ytterst til høyre. Næringsstatus direkte under måltider og før Matvarer i perioden; dagstatus i utvidet ukedag beholdes. Forklaringsteksten om 1/3-regelen skal ikke vises noe sted i brukergrensesnittet; beregningen beholdes.
+
+- Månedskort i årsoversikten viser kun månedsnavn, kalorier og dynamisk næringsmålteller (oppnådde/konfigurerte mål, samme beregning som månedens næringsstatus). Fjern kostnad, fordelingslinje, dagsprosenter og tekst om foreløpig/uavklart på selve kortet. Behold periodens farge, legendemarkører og navigasjon til måned.
