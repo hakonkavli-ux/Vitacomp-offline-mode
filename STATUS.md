@@ -464,3 +464,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Blodprøvekort: sentrert navn med fast navnefelt, mindre skrift for lange navn, naturlige bruddpunkter, ensartet verdiplassering. Lysere statustekst på brede skjermer, mobilfarger og kanter beholdt. Popup tett samlet ved 24vh. Versjonsreferanser synkronisert til labtype69. Visuell kontroll gjenstår.
 
 - 17.12: Helse/Målinger bruker 80 × 80 px rubrikker og 4 px gap som blodprøver. Status og funksjoner beholdt. Versjonsreferanser synkronisert til healthmatch70. Visuell kontroll gjenstår.
+
+- 17.12: Gjenstående næringsmål viser frittstående kompakte rubrikker med inntak/mål, prosent og «Gjenstår», gul ved delvis beregning og rød ved komplett grunnlag. Delvis beregnet merkes. Popup uten omsluttende boks, høyere på skjermen. Versjonsreferanser oppdatert til goalgap71. Visuell kontroll gjenstår.
