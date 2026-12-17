@@ -470,3 +470,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Næringsmålpopup bruker «Mangler» med mengde på egen linje. Synlig «Delvis beregnet» fjernet; gul statusfarge og forklarende title beholdt. Versjonsreferanser synkronisert til goalgap72. Visuell kontroll gjenstår.
 
 - 17.12: Næringsmålpopup bruker kvadratiske 130 × 130 px rubrikker. Tekst, farger og funksjon beholdt. Versjonsreferanser synkronisert til goalgap73. Visuell kontroll gjenstår.
+
+- 17.12: Felles næringsmålrubrikk (inkludert uke) fjerner synlig «Delvis beregnet» og bruker «Mangler» med mengde på egen linje. Beregning, statusfarger og tilgjengelighetsinformasjon beholdt. Versjon goalgap74. Visuell kontroll gjenstår.
