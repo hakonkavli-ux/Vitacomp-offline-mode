@@ -257,3 +257,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 2026-12-17: Matvarer i perioden på mobil flyter horisontalt og brytes til nye rader uten horisontal scrolling. Desktop uendret. Cache oppdatert; mobil og deploy ikke verifisert.
 
 - 2026-12-17: Fjernet undertittelen «snitt per registrert dag» fra Næringsstoffer. Beregninger og øvrige tekster uendret. Cache oppdatert; deploy ikke verifisert.
+
+- 2026-12-17: Fjernet fargeforklaring fra månedskalender og årskalender. Beholdt fargemarkeringer og forklaring i næringsmål-dialog. Cache oppdatert; deploy ikke verifisert.
