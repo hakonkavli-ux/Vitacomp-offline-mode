@@ -167,3 +167,6 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Helsegraf og blodprøvegraf har felles responsivt grafoppsett (symmetriske marger tilpasset aksetallenes bredde, samme høyde, etiketter, linjer og klikkbare punkter). Helsegrafens periodemålinger/ gjennomsnitt beholdes, men vises som linjegraf også for søvn og aktivitet. Historikk for målinger åpnes i popup fra høyrestilt knapp under info/innstillinger, med samme redigeringsmuligheter som før. Punktdetaljen viser faktisk periodegjennomsnitt og underliggende målinger.
 
 - Ingen synlig «Avvik»-fargeforklaring under blodprøvegrafen; behold røde grafpunkter og kategorienes avviksteller.
+
+
+- Tilskudd: lokal tekstimport via «Lim inn produktinformasjon» i registreringsdialogen. Støtt norske/engelske deklarasjoner, norske næringsstoffnavn og vanlige bruksanvisninger. Bruk eksplisitt dosegrunnlag, ikke gjett mengde ved tvetydige tall/kolonner/enheter/valuta; vis originalinformasjon ved usikkerhet. Ikke overskriv manuelt utfylte felt eller lagre automatisk. Behold nettimport og bildeimport med eksisterende bekreftelsesflyt. Ingen nett- eller AI-kall i tekstimporten.
