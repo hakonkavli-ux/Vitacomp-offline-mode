@@ -140,3 +140,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 
 ## Blodprøver
 - Importer Fürsts CSV eller JSON lokalt med forhåndsvisning og eksplisitt lagring. Én fil er nok; ikke send prøvesvar til AI eller annen importserver. Følg eksisterende private synk etter lagring. Behold rå tekstsvar, ulikhetstegn, oppgitt enhet, referanseområde, dato og laboratorieflagg. Ikke oppfinn grenser eller tolkning. Dedupliser prøve-ID/analyse/dato, ikke overskriv konflikter. Graf kun ved minst to ulike datoer med eksakte numeriske svar i samme analyse/enhet; vis referenceområde per prøve der entydig. Manuell historikk beholdes. PDF-/bildeskanning er separat utestående.
+
+- Blodprøver skal bruke kompakte næringsinntaksrubrikker per analyse/enhet med siste svar, referanse og status. Trykk åpner historikk og graf bare ved tilstrekkelige sammenlignbare data. Behold import og manuell redigering.
