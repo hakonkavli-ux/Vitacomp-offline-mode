@@ -73,6 +73,8 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 
 - Kompakt næringsstatus: kort teller «20/23 mål» på høyre side, uten «oppnådd». Uavklarte mål har liten klikkbar tekst som åpner forklaring med aktuelle næringsstoffer og matvarer/oppskrifter som mangler verdi. Bruk samme forklaring på start og matplan; ikke endre målberegning eller anta null.
 
-- Teksten «N mål kan ikke vurderes» plasseres direkte under høyrestilt målteller, høyrestilt, og vises bare når antallet er større enn null. Behold klikkbar forklaring og avvikslinje.
+- Teksten «N mål kan ikke vurderes» plasseres ved siden av høyrestilt målteller, på samme linje når plassen tillater det, og vises bare når antallet er større enn null. Behold klikkbar forklaring og avvikslinje.
 
-- Næringsstatus og prosentavvik skal stå på samme linje, uten separat Avvik-overskrift. Teller helt til høyre og eventuell klikkbar uavklart-tekst direkte under. Komprimer på både start og matplan; behold horisontal rulling og utvidbart valg for flere avvik.
+- Næringsstatus og prosentavvik skal stå på samme linje, uten separat Avvik-overskrift. Teller helt til høyre og eventuell klikkbar uavklart-tekst ved siden av. Komprimer på både start og matplan; behold horisontal rulling og utvidbart valg for flere avvik.
+
+- Måltellerens eksempel 20/23 er ikke en fast verdi: tell oppnådde og alle konfigurerte mål dynamisk. Ved smal skjerm kan uavklart-teksten brytes til neste linje for å unngå overlapp.
