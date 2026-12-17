@@ -251,3 +251,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 2026-12-17: Skjuler oksalsyre og hver RS-type individuelt ved fravær av positiv registrert verdi i periodens ingredienser. Samme filter i næringsinntak og felles nutritionStatus; målinnstillinger og lagrede data beholdes. Matvarer i perioden vises horisontalt med alle etiketter tilgjengelige ved rulling. Statisk kontroll av mal og cache utført; nettleser/deploy ikke verifisert.
 
 - 2026-12-17: Bruker rapporterer dato/tid utenfor rubrikk på mobil og ønsker tre ensartede knapper i Legg til måltid. Målrettet CSS for native dato/tid og grid, tre transparente knapper med 2 px kant og samme størrelse. Ingen endring i lagring eller måltidslogikk. Referanser og cache oppdatert; fysisk iPhone, nettleser og deploy ikke verifisert.
+
+- 2026-12-17: Fjernet næringsstatus per dag og samlet i ukevisning. Beholdt næringsinntakspanelet og øvrige perioder. Liten fargeforklaring under næringsmål i dialogen. Oppdatert cache og scriptreferanse. Ikke nettleser-/mobiltestet.
