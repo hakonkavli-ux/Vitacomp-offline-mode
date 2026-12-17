@@ -518,3 +518,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Finance history bar amounts above date labels. Version finlabels96.
 
 - 17.12: History amounts inside sufficiently tall bars in white, outside short bars; date labels below. Version finbartext97. JS syntax checked; visual test pending.
+
+- 17.12: Removed redundant surplus-before-saving row; calculations unchanged, surplus wheel click targets wheel. Version finnosurplus98.
