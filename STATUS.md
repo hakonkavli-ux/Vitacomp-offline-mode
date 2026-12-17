@@ -432,3 +432,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Prøverubrikkene og avvikspopup viser navn og farget måleverdi med enhet, uten referanseintervall eller statustekst. Tilgjengelighetsnavn beholder status. Teller bruker «N utenfor referanseområdet». Graf og historikk uendret. Cache oppdatert separat; nettleser og publisering ikke verifisert.
 
 - 17.12: Måleenhet vises på samme linje som verdi i prøverubrikkene. Avvikspopup har rød verdi, navn og kant. Cache oppdatert separat; visuell kontroll og publisering ikke verifisert.
+
+- 17.12: Avvikspopupens rubrikker har kvadratisk 1:1-format og 8 px hjørneradius. Cache oppdatert separat. Visuell kontroll og publisering ikke verifisert.
