@@ -322,3 +322,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 
 
 - 2026-12-17: Ny lokal tekstimport for tilskudd (Lim inn produktinformasjon → Les tekst). Norsk/engelsk deklarasjon, norske kjente næringsstoffnavn, enkel oversettelse av bruksanvisning, dosegrunnlag, pakning, pris i NOK når eksplisitt og kjente ekstra virkestoffer. Tvetydige mengder, enheter, dosegrunnlag og valuta gjettes ikke; brukeren kontrollerer før lagring. Bevarer utfylte felt, bildeskanning og nettimport. Ny js/supplement-text.js lastes før nutrition.js og inkluderes i oppdatert PWA-cache. Syntaks og simulerte norske/engelske tabeller, flerlinjet etikett, pakkepris, IU for D, manglende/avvikende dosegrunnlag og tvetydige/rå referanseverdier bestått. Faktisk nettbutikktekst, nettleser og deploy ikke verifisert.
+
+- 2026-12-17: Utvidet lokal tilskuddstekstimport med Innhold pr dagsdose og eksplisitte Mengde/Prosent av referanseinntak-felter. Oppdatert scriptreferanse og PWA-cache. Funksjonstest og publisering ikke bekreftet.
