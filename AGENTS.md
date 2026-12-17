@@ -111,3 +111,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Andre virkestoffer skal ikke ha separat rubrikk i matplanen. Vis dem som ordinære rader nederst i den utvidbare næringsstofflisten i alle perioder, med eksisterende enheter og summering.
 
 - Bruker godkjente kompakte næringsinntaksrubrikker i stedet for liste: fire makrorubrikker med inntak/mål og nøytral fremdriftslinje som sammenfoldet forhåndsvisning, deretter ved Vis alle små rubrikker for vitaminer/mineraler og øvrige næringsstoffer/virkestoffer. Næringsmålpopup beholdes separat med statusfarger. Ikke mist enheter eller registrerte stoffer. Samme panel på alle matplanperioder; gjennomsnitt per registrert dag beholdes.
+
+- Næringsinntaksrubrikker: navn i halvfet skrift og full kontrast; mengder i normal skrift med roligere kontrast, bortsett fra makrotall som fortsatt fremheves. Overskriften Næringsstoffer og Vis alle skal ikke ha egen knapp-ramme eller bakgrunn; behold klikkfunksjonen og ytre panel.

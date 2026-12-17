@@ -243,3 +243,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 2026-12-17: Flyttet andre virkestoffer inn som nutrient-extra-rader nederst i næringsstoffpanelet i felles matplanmal. Fjernet separat rubrikk. Eksisterende summering, RS-enheter og periodegjennomsnitt beholdt. Statisk mal- og cachekontroll utført; nettleser og deploy ikke verifisert.
 
 - 2026-12-17: Bruker godkjente rubrikkvisning for næringsinntak. Erstattet tidligere næringsstoffliste med responsiv 4-makro forhåndsvisning, Vis alle åpner vitamin/mineral-gruppe og øvrige næringsstoffer inkl. andre virkestoffer. Ingen endring i lagring, næringsmålpopup, periodemål eller summering. Kjent sum ved manglende data beholdes med forklaring i title, ukjent verdi vises som strek. Statisk mal-/cachekontroll utført; nettleser, offline og deploy ikke verifisert.
+
+- 2026-12-17: Justerte typografisk hierarki i næringsinntaksrubrikkene og fjernet egen ramme/bakgrunn rundt Næringsstoffer-overskriften. Makrotall fortsatt fremhevet. CSS-only, cache oppdatert; visuell test og deploy ikke verifisert.
