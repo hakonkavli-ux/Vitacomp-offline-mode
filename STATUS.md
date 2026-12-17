@@ -372,3 +372,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: RS1–5 summeres med fiber som standard, eksplisitt avkrysset av-valg hindrer tillegg. Nye/oppdaterte oppskrifter merkes med inkludert RS. Eldre oppskrifter må lagres på nytt. Publisering og test ikke bekreftet.
 
 - 17.12: Profil viser redigerbare maksimumsgrenser ved næringsmål og konkret valideringsfeil inne i popup. Publisering og test ikke bekreftet.
+
+- 17.12: Fiber inkluderer eldre RS-verdier i extras (inkludert avkjølt potet), uten dobbelttelling mot n-felt. Oppskrifter summerer kjente fiber/RS-verdier ved lagring. Profil viser og fyller NNR 2023 øvre totalinntaksgrenser ved anbefalte måltall; formspesifikke UL utelatt. Publisering og test ikke bekreftet.
