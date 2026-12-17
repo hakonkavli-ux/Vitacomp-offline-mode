@@ -271,3 +271,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 2026-12-17: Ukedagens avvik i rød skrift og mangler i gul skrift. Mål uendret. Cache oppdatert; deploy ikke verifisert.
 
 - 2026-12-17: Økte skriftstørrelsen på ukedagens mållinje fra 11 til 13 px. Cache oppdatert; deploy ikke verifisert.
+
+- 2026-12-17: Næringsmål viser ett måltall for næringsstoffer med nedre mål (eksisterende intervaller for fett/karbohydrat beholdt); kun øvre mål merkes «Maks:» uten ≤. For enkeltmåltall beregnes prosent mot vist mål også ved overskridelse; eksisterende grenser, statusberegning og lagrede mål beholdes. Manglende inntak vises som «Mangler» og status «Mangler data». Samme popup på start og matplan. Simulerte kontroller av kalium, maksimum, intervall, manglende data, null, syntaks og cache bestått. Publisering, oppstart, offline og fysisk visning ikke bekreftet.
