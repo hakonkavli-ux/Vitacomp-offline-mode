@@ -472,3 +472,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Næringsmålpopup bruker kvadratiske 130 × 130 px rubrikker. Tekst, farger og funksjon beholdt. Versjonsreferanser synkronisert til goalgap73. Visuell kontroll gjenstår.
 
 - 17.12: Felles næringsmålrubrikk (inkludert uke) fjerner synlig «Delvis beregnet» og bruker «Mangler» med mengde på egen linje. Beregning, statusfarger og tilgjengelighetsinformasjon beholdt. Versjon goalgap74. Visuell kontroll gjenstår.
+
+- 17.12: Felles næringsmålrubrikk bruker 130 × 130 px kvadrater med 8 px hjørner og tett flex-wrap, i alle visninger som bruker goalTiles. Popup allerede kvadratisk. Versjon goalgap75. Visuell kontroll gjenstår.
