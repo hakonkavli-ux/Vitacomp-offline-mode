@@ -404,3 +404,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Næringsstatusens avvikslister på start og matplan filtrerer bort alle innfridde mål, også oransje vitamin-/mineralmål. Full oversikt og målstatus beholdes; beregning uendret. Syntaks og filter kontrollert; brukerens konkrete verdi og publisering ikke verifisert.
 
 - 17.12: Dashboardets viste næringsavvik får fortegn bak prosentandelen: + for over mål/maks., − for under mål/min. Kun ikke-innfridde avvik vises fortsatt. Tallene er andel av målet, ikke prosentvis differanse. Syntaks, simulerte overskudd/underskudd, skjulte innfridde mål og cache kontrollert; publisering og visuell kontroll ikke verifisert.
+
+- 17.12: Flyttet pluss/minustegn foran prosentverdien i dashboardets avviksliste. Prosenten er fortsatt andel av målet. Syntaks, simulerte etiketter og cache kontrollert; publisering/visuell kontroll ikke verifisert.
