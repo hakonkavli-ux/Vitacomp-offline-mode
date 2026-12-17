@@ -512,3 +512,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Finance history bars omit negative axis and halve plot height when all balances nonnegative; show numeric balance below each bar, units in caption. Version finhistory93.
 
 - 17.12: Loan group and individual loan details explicitly show calculated total payments for selected month/year, based on existing scheduled payment calculation, not verified bank transactions. Version finloan94.
+
+- 17.12: Slightly stronger neutral background for expanded finance category boxes (.09 to .15 opacity). Version finboxes95.
