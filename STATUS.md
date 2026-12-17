@@ -366,3 +366,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Fiberberegning bruker høyeste av deklarert fiber og samlet RS1–5 som konservativ standard; eksplisitt RS i tillegg kan velges i matvareredigering. Oppskrifter beregnes med samme regel ved lagring. Publisering og test ikke bekreftet.
 
 - 17.12: Makrorubrikk bruker samme status som næringsmål; ensidig øvre makromål behandles også som mål for 95 % toleranse. Publisering og test ikke bekreftet.
+
+- 17.12: Tilskudd og Drikke samlet i fast rad etter måltider; eksplisitt Tilskudd-type grupperes også. Publisering og test ikke bekreftet.
