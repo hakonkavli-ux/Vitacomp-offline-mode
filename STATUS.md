@@ -328,3 +328,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Tekstimport blokkeres ikke lenger av manglende eller avvikende dosegrunnlag. Manuell dose kan overstyre deklarasjonen; næringsverdier importeres også uten dose. Nettlesertest og publisering ikke verifisert.
 
 - 17.12: Eget virkestoff har nå faste inntastingsfelt og en bekreftelsesknapp som legger stoffet i redigerbar liste. Ubekreftet inntasting blokkerer lagring med forklaring. Nettlesertest og publisering gjenstår.
+
+- 17.12: Dag og utvidet uke grupperer rene tilskuddsmåltider i én Tilskudd-knapp per dato. Popup viser mengder og tidspunkt med tilgang til eksisterende måltidsredigering. Lagring og beregninger uendret. Nettlesertest og publisering ikke verifisert.
