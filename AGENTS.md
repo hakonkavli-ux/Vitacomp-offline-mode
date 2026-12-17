@@ -60,3 +60,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 
 ## Næringsmål og kalender
 - Vis antall oppnådde mål av alle konfigurerte næringsmål (uten energimål som allerede vises separat), og avvik med prosent i rød tekst. Trykk på mål åpner rubrikker i samme stil som profilens BMR/vekt, med registrert inntak og mål: gult underskudd, rødt over maksimum, grønt innenfor, nøytralt ufullstendig grunnlag. Del beregning mellom start og matplan, bruk registrerte dager og ikke behandle manglende næringsdata som null. Ikke oppfinn øvre grenser. Oppskrifter med bare porsjonsgrunnlag skal uttrykkelig vise at ferdigvekt ikke er målt, ikke angi estimert beregningsvekt som faktisk gram.
+
+- Alle RS1–RS5 vises og registreres i gram, også under 1 g og i andre virkestoffer. Konverter eksplisitte enheter ved visning/summering, ikke omskriv brukerdata. Målpopup har kompakte kvadratiske rubrikker med underskudd først, deretter overskudd, uavklarte og oppnådde. Prosentavvik under måltidene vises på én kompakt horisontal linje, med utvidbart valg for flere avvik. Behold statusfarger og felles beregning.
