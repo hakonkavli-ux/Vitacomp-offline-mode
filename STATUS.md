@@ -255,3 +255,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 2026-12-17: Fjernet næringsstatus per dag og samlet i ukevisning. Beholdt næringsinntakspanelet og øvrige perioder. Liten fargeforklaring under næringsmål i dialogen. Oppdatert cache og scriptreferanse. Ikke nettleser-/mobiltestet.
 
 - 2026-12-17: Matvarer i perioden på mobil flyter horisontalt og brytes til nye rader uten horisontal scrolling. Desktop uendret. Cache oppdatert; mobil og deploy ikke verifisert.
+
+- 2026-12-17: Fjernet undertittelen «snitt per registrert dag» fra Næringsstoffer. Beregninger og øvrige tekster uendret. Cache oppdatert; deploy ikke verifisert.
