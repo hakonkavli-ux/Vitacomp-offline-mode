@@ -165,3 +165,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Nyeste grafregel: heltrukne streker mellom to eksakte prøvesvar; stiplet strek når minst ett av punktene angir målegrense (< eller >). Målegrense markeres fortsatt åpent med pil og originalt ulikhetstegn, ingen antakelse om eksakt verdi. Forklar stiplet linje under informasjonssymbolet.
 
 - Helsegraf og blodprøvegraf har felles responsivt grafoppsett (symmetriske marger tilpasset aksetallenes bredde, samme høyde, etiketter, linjer og klikkbare punkter). Helsegrafens periodemålinger/ gjennomsnitt beholdes, men vises som linjegraf også for søvn og aktivitet. Historikk for målinger åpnes i popup fra høyrestilt knapp under info/innstillinger, med samme redigeringsmuligheter som før. Punktdetaljen viser faktisk periodegjennomsnitt og underliggende målinger.
+
+- Ingen synlig «Avvik»-fargeforklaring under blodprøvegrafen; behold røde grafpunkter og kategorienes avviksteller.

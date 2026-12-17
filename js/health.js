@@ -170,7 +170,7 @@ function labGraph(rows){
  }).join('');
  const dates=first===last?[pts[0]]:[pts[0],pts.at(-1)];
  const lines=pts.slice(1).map((p,i)=>{const prev=pts[i],uncertain=!!(prev.lim||p.lim);return '<path d="M '+x(prev.t)+' '+y(prev.v)+' L '+x(p.t)+' '+y(p.v)+'" fill="none" stroke="var(--vk-chart-line,#438c67)" stroke-width="1.8"'+(uncertain?' stroke-dasharray="5 4"':'')+'/>'}).join('');
- return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="group" aria-label="Prøvehistorikk med oppgitte referanseområder">'+bounds+grid+lines+markers+dates.map((p,i)=>'<text x="'+x(p.t)+'" y="'+(H-8)+'" text-anchor="'+(dates.length===1?'middle':i===0?'start':'end')+'" font-size="11" fill="var(--vk-chart-text)">'+esc(labDate(p.r.date))+'</text>').join('')+'</svg>'+(pts.some(p=>labBad(p.r))?'<div class="vk-lab-mini-legend"><span><i class="bad"></i> Avvik</span></div>':'');
+ return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="group" aria-label="Prøvehistorikk med oppgitte referanseområder">'+bounds+grid+lines+markers+dates.map((p,i)=>'<text x="'+x(p.t)+'" y="'+(H-8)+'" text-anchor="'+(dates.length===1?'middle':i===0?'start':'end')+'" font-size="11" fill="var(--vk-chart-text)">'+esc(labDate(p.r.date))+'</text>').join('')+'</svg>';
 }
 function labGroups(){
  const groups=new Map(),ordered=(data.labs||[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
