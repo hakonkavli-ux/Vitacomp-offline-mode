@@ -229,3 +229,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 2026-12-17: Flyttet ukedagens næringsstatus ut av dagskortet til en separat søskenrubrikk rett etter kortet. Fjernet spesialbakgrunn og innramming for nestet kort; ordinær cal-card-stil beholdes. Statisk kontroll av plassering etter avsluttende section og cacheoppdatering utført. Nettleser og publisering ikke verifisert.
 
 - 2026-12-17: Flyttet Legg til måltid over næringsstatus i dagsfanen. Ukefanen var allerede i riktig rekkefølge og er uendret. Cache oppdatert. Statisk kontroll av malrekkefølge utført; nettleser og publisering ikke verifisert.
+
+- 2026-12-17: Fjernet redundant forklaringstekst om kalorier og matkostnad under månedskalenderen. Tall og næringsstatus uendret. Cache oppdatert. Statisk kontroll utført; nettleser og publisering ikke verifisert.
