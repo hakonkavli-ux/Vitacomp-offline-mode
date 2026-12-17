@@ -434,3 +434,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Måleenhet vises på samme linje som verdi i prøverubrikkene. Avvikspopup har rød verdi, navn og kant. Cache oppdatert separat; visuell kontroll og publisering ikke verifisert.
 
 - 17.12: Avvikspopupens rubrikker har kvadratisk 1:1-format og 8 px hjørneradius. Cache oppdatert separat. Visuell kontroll og publisering ikke verifisert.
+
+- 17.12: Målinger under Helse bruker kvadratiske rubrikker (1:1) med 8 px avrundede hjørner og sentrert innhold. Eksisterende valg og status beholdt. Cache oppdatert separat. Visuell kontroll og publisering ikke verifisert.
