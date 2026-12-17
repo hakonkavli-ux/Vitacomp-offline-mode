@@ -30,10 +30,10 @@ function dose(raw,lang){let s=normalize(raw),m=s.match(/^(\d+)\s*(?:(?:veggie|ve
 function translateUse(s){return String(s||'').replace(/^take\s+/i,'Ta ').replace(/\b(?:veggie |vegetable )?capsules?\b/gi,m=>/s$/i.test(m)?'kapsler':'kapsel').replace(/\bsoftgels?\b/gi,m=>/s$/i.test(m)?'kapsler':'kapsel').replace(/\btablets?\b/gi,m=>/s$/i.test(m)?'tabletter':'tablett').replace(/\bwith (?:a|an) meal\b/gi,'med et måltid').replace(/\bwith food\b/gi,'med mat').replace(/\bonce daily\b/gi,'én gang daglig').replace(/\btwice daily\b/gi,'to ganger daglig').replace(/\bdaily\b/gi,'daglig')}
 function parse(text,meta,override=''){
  const raw=String(text||'').replace(/\r/g,'\n').replace(/\u00a0/g,' ').trim();if(!raw)throw Error('Lim inn produktinformasjon først.');if(raw.length>50000)throw Error('Teksten er for lang. Kopier produktnavn og næringsdeklarasjonen.');
- const lines=raw.split(/\n+/).map(x=>x.trim()).filter(Boolean).slice(0,800),en=/serving size|supplement facts|amount per serving|servings per container/i.test(raw),no=/porsjonsstørrelse|mengde per dose|næringsinnhold|doser per pak|dagsdose/i.test(raw),lang=en&&!no?'en':no&&!en?'no':'';
+ const lines=raw.split(/\n+/).map(x=>x.trim()).filter(Boolean).slice(0,800),en=/serving size|supplement facts|amount per serving|servings per container/i.test(raw),no=/innhold\s+(?:pr\.?|per)\s+dagsdose|porsjonsstørrelse|mengde per dose|næringsinnhold|doser per pak|dagsdose/i.test(raw),lang=en&&!no?'en':no&&!en?'no':'';
  const warnings=[],notes=[],n={},extras=[],conflicts=new Set(),seenExtra=new Map();
  const find=(re)=>lines.map((l,i)=>{let m=l.match(re);if(!m)return '';return (m[1]||lines[i+1]||'').trim()}).filter(Boolean);
- const declared=find(/^(?:serving size|porsjonsstørrelse|dagsdose|mengde per dose|dose(?:størrelse)?)\s*[:\t]?\s*(.*)$/i);
+ const declared=find(/^(?:serving size|porsjonsstørrelse|(?:anbefalt )?dagsdose|(?:innhold|mengde|næringsinnhold)\s+(?:per|pr\.?)\s+(?:dagsdose|døgndose|dose|porsjon)|amount per serving|dose(?:størrelse)?)\s*[:\t]?\s*(.*)$/i);
  const bases=declared.map(x=>dose(x,lang)).filter(Boolean),distinct=[...new Map(bases.map(x=>[x.label,x])).values()];
  let basis=override.trim()?dose(override,lang||'no'):distinct.length===1?distinct[0]:null;
  if(override.trim()&&distinct.length===1&&basis?.label!==distinct[0].label){basis=null;warnings.push('Dosegrunnlaget i teksten og feltet er forskjellig. Behold deklarert dose eller kopier riktig deklarasjon.');}
@@ -58,7 +58,7 @@ function parse(text,meta,override=''){
  const usage=find(/^(?:suggested use|directions|anbefalt bruk|anbefalt dosering|anbefalt daglig dose)\s*[:\t]?\s*(.*)$/i)[0]||'';
  let inTable=false;const hasTable=lines.some(l=>/^(?:supplement facts|nutrition facts|næringsinnhold|næringsdeklarasjon|amount per serving|mengde per (?:dose|porsjon))\b/i.test(l));
  for(let i=0;i<lines.length;i++){
-  const line=lines[i];if(/^(?:supplement facts|nutrition facts|næringsinnhold|næringsdeklarasjon|amount per serving|mengde per (?:dose|porsjon))\b/i.test(line)){inTable=true;continue}
+  let line=lines[i];const labelled=line.match(/^(.+?)\s*:\s*(?:prosent av referanseinntak|% daily value)\s*:\s*\d+(?:[.,]\d+)?\s*%\s*;?\s*(?:mengde|amount)\s*:\s*(.+)$/i);if(labelled)line=labelled[1]+' '+labelled[2];else line=line.replace(/^(.+?)\s*:\s*(?:mengde|amount)\s*:\s*(.+?)\s*;\s*(?:prosent av referanseinntak|% daily value)\s*:\s*\d+(?:[.,]\d+)?\s*%\s*$/i,'$1 $2');if(/^(?:supplement facts|nutrition facts|næringsinnhold|næringsdeklarasjon|amount per serving|mengde per (?:dose|porsjon))\b/i.test(line)){inTable=true;continue}
   if(/^(?:other ingredients|ingredients|ingredienser|suggested use|directions|warnings?|advarsel|anbefalt (?:bruk|dosering)|storage|oppbevaring)\b/i.test(line)){inTable=false;continue}
   if(/^(?:serving size|servings per container|porsjonsstørrelse|doser per|porsjoner per|daily value|%|pris|price|brand|merke|product name|produktnavn|dose|paknings|net weight)/i.test(line)||line===name||line===nameField[0])continue;
   let label='',amount='',tail='';
