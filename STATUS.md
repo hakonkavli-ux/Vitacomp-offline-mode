@@ -358,3 +358,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: 5 % toleranse under minimumsmål; ingen toleranse over maksimum. Målrubrikk viser gjenstående mengde eller overskridelse fremfor prosent. Publisering og test ikke bekreftet.
 
 - 17.12: Registrert verdi innenfor målintervallet vises grønn også ved delvis data; overskridelse fortsatt rød. Oppskriftsredigering viser ingrediensens næringsinnhold i brukt mengde ved trykk. Publisering og test ikke bekreftet.
+
+- 17.12: Rediger matvare fra bibliotek og oppskriftsingrediens-popup. Navn, pris, næringsverdier og ekstra virkestoffer; historiske måltider beholdes. Publisering og test ikke bekreftet.
