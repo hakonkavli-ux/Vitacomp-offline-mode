@@ -492,3 +492,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Annual finance wheel labels Årsoverskudd/Årsunderskudd; remove visible borders and shadows from income/expense buttons. Version finlabel83.
 
 - 17.12: Force transparent borderless finance wheel side buttons to override global button styles. Version finborder84; visual verification pending.
+
+- 17.12: Raise income and expense totals toward upper part of wheel, away from central balance baseline. Version finposition85.
