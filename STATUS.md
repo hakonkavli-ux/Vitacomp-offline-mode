@@ -428,3 +428,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Flyttet avviksteller til rett ved siden av Prøver. Klikk åpner popup med avviksrubrikker i aktuell kategori; valg lukker popup og viser valgt graf. Cache oppdatert separat. Nettleser, offline og publisering ikke verifisert.
 
 - 17.12: Avvikspopup viser frittstående prøverubrikkene med skygge, transparent omslutning uten overskrift eller lukkeknapp. Trykk utenfor lukker; valg viser graf. Cache oppdatert separat. Visuell test og publisering ikke verifisert.
+
+- 17.12: Prøverubrikkene og avvikspopup viser navn og farget måleverdi med enhet, uten referanseintervall eller statustekst. Tilgjengelighetsnavn beholder status. Teller bruker «N utenfor referanseområdet». Graf og historikk uendret. Cache oppdatert separat; nettleser og publisering ikke verifisert.
