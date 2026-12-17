@@ -207,3 +207,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 2026-12-17: Komprimert måloversikt med høyrestilt teller uten ordet oppnådd, klikkbar tekst om uavklarte mål og forklaringspopup med faktisk manglende næringsfelt per registrert matvare/oppskrift. Deler funksjon mellom start og matplan. Ingen endring i beregninger eller lagring. Statiske erstatnings- og cachekontroller utført; nettleser/offline/deploy ikke verifisert.
 
 - 2026-12-17: Flyttet klikkbar tekst om uavklarte mål direkte under høyrestilt målteller på start og matplan. Ved null uavklarte vises ingen ekstra tekst. Avvikslinje og forklaring beholdt. Statiske erstatnings-/cachekontroller utført; nettleser og deploy ikke verifisert.
+
+- 2026-12-17: Flyttet prosentavvik inn på samme linje rett etter Næringsstatus, fjernet egen Avvik-etikett og redundant tekst ved ingen avvik. Høyrestilt teller og betinget uavklart-tekst under beholdt. Start og matplan bruker samme kompakte avvikskomponent. Ingen endring i beregning eller data. Statiske erstatnings-/cachekontroller utført; nettleser og deploy ikke verifisert.
