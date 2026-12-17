@@ -157,3 +157,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Blodprøvegrafen skal fylle panelets tilgjengelige bredde og ha lesbar høyde på PC og mobil. Dynamisk SVG-visningsboks og akser, ingen fast maksimal høyde som sentrerer en liten graf. Fjern «Referanseområde» under grafen; referansefeltet, avvik, grafpunkter og punktinformasjon beholdes.
 
 - Målerubrikkene for Helse (vekt, BMI osv.): Vis alle/Vis mindre med full første rad, uttonet neste rad uten klikk/fokus, fire rubrikker på mobil og breddeavhengig PC-rad. Behold tannhjul og valgt måling. Øk fade-forhåndsvisningen for blodprøver fra 26 til 46 px.
+
+- Blodprøvenes sammenfoldede forhåndsvisning av rad to skal kun vise første navnelinje med samme fade; høyde 28 px, ikke resultat-/referanse-/statuslinjene. Helserubrikkene beholdes.
