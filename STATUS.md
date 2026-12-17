@@ -502,3 +502,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Finance wheel and category dots follow dashboard palette: red shades for expenses, blue loans, light green savings, dark green surplus. Version fincolors88.
 
 - 17.12: Category percentages use the exact same denominator and nonnegative amounts as wheel segments, with one decimal precision; income sources have no wheel percentage. Version finpercent89.
+
+- 17.12: Savings plan and estimated interest show only selected day/week/month/year; total and individual account balances unchanged. Version finperiod90.
