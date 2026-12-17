@@ -88,3 +88,5 @@ Les også [STATUS.md](STATUS.md) før arbeid. Disse filene er prosjektets overle
 - Uavklart-tekst skal stå FØR måltelleren, som står ytterst til høyre. Næringsstatus direkte under måltider og før Matvarer i perioden; dagstatus i utvidet ukedag beholdes. Forklaringsteksten om 1/3-regelen skal ikke vises noe sted i brukergrensesnittet; beregningen beholdes.
 
 - Månedskort i årsoversikten viser kun månedsnavn, kalorier og dynamisk næringsmålteller (oppnådde/konfigurerte mål, samme beregning som månedens næringsstatus). Fjern kostnad, fordelingslinje, dagsprosenter og tekst om foreløpig/uavklart på selve kortet. Behold periodens farge, legendemarkører og navigasjon til måned.
+
+- Næringsstatus skal være en egen tydelig avgrenset kompakt rubrikk, både i dagsfanen og inni hver utvidet ukedag. Ikke la teksten flyte uinnrammet på dagskortets bakgrunn. Dagsfanens rubrikk skal være før Legg til måltid og Matvarer i perioden; ukedagens rubrikk direkte etter egne måltider. Behold lys/mørk kontrast.
