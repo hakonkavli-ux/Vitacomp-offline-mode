@@ -334,3 +334,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Tilskuddspopup har eksplisitte knapper for produktredigering og mengde/tidspunkt. Historiske næringsverdier beholdes ved produktredigering. Publisering og praktisk test ikke verifisert.
 
 - 17.12: Fjernet ekstra redigeringsknapper i tilskuddspopup. Ny knapp Legg til tilskudd åpner bibliotek, dosevalg og returnerer til dagslisten. Publisering og nettlesertest ikke bekreftet.
+
+- 17.12: Tilskuddslinjer i dags-popup viser også deklarert mengde per dose, med historisk dosegrunnlag prioritert. Publisering og nettlesertest ikke bekreftet.
