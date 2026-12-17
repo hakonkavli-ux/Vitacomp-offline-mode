@@ -402,3 +402,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Kopier dag-kalenderen støtter dra-markering med finger/mus. Starter på en umarkert dato for å velge, markert dato for å fjerne; enkelttrykk fortsatt mulig. Opprinnelig dato forblir låst; kopiering skjer først ved trykk på eksisterende Kopier-knapp. Uke-kopiering uendret. Syntaks, simulert dra-markering/fjerning, enkelttrykk, låst original, klikkundertrykkelse og cache kontrollert. Faktisk iPhone-/nettlesertest, offline og publisering gjenstår.
 
 - 17.12: Næringsstatusens avvikslister på start og matplan filtrerer bort alle innfridde mål, også oransje vitamin-/mineralmål. Full oversikt og målstatus beholdes; beregning uendret. Syntaks og filter kontrollert; brukerens konkrete verdi og publisering ikke verifisert.
+
+- 17.12: Dashboardets viste næringsavvik får fortegn bak prosentandelen: + for over mål/maks., − for under mål/min. Kun ikke-innfridde avvik vises fortsatt. Tallene er andel av målet, ikke prosentvis differanse. Syntaks, simulerte overskudd/underskudd, skjulte innfridde mål og cache kontrollert; publisering og visuell kontroll ikke verifisert.
