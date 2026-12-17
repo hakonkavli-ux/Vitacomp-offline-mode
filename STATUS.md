@@ -522,3 +522,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 17.12: Removed redundant surplus-before-saving row; calculations unchanged, surplus wheel click targets wheel. Version finnosurplus98.
 
 - 17.12: Annual finance wheels use visual minimum arc lengths (finance 5 SVG units, dashboard 8); exact amounts and percentages unchanged, other periods untouched. Version finannual99. Visual verification pending.
+
+- 17.12: Reverted artificial annual arc minimums after identifying loan start month as explanation for small annual loan share. Loan calculation unchanged. Version finreal100.
