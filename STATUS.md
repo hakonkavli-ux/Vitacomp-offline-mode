@@ -589,3 +589,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 18.12: Tilskudd og Drikke-knappene i dag/uke slanket vertikalt (22 px på PC, 26 px mobil og mindre polstring). Skriftstørrelse, bredde, farge og funksjon uendret. Kun CSS; visuell kontroll/publisering gjenstår. Versjon thinbuttons131.
 
 - 18.12: Økonomifanens hjul får større inntekts-/utgiftsoverskrifter og blyanter, beløp og disponibelt/overskudd/underskudd i midten. Litt større hjul og mer plass til tall, responsiv skrift og bryting av lange beløp. Dashboard og beregninger uendret. CSS kontrollert; visuell kontroll/publisering gjenstår. Versjon financefont132.
+
+- 18.12: Økonomihjulets inntekts-/utgiftsoverskrifter, blyanter og beløp samt disponibelt/over-/underskudd økt ytterligere 20 % på PC og 10 % på mobil fra financefont132. Hjulets diameter uendret, litt mer høyde til overskriftene. Kun CSS; visuell kontroll og publisering gjenstår. Versjon financefont133.
