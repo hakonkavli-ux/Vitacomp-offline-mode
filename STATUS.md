@@ -581,3 +581,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 18.12: Komprimert dag/utvidet uke med mindre Tilskudd/Drikke-knapper (mintgrønn flate gjenopprettet), tettere måltidsrader, smalere tallkolonner på større skjerm, mindre avstand under totalsum. Mobil beholder plass til enheter og større trykkflate. Kun CSS, uendrede beregninger/handlinger. CSS kontrollert; visuell kontroll og publisering gjenstår. Versjon daycompact127.
 
 - 18.12: Planvalg-knappen får innholdstilpasset bredde med egen gridkolonne; dato kan brytes på smal skjerm. Ingen endring i menyhandlinger. CSS kontrollert; visuell kontroll/publisering gjenstår. Versjon planmenufit128.
+
+- 18.12: Lys modus: 2 px grønn ramme rundt sammenfoldede ukedager og Næringsstatus, 3 px rundt utvidet/fast dag. Mørke rammer uendret. Under mål får fetere skrift og forbedret gul kontrast i begge temaer (dag/uke og samlet næringsstatus). Kun CSS, beregninger og handlinger uendret. Visuell kontroll/publisering gjenstår. Versjon lightplan129.
