@@ -597,3 +597,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 18.12: Økonomifanens PC-visning samlet: inntekt/utgift nærmere hjulet, mindre luft over hjulet og ned til nedtrekkslisten. Beholdt hovedrubrikkens bredde, hjuldiameter, tallstørrelser, listebredde og radhøyder. Mobil uendret. Kun CSS; visuell kontroll og publisering gjenstår. Versjon fincompact135.
 
 - 18.12: Rapport om gjentatt veileder ved retur til Kosthold. Automatisk veiledning starter nå kun én gang per hovedfane, status lagres før visning. Påbegynt/pauset veileder starter ikke automatisk igjen, heller ikke etter omlasting; ? fortsetter pausede hovedguider, underfaneguider åpnes manuelt. Ved lagringsfeil vises ikke automatisk veileder. Eksisterende statusnøkkel beholdt. Syntaks og simulert førstegangsvisning, pause/omlasting, ferdig/hoppet over og kontroll av underfaner bestått; visuell kontroll/publisering gjenstår. Versjon guideonce136.
+
+- 18.12: Meldingen om manglende priser/utgifter i økonomi beholdt, midtstilt direkte under informasjonspunktet med mindre avstand. Vilkår og beregninger uendret. Kun CSS, visuell kontroll/publisering gjenstår. Versjon finnote137.
