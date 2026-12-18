@@ -579,3 +579,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 18.12: Fjernet ekstra kolonneoverskrift i Dag/utvidet Uke. Kostnad og kalorier fortsatt separat, tall justert med kr/kcal og fylt mynt/flamme kun på totalsum, tydelig grønn skillelinje mellom kolonnene og kontrast tilpasset lys/mørk modus. Beholdt beregninger og handlinger. Syntaks og simulert visning av bare tall i måltidsrader og enheter/symboler i totalsum kontrollert; visuell kontroll og publisering gjenstår. Versjon daytotals126.
 
 - 18.12: Komprimert dag/utvidet uke med mindre Tilskudd/Drikke-knapper (mintgrønn flate gjenopprettet), tettere måltidsrader, smalere tallkolonner på større skjerm, mindre avstand under totalsum. Mobil beholder plass til enheter og større trykkflate. Kun CSS, uendrede beregninger/handlinger. CSS kontrollert; visuell kontroll og publisering gjenstår. Versjon daycompact127.
+
+- 18.12: Planvalg-knappen får innholdstilpasset bredde med egen gridkolonne; dato kan brytes på smal skjerm. Ingen endring i menyhandlinger. CSS kontrollert; visuell kontroll/publisering gjenstår. Versjon planmenufit128.
