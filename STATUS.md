@@ -583,3 +583,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 18.12: Planvalg-knappen får innholdstilpasset bredde med egen gridkolonne; dato kan brytes på smal skjerm. Ingen endring i menyhandlinger. CSS kontrollert; visuell kontroll/publisering gjenstår. Versjon planmenufit128.
 
 - 18.12: Lys modus: 2 px grønn ramme rundt sammenfoldede ukedager og Næringsstatus, 3 px rundt utvidet/fast dag. Mørke rammer uendret. Under mål får fetere skrift og forbedret gul kontrast i begge temaer (dag/uke og samlet næringsstatus). Kun CSS, beregninger og handlinger uendret. Visuell kontroll/publisering gjenstår. Versjon lightplan129.
+
+- 18.12: Tallkolonnene og dagsummen flyttet litt nærmere høyre ramme, redusert høyremarg og reservering for enhet på PC. Samme kolonnejustering for måltider, tilskudd, drikke og totalsum. Mobil beholder plass til enheter og pil. Kun CSS; visuell kontroll/publisering gjenstår. Versjon dayright130.
