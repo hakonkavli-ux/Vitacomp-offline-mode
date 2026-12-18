@@ -571,3 +571,5 @@ Bruker ønsker at overleveringsfilene oppdateres løpende uten særskilt påminn
 - 18.12: Utvidet ukedag markeres med 3 px grønn ytterramme (lys modus #438c67, mørk #9bc8aa), sammenfoldede dager beholder 1 px ramme. Kun visuell markering av utvidelse, ikke næringsstatus. CSS kontrollert; visuell kontroll og publisering gjenstår. Versjon weekoutline122.
 
 - 18.12: Næringsmål i ukevisningen vises som trykkbar tekst uten rubrikk, kant eller bakgrunn, både sammenfoldet og utvidet. Beholder 3 px grønn ramme rundt utvidet dag. Versjon weekgoaltext123; visuell kontroll og publisering gjenstår.
+
+- 18.12: Utvidet ukedag uten Måltider-overskrift og ekstra handlingsrad. Legg til måltid ligger rett etter dato, under mål og målteller ved energi/kostnad i samme overskrift på PC; fleksibel bryting på smal skjerm. Datoavgrensede handlinger, sammenfoldet dag og øvrige perioder beholdes. Syntaks og simulert dagskort kontrollert; visuell kontroll, offline og publisering gjenstår. Versjon weekheader124.
